@@ -15,9 +15,8 @@ comments: false
   <div class="wk-container wk-hero__inner">
     <div class="wk-hero__grid">
       <div class="wk-hero__copy">
-        <p class="wk-hero__kicker">AI Research Engineer · Computer Vision &amp; Generative Models</p>
         <h1 class="wk-hero__title">從前沿研究，<br>到產線與真實產品。</h1>
-        <p class="wk-hero__lead">專注於異常檢測與生成式模型研究。從國際會議論文與專利，到 4K+ 免訓練瑕疵檢測、獨立 Android 產品與硬體原型的端到端交付。</p>
+        <p class="wk-hero__lead">專注於電腦視覺、異常檢測與生成式模型研究。從國際會議論文與專利，到 4K+ 免訓練瑕疵檢測、獨立 Android 產品與硬體原型的端到端交付。</p>
         <div class="wk-hero__actions">
           <a href="#ai-research" class="wk-btn wk-btn--ink">探索旗艦研究 <svg class="wk-arrow" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M3.5 8h9M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           <a href="/about/" class="wk-btn wk-btn--ghost">完整經歷與履歷</a>
@@ -46,13 +45,13 @@ comments: false
 
         <div class="wk-hero__featured" aria-label="旗艦論文快速跳轉">
           <a href="#ai-research" class="wk-quick-jump">
-            <span class="wk-quick-jump__meta">01 · arXiv ’26</span>
+            <span class="wk-quick-jump__meta">arXiv ’26</span>
             <strong>DuoAD</strong>
             <span class="wk-quick-jump__sub">97.7% MVTec-AD · Training-Free</span>
             <svg class="wk-arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3.5 8h9M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a>
           <a href="#lssgen-section" class="wk-quick-jump">
-            <span class="wk-quick-jump__meta">02 · ICCVW ’25</span>
+            <span class="wk-quick-jump__meta">ICCVW ’25</span>
             <strong>LSSGen</strong>
             <span class="wk-quick-jump__sub">1.5× Speedup · 1/16× Attn Cost</span>
             <svg class="wk-arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3.5 8h9M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -268,10 +267,7 @@ comments: false
 <section class="wk-band wk-band--alabaster" id="applied-ai" aria-labelledby="heading-applied-ai">
   <div class="wk-container">
     <div class="wk-section-head">
-      <div>
-        <span class="wk-section-eyebrow">02 · Applied AI</span>
-        <h2 id="heading-applied-ai">Applied AI &amp; Research</h2>
-      </div>
+      <h2 id="heading-applied-ai">Applied AI &amp; Research</h2>
       <p>從碩士論文、Skywatch 實習演算法開發，到語意檢索與輕量 LLM 微調部署，精選三項代表作並收錄完整研究索引。</p>
     </div>
 
@@ -529,10 +525,7 @@ comments: false
   <div class="wk-products-intro">
     <div class="wk-container">
       <div class="wk-section-head">
-        <div>
-          <span class="wk-section-eyebrow">03 · Independent Products</span>
-          <h2 id="heading-products">Independent Products</h2>
-        </div>
+        <h2 id="heading-products">Independent Products</h2>
         <p>結合 Agentic Engineering 工作流，從問題定義、介面設計到原生 Android 程式碼架構獨立完成 0→1 交付。</p>
       </div>
     </div>
@@ -730,10 +723,7 @@ comments: false
 <section class="wk-band wk-band--white" id="visual-interactive" aria-labelledby="heading-visual">
   <div class="wk-container">
     <div class="wk-section-head">
-      <div>
-        <span class="wk-section-eyebrow">04 · Visual &amp; Interactive</span>
-        <h2 id="heading-visual">Visual &amp; Interactive</h2>
-      </div>
+      <h2 id="heading-visual">Visual &amp; Interactive</h2>
       <p>從計算攝影、光線追蹤與 OpenGL 底層渲染管線，到即時 3D 互動與遊戲引擎實作。</p>
     </div>
 
@@ -897,10 +887,7 @@ comments: false
 <section class="wk-band wk-band--alabaster" id="hardware-prototyping" aria-labelledby="heading-hardware">
   <div class="wk-container">
     <div class="wk-section-head">
-      <div>
-        <span class="wk-section-eyebrow">05 · Hardware &amp; Prototyping</span>
-        <h2 id="heading-hardware">Hardware &amp; Prototyping</h2>
-      </div>
+      <h2 id="heading-hardware">Hardware &amp; Prototyping</h2>
       <p>結合機電整合、參數化 3D 列印與嵌入式電路設計，把日常觀察做成可騎乘、操作與迭代的實體原型。</p>
     </div>
 

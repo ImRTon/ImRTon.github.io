@@ -288,23 +288,13 @@
   align-items: center;
 }
 
-.wk-hero__kicker {
-  margin: 0 0 1rem !important;
-  color: var(--wk-ink-muted);
-  font-family: "Noto Sans Mono TC", "Manrope", monospace !important;
-  font-size: 0.8125rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  animation: wk-rise 0.6s var(--wk-ease-enter) both;
-}
-
 .wk-hero__title {
   color: var(--wk-ink);
   font-size: clamp(2.15rem, 4.3vw, 3.65rem);
   font-weight: 800;
   line-height: 1.08;
   letter-spacing: -0.035em;
-  animation: wk-rise 0.7s var(--wk-ease-enter) 0.08s both;
+  animation: wk-rise 0.7s var(--wk-ease-enter) both;
 }
 
 .wk-hero__lead {
@@ -434,7 +424,7 @@
   .wk-quick-jump:hover {
     transform: translateY(-2px);
     border-color: var(--wk-hairline-strong);
-    box-shadow: 0 12px 24px -12px rgba(17, 19, 23, 0.12);
+    box-shadow: 0 8px 20px -12px rgba(17, 19, 23, 0.12);
 
     .wk-arrow {
       color: var(--wk-ink);
@@ -870,16 +860,6 @@
 /* ==========================================================================
    6. Section Headers, Curated Gallery Cards & Compact Expandable Index
    ========================================================================== */
-.wk-section-eyebrow {
-  display: block;
-  margin-bottom: 0.55rem;
-  color: var(--wk-ink-muted);
-  font-family: "Noto Sans Mono TC", monospace;
-  font-size: 0.8125rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-}
-
 .wk-section-head {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -935,7 +915,7 @@
   .wk-card--linked:hover {
     transform: translateY(-2px);
     border-color: var(--wk-hairline-strong);
-    box-shadow: 0 18px 36px -16px rgba(17, 19, 23, 0.1);
+    box-shadow: 0 8px 20px -12px rgba(17, 19, 23, 0.12);
   }
 }
 
@@ -2001,7 +1981,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .wk-hero__kicker,
   .wk-hero__title,
   .wk-hero__lead,
   .wk-hero__actions,
