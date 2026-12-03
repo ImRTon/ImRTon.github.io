@@ -18,10 +18,12 @@
     if (!stage || !canvas || !canvas.getContext) return;
 
     var ctx = canvas.getContext('2d');
+    var toggleBtn = stage.querySelector('[data-radar-toggle]');
     var width = 0;
     var height = 0;
     var dpr = 1;
     var inView = false;
+    var userPaused = false;
     var rafId = 0;
     var time = 18; // start mid-drift so radar bands are nicely positioned
     var lastTs = 0;
@@ -82,17 +84,17 @@
 
       var grad = ctx.createRadialGradient(0, 0, maxR * 0.06, 0, 0, maxR);
       if (c.kind === 'light') {
-        grad.addColorStop(0, 'rgba(72, 134, 242, 0.34)');
-        grad.addColorStop(0.55, 'rgba(64, 118, 224, 0.16)');
-        grad.addColorStop(1, 'rgba(64, 118, 224, 0)');
+        grad.addColorStop(0, 'rgba(56, 189, 248, 0.30)');
+        grad.addColorStop(0.55, 'rgba(56, 189, 248, 0.14)');
+        grad.addColorStop(1, 'rgba(56, 189, 248, 0)');
       } else if (c.kind === 'moderate') {
-        grad.addColorStop(0, 'rgba(154, 84, 218, 0.38)');
-        grad.addColorStop(0.55, 'rgba(198, 76, 152, 0.2)');
-        grad.addColorStop(1, 'rgba(198, 76, 152, 0)');
+        grad.addColorStop(0, 'rgba(45, 212, 191, 0.34)');
+        grad.addColorStop(0.55, 'rgba(52, 211, 153, 0.18)');
+        grad.addColorStop(1, 'rgba(52, 211, 153, 0)');
       } else {
-        grad.addColorStop(0, 'rgba(244, 166, 72, 0.42)');
-        grad.addColorStop(0.48, 'rgba(226, 98, 112, 0.22)');
-        grad.addColorStop(1, 'rgba(226, 98, 112, 0)');
+        grad.addColorStop(0, 'rgba(245, 158, 11, 0.38)');
+        grad.addColorStop(0.48, 'rgba(234, 138, 60, 0.18)');
+        grad.addColorStop(1, 'rgba(234, 138, 60, 0)');
       }
 
       ctx.fillStyle = grad;
@@ -182,7 +184,7 @@
     }
 
     function tick(ts) {
-      if (!inView || document.hidden || prefersReduced) {
+      if (!inView || document.hidden || prefersReduced || userPaused) {
         rafId = 0;
         lastTs = 0;
         return;
@@ -196,7 +198,7 @@
     }
 
     function start() {
-      if (prefersReduced) {
+      if (prefersReduced || userPaused) {
         renderFrame(time);
         return;
       }
@@ -211,6 +213,16 @@
         window.cancelAnimationFrame(rafId);
         rafId = 0;
       }
+    }
+
+    if (toggleBtn) {
+      toggleBtn.addEventListener('click', function () {
+        userPaused = !userPaused;
+        toggleBtn.setAttribute('aria-pressed', userPaused ? 'true' : 'false');
+        toggleBtn.setAttribute('aria-label', userPaused ? '播放雷達掃描動畫' : '暫停雷達掃描動畫');
+        if (userPaused) stop();
+        else start();
+      });
     }
 
     if ('IntersectionObserver' in window) {
@@ -249,11 +261,13 @@
     var pctEl = vessel.querySelector('[data-bucket-pct]');
     var gyroBtn = vessel.querySelector('[data-bucket-gyro]');
     var gyroLabel = vessel.querySelector('[data-bucket-gyro-label]');
+    var toggleBtn = vessel.querySelector('[data-bucket-toggle]');
 
     var width = 0;
     var height = 0;
     var dpr = 1;
     var inView = false;
+    var userPaused = false;
     var rafId = 0;
     var lastTs = 0;
     var time = 0;
@@ -540,7 +554,7 @@
     }
 
     function tick(ts) {
-      if (!inView || document.hidden || prefersReduced) {
+      if (!inView || document.hidden || prefersReduced || userPaused) {
         rafId = 0;
         lastTs = 0;
         return;
@@ -591,7 +605,7 @@
     }
 
     function start() {
-      if (prefersReduced) {
+      if (prefersReduced || userPaused) {
         updateScrollTargets();
         fillLevel = targetFill;
         renderFrame(time);
@@ -608,6 +622,16 @@
         window.cancelAnimationFrame(rafId);
         rafId = 0;
       }
+    }
+
+    if (toggleBtn) {
+      toggleBtn.addEventListener('click', function () {
+        userPaused = !userPaused;
+        toggleBtn.setAttribute('aria-pressed', userPaused ? 'true' : 'false');
+        toggleBtn.setAttribute('aria-label', userPaused ? '播放水位動畫' : '暫停水位動畫');
+        if (userPaused) stop();
+        else start();
+      });
     }
 
     if ('IntersectionObserver' in window) {
