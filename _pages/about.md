@@ -4,23 +4,42 @@ layout: single
 classes:
   - wide
   - about-page
-excerpt: "AI Research Engineer，專注於電腦視覺、異常檢測與生成式 AI 的研究與落地。"
+excerpt: "AI Research Engineer @ Inventec AI Center：專注於電腦視覺、異常檢測與生成式模型，能獨立定義技術路線並突破高解析度、免訓練與即時邊緣推論瓶頸。"
 sitemap: true
 permalink: /about/
 breadcrumbs: false
 author_profile: false
+toc: false
 comments: false
 ---
 
-<div class="ab-wrap">
+<div class="ab-wrap" id="about-lang-root" data-lang="zh-TW">
   <header class="about-hero">
-    <img class="about-hero__avatar" src="/assets/imgs/RTon.jpg" alt="阿湯的頭像">
+    <img class="about-hero__avatar" src="/assets/imgs/RTon.jpg" alt="阿湯頭像">
     <div class="about-hero__body">
-      <h1>阿湯</h1>
-      <p class="about-hero__role">AI Research Engineer · Inventec AI Center</p>
-      <p class="about-hero__lead">專注於電腦視覺與生成式 AI 的研究與落地，涵蓋影像辨識、影像生成與 Agentic AI，具備從演算法設計、論文發表到產品部署的完整經驗。另熟悉 Camera、圖學、Unity、3D 建模、3D 列印與電路設計，能以跨領域的角度解決問題。</p>
+      <div class="about-hero__head">
+        <div class="about-hero__identity">
+          <h1>
+            <span data-i18n="zh-TW">阿湯</span>
+            <span data-i18n="en">Jyun-Ze Tang</span>
+          </h1>
+          <p class="about-hero__role">AI Research Engineer @ Inventec AI Center</p>
+        </div>
+        <div class="ab-lang-switch" role="group" aria-label="Language switcher">
+          <button type="button" class="ab-lang-btn" data-set-lang="zh-TW" aria-pressed="true">繁體中文</button>
+          <button type="button" class="ab-lang-btn" data-set-lang="en" aria-pressed="false">EN</button>
+        </div>
+      </div>
+
+      <p class="about-hero__lead" data-i18n="zh-TW">專注於電腦視覺、異常檢測、生成式模型與 Agentic AI。擅長從實際限制出發定義技術路線，實現 4K+ 高解析度、Training-Free 且 Real-Time 的邊緣瑕疵檢測系統，並獨立完成後端服務與 Web 介面交付。</p>
+      <p class="about-hero__lead" data-i18n="en">AI Research Engineer focusing on computer vision, anomaly detection, generative models, and agentic systems. Experienced in defining technical roadmaps under strict constraints, from 4K+ training-free real-time edge inspection to end-to-end software delivery.</p>
+
       <div class="about-hero__actions">
-        <a href="/works/" class="ab-btn ab-btn--ink">探索作品集 <svg class="ab-arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3.5 8h9M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a href="/works/" class="ab-btn ab-btn--ink">
+          <span data-i18n="zh-TW">探索作品集</span>
+          <span data-i18n="en">Explore Works</span>
+          <svg class="ab-arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3.5 8h9M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
         <a href="https://github.com/ImRTon" class="ab-btn ab-btn--ghost"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a>
         <a href="https://www.linkedin.com/in/tang-nick" class="ab-btn ab-btn--ghost"><i class="fab fa-linkedin" aria-hidden="true"></i> LinkedIn</a>
         <a href="mailto:col360785@gmail.com" class="ab-btn ab-btn--ghost"><i class="fas fa-envelope" aria-hidden="true"></i> Email</a>
@@ -30,36 +49,144 @@ comments: false
 
   <dl class="about-stats" aria-label="核心亮點">
     <div class="about-stat">
-      <dt>arXiv 2026</dt>
-      <dd><strong>DuoAD</strong><span>第一作者 · Few-Shot AD SOTA</span></dd>
+      <dt>
+        <span data-i18n="zh-TW">第一作者論文</span>
+        <span data-i18n="en">First-Author Papers</span>
+      </dt>
+      <dd>
+        <strong>
+          <span data-i18n="zh-TW">2 篇</span>
+          <span data-i18n="en">2 Papers</span>
+        </strong>
+        <span>DuoAD (arXiv ’26) · LSSGen (ICCVW ’25)</span>
+      </dd>
     </div>
     <div class="about-stat">
-      <dt>ICCVW 2025</dt>
-      <dd><strong>LSSGen</strong><span>第一作者 · 擴散模型加速</span></dd>
+      <dt>
+        <span data-i18n="zh-TW">申請中專利家族</span>
+        <span data-i18n="en">Pending Patents</span>
+      </dt>
+      <dd>
+        <strong>
+          <span data-i18n="zh-TW">6 項</span>
+          <span data-i18n="en">6 Families</span>
+        </strong>
+        <span data-i18n="zh-TW">台 / 中 / 美 擴散合成與瑕疵檢測</span>
+        <span data-i18n="en">TW / CN / US · Diffusion &amp; Inspection</span>
+      </dd>
     </div>
     <div class="about-stat">
-      <dt>英文檢定</dt>
-      <dd><strong>935</strong><span>TOEIC 多益 (R 440 · L 495)</span></dd>
+      <dt>
+        <span data-i18n="zh-TW">產線驗證成效</span>
+        <span data-i18n="en">Production Recall</span>
+      </dt>
+      <dd>
+        <strong>99.9%+</strong>
+        <span data-i18n="zh-TW">多條產線實拍數據驗證（個位數誤報）</span>
+        <span data-i18n="en">Multiple Lines · Single-Digit FP</span>
+      </dd>
     </div>
     <div class="about-stat">
-      <dt>創意競賽</dt>
-      <dd><strong>2×</strong><span>AIoT &amp; 綠色生活創意佳作</span></dd>
+      <dt>
+        <span data-i18n="zh-TW">邊緣推論規格</span>
+        <span data-i18n="en">Edge Footprint</span>
+      </dt>
+      <dd>
+        <strong>&lt; 4 GB</strong>
+        <span data-i18n="zh-TW">4K+ · Training-Free · Real-Time (A2000)</span>
+        <span data-i18n="en">4K+ · Training-Free · Real-Time (A2000)</span>
+      </dd>
     </div>
   </dl>
 
+  <section class="about-section" aria-labelledby="ab-exp">
+    <div class="ab-section-head">
+      <h2 id="ab-exp">
+        <span data-i18n="zh-TW">經歷</span>
+        <span data-i18n="en">Experience</span>
+      </h2>
+    </div>
+    <ol class="about-exp">
+      <li class="about-exp__item about-exp__item--current">
+        <header class="about-exp__header">
+          <div class="about-exp__title-group">
+            <h3>AI Research Engineer</h3>
+            <p class="about-exp__org">
+              <span data-i18n="zh-TW"><strong>英業達 Inventec Corporation</strong><span class="about-exp__sep" aria-hidden="true">/</span>AI Center</span>
+              <span data-i18n="en"><strong>Inventec Corporation</strong><span class="about-exp__sep" aria-hidden="true">/</span>AI Center</span>
+            </p>
+          </div>
+          <time class="about-exp__time about-exp__time--current">
+            <span data-i18n="zh-TW">2024/10 – 至今</span>
+            <span data-i18n="en">Oct 2024 – Present</span>
+          </time>
+        </header>
+        <div class="about-exp__body">
+          <ul class="about-exp__points" data-i18n="zh-TW">
+            <li><strong>高解析度免訓練即時異常檢測</strong>：繼團隊初版 YOLO + AD 協作架構後，獨立定義並實作新一代 4K+、Training-Free、Real-Time 檢測方法（DuoAD 論文與專利）。2 天內完成伺服器連接器 PoC，2 週內獨立交付演算法與 Web 檢測系統（FastAPI + React）至工廠。原生支援 4000×3000+ 影像，於 &lt; 4 GB VRAM（NVIDIA A2000）經多條產線實拍數據驗證達成 99.9%+ Recall 與個位數誤報率。</li>
+            <li><strong>高精度經典視覺計量</strong>：針對微米級伺服器連接器 Pin 腳偏移檢測，在相同相機硬體條件下，1 週內以自研 OpenCV 幾何計量演算法超越既有商業 AOI 設備，通過 AI 伺服器客戶的精度驗證規格（原商業設備未達標）。</li>
+            <li><strong>Agentic 瑕疵檢測平台</strong>：獨立架構並建置面向非工程師使用者的 Agentic AI 平台（LangChain Deep Agents + FastAPI + React）。使用者只需以日常語言提出檢測需求，即可由 Agent 規劃檢測流程並動態生成對應的操作介面，協助快速產出與驗證產線 PoC，大幅降低視覺檢測的導入門檻。</li>
+            <li><strong>Diffusion 加速與瑕疵影像合成</strong>：發表 LSSGen（ICCVW 2025）實現 1.5× 推論加速。另負責團隊瑕疵影像合成的技術指導，涵蓋訓練方法、防過擬合設計、瑕疵外觀適應與可控影像合成。</li>
+            <li><strong>研究基礎設施與 GPU 叢集維運</strong>：維護 Slurm 與 Open OnDemand 實驗與訓練流程、介面體驗優化及多 GPU 資源排程。</li>
+          </ul>
+          <ul class="about-exp__points" data-i18n="en">
+            <li><strong>High-Res, Training-Free, Real-Time Anomaly Detection</strong>: Following an initial collaborative YOLO + AD version, independently architected and implemented the next-generation 4K+, training-free, real-time inspection method (DuoAD paper &amp; patents). Delivered a server connector PoC in 2 days and shipped the core algorithm and web inspection system (FastAPI + React) to the factory in 2 weeks. Validated on 4000×3000+ imagery across multiple production lines, achieving 99.9%+ recall and a single-digit FP rate within &lt; 4 GB VRAM (NVIDIA A2000).</li>
+            <li><strong>Precision Classical-CV Metrology</strong>: Engineered a custom OpenCV geometric/sub-pixel algorithm within 1 week for micro-scale connector pin-shift inspection. Under identical camera hardware, it outperformed an existing commercial AOI system and passed AI server customer qualification specs where the commercial tool fell short.</li>
+            <li><strong>Agentic Inspection Platform</strong>: Architected and built an Agentic AI platform (LangChain Deep Agents + FastAPI + React) for non-technical users. By describing inspection needs in plain language, users can have the agent plan the inspection workflow and dynamically generate a tailored interface to rapidly build and validate production-line PoCs.</li>
+            <li><strong>Diffusion Acceleration &amp; Defect Synthesis</strong>: Proposed latent-space scaling (LSSGen, ICCVW 2025) for 1.5× faster inference with lightweight adapter training. Also provided technical direction for defect synthesis, covering training methodology, overfitting mitigation, and controllable image compositing.</li>
+            <li><strong>Research Infrastructure &amp; GPU Cluster</strong>: Maintained Slurm and Open OnDemand workflows for shared experiments, training pipelines, UI/UX improvements, and GPU resource scheduling.</li>
+          </ul>
+        </div>
+      </li>
+
+      <li class="about-exp__item">
+        <header class="about-exp__header">
+          <div class="about-exp__title-group">
+            <h3>
+              <span data-i18n="zh-TW">R&amp;D Intern</span>
+              <span data-i18n="en">Research &amp; Development Intern</span>
+            </h3>
+            <p class="about-exp__org">
+              <span data-i18n="zh-TW"><strong>行品 Skywatch Inc.</strong></span>
+              <span data-i18n="en"><strong>Skywatch Inc.</strong></span>
+            </p>
+          </div>
+          <time class="about-exp__time">
+            <span data-i18n="zh-TW">2023/04 – 2024/01</span>
+            <span data-i18n="en">Apr 2023 – Jan 2024</span>
+          </time>
+        </header>
+        <div class="about-exp__body">
+          <ul class="about-exp__points" data-i18n="zh-TW">
+            <li>開發瑕疵分類、智慧縮時與車牌辨識等電腦視覺原型。為智慧縮時演算法導入 AI 降低雜訊敏感度，並最佳化 C++ 執行時間與記憶體用量。</li>
+            <li>建置多模態語意檢索與輕量 LLM 微調原型（8 GB 顯存 QLoRA 微調 7B 產品客服模型），並將 PyTorch 模型轉換部署至 ONNX 推論管線。</li>
+          </ul>
+          <ul class="about-exp__points" data-i18n="en">
+            <li>Developed CV prototypes for defect classification, smart timelapse generation (with AI denoising and C++ latency/memory optimization), and license-plate recognition.</li>
+            <li>Built semantic-search and LLM fine-tuning prototypes (7B domain QA model via QLoRA on 8 GB VRAM) and converted PyTorch models into ONNX inference pipelines.</li>
+          </ul>
+        </div>
+      </li>
+    </ol>
+  </section>
+
   <section class="about-section" aria-labelledby="ab-pubs">
     <div class="ab-section-head">
-      <h2 id="ab-pubs">研究發表</h2>
+      <h2 id="ab-pubs">
+        <span data-i18n="zh-TW">研究發表</span>
+        <span data-i18n="en">Research &amp; Publications</span>
+      </h2>
     </div>
     <div class="about-pubs">
       <article class="about-pub about-pub--duoad">
         <div class="about-pub__top">
           <span class="ab-pill ab-pill--amber">arXiv 2026 · First Author</span>
-          <span class="ab-pill ab-pill--emerald">Production Deployed</span>
+          <span class="ab-pill ab-pill--emerald">Industrial Inspection</span>
         </div>
         <h3>DuoAD</h3>
         <p class="about-pub__paper">Leveraging ViT <code>[CLS]</code> Dual Characteristics for Training-Free Few-Shot Anomaly Detection</p>
-        <p>只需極少正常樣本、完全免訓練即可達到 Few-Shot Anomaly Detection SOTA，並投入產線高解析度瑕疵檢測落地。</p>
+        <p data-i18n="zh-TW">只需極少正常樣本、免訓練即可達到 Few-Shot Anomaly Detection SOTA（MVTec-AD 97.7% AUROC），並作為核心演算法投入產線 4K+ 高解析度瑕疵檢測。</p>
+        <p data-i18n="en">Training-free few-shot anomaly detection leveraging ViT <code>[CLS]</code> dual characteristics to reach 97.7% MVTec-AD AUROC without per-class tuning. Adopted as a core algorithm for 4K+ industrial inspection.</p>
         <div class="about-pub__links">
           <a href="/%E8%AB%96%E6%96%87/DuoAD/">Project Page <svg class="ab-arrow" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M3.5 8h9M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           <a href="https://arxiv.org/abs/2607.23924">arXiv <svg class="ab-arrow" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M3.5 8h9M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
@@ -70,10 +197,12 @@ comments: false
       <article class="about-pub about-pub--lssgen">
         <div class="about-pub__top">
           <span class="ab-pill ab-pill--cyan">ICCVW 2025 · First Author</span>
+          <span class="ab-pill ab-pill--emerald">Defect Synthesis Pipeline</span>
         </div>
         <h3>LSSGen</h3>
         <p class="about-pub__paper">Leveraging Latent Space Scaling in Flow and Diffusion for Efficient Text-to-Image Generation</p>
-        <p>將前期擴散移至低解析度潛空間執行，在維持高解析度生成品質的同時達成 1.5× 推論加速。</p>
+        <p data-i18n="zh-TW">將前期擴散移至低解析度潛空間執行，搭配輕量 Adapter 在維持高解析度細節下達成 1.5× 推論加速（54s → 36s），並導入內部瑕疵影像合成流程。</p>
+        <p data-i18n="en">Moves early denoising steps into a lower-resolution latent space with a lightweight reusable adapter, delivering 1.5× faster inference (54s → 36s on FLUX.1-dev) and powering internal defect synthesis.</p>
         <div class="about-pub__links">
           <a href="/%E8%AB%96%E6%96%87/LSSGen/">Project Page <svg class="ab-arrow" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M3.5 8h9M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           <a href="https://arxiv.org/abs/2507.16154">arXiv <svg class="ab-arrow" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M3.5 8h9M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
@@ -83,72 +212,41 @@ comments: false
     </div>
   </section>
 
-  <section class="about-section" aria-labelledby="ab-exp">
-    <div class="ab-section-head">
-      <h2 id="ab-exp">經歷</h2>
-    </div>
-    <ol class="about-exp">
-      <li class="about-exp__item">
-        <div class="about-exp__meta">
-          <time>2024/10 – 至今</time>
-          <span class="about-exp__org">英業達 Inventec Corporation<br>AI Center</span>
-        </div>
-        <div class="about-exp__content">
-          <h3>AI Research Engineer</h3>
-          <ul class="about-exp__points">
-            <li><strong>免訓練瑕疵檢測，從研究到落地</strong>：獨自負責演算法從零到一的設計與實作（DuoAD 論文、專利申請中），打造免訓練、原生支援 4000×3000 以上高解析度且可部署於 Edge 的瑕疵檢測方案，單張 NVIDIA A2000 僅需 &lt; 4 GB VRAM；封裝為 Python library 與 CLI，已導入筆電外觀與伺服器連接埠瑕疵檢測專案，Recall 達 99.9% 以上。</li>
-            <li><strong>Agentic AI 平台</strong>：獨立完成 Agentic pipeline 與前後端（FastAPI + React）設計，讓 AI agent 能依據需求自主調用與組合多種模型（DuoAD、SAM、GroundingDINO 等），讓使用者以自然語言完成瑕疵檢測 pipeline 設計（LangChain Deep-Agents）。</li>
-            <li><strong>Diffusion 瑕疵生成</strong>：提供關鍵技術指導，涵蓋訓練方法、避免 overfitting 的核心設計與模型架構，協助團隊落地瑕疵影像生成方案。</li>
-            <li><strong>Diffusion 運算加速研究</strong>：於 ICCVW 發表 LSSGen，提出潛空間尺度縮放以加速 text-to-image Diffusion 與 Flow 模型推論。</li>
-            <li><strong>GPU 叢集維運</strong>：Slurm 與 Open OnDemand 系統維護、UI/UX 優化與效能調校。</li>
-          </ul>
-        </div>
-      </li>
-
-      <li class="about-exp__item">
-        <div class="about-exp__meta">
-          <time>2023/04 – 2024/01</time>
-          <span class="about-exp__org">行品 Skywatch Inc.</span>
-        </div>
-        <div class="about-exp__content">
-          <h3>RD Intern</h3>
-          <ul class="about-exp__points">
-            <li>為智慧縮時演算法導入 AI 降低環境雜訊敏感度，並最佳化 C++ 執行時間與記憶體用量。</li>
-            <li>負責 AI 相關前研 PoC（包含消費級 8GB 顯存 QLoRA 微調 7B 客服問答模型）。</li>
-          </ul>
-        </div>
-      </li>
-
-      <li class="about-exp__item">
-        <div class="about-exp__meta">
-          <time>2019</time>
-          <span class="about-exp__org">NTUmaker 台大自造者社</span>
-        </div>
-        <div class="about-exp__content">
-          <h3>教學</h3>
-        </div>
-      </li>
-    </ol>
-  </section>
-
   <div class="about-columns">
     <section class="about-section" aria-labelledby="ab-edu">
       <div class="ab-section-head">
-        <h2 id="ab-edu">學歷</h2>
+        <h2 id="ab-edu">
+          <span data-i18n="zh-TW">學歷</span>
+          <span data-i18n="en">Education</span>
+        </h2>
       </div>
       <ol class="about-ledger">
         <li>
-          <time>2022/02 – 2024/08</time>
+          <time>
+            <span data-i18n="zh-TW">2022/02 – 2024/06</span>
+            <span data-i18n="en">Feb 2022 – Jun 2024</span>
+          </time>
           <div>
-            <strong>碩士 · 資訊工程研究所</strong>
-            <span>國立臺灣科技大學</span>
+            <strong>
+              <span data-i18n="zh-TW">碩士 · 資訊工程研究所</span>
+              <span data-i18n="en">M.S. in Computer Science &amp; Information Engineering</span>
+            </strong>
+            <span data-i18n="zh-TW">國立臺灣科技大學（指導教授：賴祐吉）· 論文：基於潛在擴散模型與對稱自編碼器之漫畫修補與復原</span>
+            <span data-i18n="en">National Taiwan University of Science and Technology (Advisor: Prof. Yu-Chi Lai) · Thesis: Manga Inpainting and Restoration Based on Latent Diffusion and Symmetric VAE</span>
           </div>
         </li>
         <li>
-          <time>2018/09 – 2022/01</time>
+          <time>
+            <span data-i18n="zh-TW">2018/09 – 2022/01</span>
+            <span data-i18n="en">Sep 2018 – Jan 2022</span>
+          </time>
           <div>
-            <strong>學士 · 資訊工程系</strong>
-            <span>國立臺灣科技大學</span>
+            <strong>
+              <span data-i18n="zh-TW">學士 · 資訊工程系</span>
+              <span data-i18n="en">B.S. in Computer Science &amp; Information Engineering</span>
+            </strong>
+            <span data-i18n="zh-TW">國立臺灣科技大學（指導教授：賴祐吉）</span>
+            <span data-i18n="en">National Taiwan University of Science and Technology (Advisor: Prof. Yu-Chi Lai)</span>
           </div>
         </li>
       </ol>
@@ -156,45 +254,121 @@ comments: false
 
     <section class="about-section" aria-labelledby="ab-awards">
       <div class="ab-section-head">
-        <h2 id="ab-awards">證照與獲獎</h2>
+        <h2 id="ab-awards">
+          <span data-i18n="zh-TW">專利、檢定與獲獎</span>
+          <span data-i18n="en">Patents, Languages &amp; Honors</span>
+        </h2>
       </div>
       <ul class="about-awards">
-        <li><time>2022</time><span>創創 AIoT 競賽</span><strong>佳作</strong></li>
-        <li><time>2022</time><span>TOEIC 多益（Reading 440 · Listening 495）</span><strong>935</strong></li>
-        <li><time>2019</time><span>綠色生活創意設計大賽</span><strong>佳作</strong></li>
+        <li>
+          <time>2025–26</time>
+          <span data-i18n="zh-TW">擴散影像合成與瑕疵檢測專利（台 / 中 / 美申請中）</span>
+          <span data-i18n="en">Pending Patent Families: Diffusion Synthesis &amp; Defect Detection (TW / CN / US)</span>
+          <strong>
+            <span data-i18n="zh-TW">6 項</span>
+            <span data-i18n="en">6×</span>
+          </strong>
+        </li>
+        <li>
+          <time>2022</time>
+          <span data-i18n="zh-TW">TOEIC 多益（Reading 440 · Listening 495）</span>
+          <span data-i18n="en">TOEIC English Proficiency (R 440 · L 495)</span>
+          <strong>935</strong>
+        </li>
+        <li>
+          <time>2022</time>
+          <span data-i18n="zh-TW">創創 AIoT 競賽</span>
+          <span data-i18n="en">AIoT Innovation Competition</span>
+          <strong>
+            <span data-i18n="zh-TW">佳作</span>
+            <span data-i18n="en">Merit</span>
+          </strong>
+        </li>
+        <li>
+          <time>2019</time>
+          <span data-i18n="zh-TW">綠色生活創意設計大賽</span>
+          <span data-i18n="en">Green Living Creative Design Competition</span>
+          <strong>
+            <span data-i18n="zh-TW">佳作</span>
+            <span data-i18n="en">Merit</span>
+          </strong>
+        </li>
       </ul>
     </section>
   </div>
 
   <section class="about-section" aria-labelledby="ab-skills">
     <div class="ab-section-head">
-      <h2 id="ab-skills">技能</h2>
+      <h2 id="ab-skills">
+        <span data-i18n="zh-TW">技能</span>
+        <span data-i18n="en">Skills</span>
+      </h2>
     </div>
     <div class="about-skills">
       <div class="about-skill-card">
-        <h3>Deep Learning</h3>
-        <ul><li>PyTorch</li><li>Diffusers</li><li>Transformers</li><li>Detectron2</li></ul>
+        <h3>Computer Vision &amp; Metrology</h3>
+        <ul><li>Few-Shot AD</li><li>OpenCV Geometry</li><li>ViT / CNN</li><li>SAM / GroundingDINO</li><li>Segmentation</li><li>Image Restoration</li></ul>
       </div>
       <div class="about-skill-card">
-        <h3>Models</h3>
-        <ul><li>CNN</li><li>ViT</li><li>Stable Diffusion</li><li>DiT</li><li>VAE</li><li>Transformer</li><li>SAM</li><li>YOLO</li><li>Mask R-CNN</li><li>ViTDet</li></ul>
+        <h3>Generative AI</h3>
+        <ul><li>Diffusion &amp; Flow</li><li>DiT / UNet</li><li>VAE</li><li>LLM / VLM</li><li>QLoRA</li><li>Diffusers</li></ul>
       </div>
       <div class="about-skill-card">
-        <h3>Agentic AI &amp; Full-stack</h3>
-        <ul><li>LangChain Deep-Agents</li><li>FastAPI</li><li>React</li></ul>
+        <h3>Agentic AI &amp; Web / App</h3>
+        <ul><li>LangChain Deep Agents</li><li>FastAPI</li><li>React / TypeScript</li><li>Web UI</li><li>Kotlin / Compose</li></ul>
       </div>
       <div class="about-skill-card">
-        <h3>Agentic Coding</h3>
-        <ul><li>Claude Code</li><li>OpenCode</li><li>Codex</li><li>Multi-Agent Orchestration</li></ul>
+        <h3>AI Coding &amp; Agent Workflows</h3>
+        <ul><li>Claude Code</li><li>Codex</li><li>OpenCode</li><li>Multi-Agent Orchestration</li><li>Tool Integration</li></ul>
       </div>
       <div class="about-skill-card">
-        <h3>Engineering &amp; Infra</h3>
-        <ul><li>Python</li><li>C/C++</li><li>Docker</li><li>Slurm</li><li>Open OnDemand</li></ul>
+        <h3>Deployment &amp; Infra</h3>
+        <ul><li>Python</li><li>C/C++</li><li>PyTorch</li><li>ONNX / TensorRT</li><li>Docker</li><li>Slurm / Open OnDemand</li></ul>
       </div>
       <div class="about-skill-card">
-        <h3>3D &amp; Interactive</h3>
-        <ul><li>Unity</li><li>Autodesk Inventor</li></ul>
+        <h3>3D, Graphics &amp; Hardware</h3>
+        <ul><li>Unity</li><li>OpenGL</li><li>Autodesk Inventor</li><li>3D Printing</li><li>Embedded Circuits</li></ul>
       </div>
     </div>
   </section>
 </div>
+
+<script>
+(function () {
+  var root = document.getElementById('about-lang-root');
+  if (!root) return;
+  var buttons = root.querySelectorAll('[data-set-lang]');
+  var storageKey = 'imrton-about-lang';
+
+  function applyLang(lang, persist) {
+    var normalized = lang === 'en' ? 'en' : 'zh-TW';
+    root.setAttribute('data-lang', normalized);
+    document.documentElement.setAttribute('lang', normalized);
+    buttons.forEach(function (btn) {
+      btn.setAttribute('aria-pressed', btn.getAttribute('data-set-lang') === normalized ? 'true' : 'false');
+    });
+    if (persist) {
+      try { localStorage.setItem(storageKey, normalized); } catch (e) {}
+    }
+  }
+
+  var params = new URLSearchParams(window.location.search);
+  var queryLang = params.get('lang');
+  var savedLang = null;
+  try { savedLang = localStorage.getItem(storageKey); } catch (e) {}
+
+  if (queryLang === 'en' || queryLang === 'zh' || queryLang === 'zh-TW') {
+    applyLang(queryLang === 'en' ? 'en' : 'zh-TW', true);
+  } else if (savedLang === 'en' || savedLang === 'zh-TW') {
+    applyLang(savedLang, false);
+  } else {
+    applyLang('zh-TW', false);
+  }
+
+  buttons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      applyLang(btn.getAttribute('data-set-lang'), true);
+    });
+  });
+})();
+</script>

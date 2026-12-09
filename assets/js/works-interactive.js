@@ -258,6 +258,7 @@
     if (!vessel || !canvas || !canvas.getContext) return;
 
     var ctx = canvas.getContext('2d');
+    if (!ctx) return;
     var pctEl = vessel.querySelector('[data-bucket-pct]');
     var gyroBtn = vessel.querySelector('[data-bucket-gyro]');
     var gyroLabel = vessel.querySelector('[data-bucket-gyro-label]');
@@ -272,28 +273,25 @@
     var lastTs = 0;
     var time = 0;
 
-    // Fluid state (2nd-order inertial level + delayed spring-damper slosh)
-    var fillLevel = 0.46;        // 0..1 fraction from bottom (front wave)
-    var fillVel = 0;             // vertical inertia velocity
-    var backFillLevel = 0.46;    // slightly lagged rear wave level
+    // Damped water level and tilt, with a trailing rear surface.
+    var fillLevel = 0.46;
+    var fillVel = 0;
+    var backFillLevel = 0.46;
     var targetFill = 0.46;
-    var tiltAngle = 0;           // radians, front surface tilt
-    var backTiltAngle = 0;       // slightly lagged rear surface tilt
+    var tiltAngle = 0;
+    var backTiltAngle = 0;
     var tiltVel = 0;
-    var targetTilt = 0;
-    var pendingSlosh = 0;        // buffered scroll/gyro force for natural lag
-    var waveEnergy = 0.28;       // current smoothed wave amplitude multiplier
-    var targetWaveEnergy = 0.28; // delayed target wave energy
+    var scrollSlosh = 0;
+    var pointerSlosh = 0;
+    var waveEnergy = 0.28;
     var pointerRipple = 0;
     var pointerXNorm = 0.5;
 
-    // Scroll tracking
+    // Scroll speed is sampled once per animation frame.
     var lastScrollY = window.scrollY;
-    var lastScrollTs = performance.now();
 
     // Gyroscope tracking
     var gyroActive = false;
-    var lastGamma = 0;
     var gyroTiltTarget = 0;
     var gyroTiltSmoothed = 0;
     var gyroFillOffset = 0;
@@ -323,33 +321,6 @@
       targetFill = clamp(0.32 + progress * 0.30 + gyroFillOffset, 0.24, 0.74);
     }
 
-    function onScroll() {
-      var now = performance.now();
-      var currentY = window.scrollY;
-      var dy = currentY - lastScrollY;
-      var dt = Math.max(10, now - lastScrollTs);
-      var velocity = dy / dt; // px per ms
-
-      lastScrollY = currentY;
-      lastScrollTs = now;
-
-      updateScrollTargets();
-
-      if (prefersReduced) {
-        fillLevel = targetFill;
-        backFillLevel = targetFill;
-        renderFrame(time);
-        return;
-      }
-
-      // Buffer slosh force rather than snapping immediately, so water lags & rolls naturally
-      var impulse = clamp(velocity * 0.11, -0.34, 0.34);
-      pendingSlosh = clamp(pendingSlosh + impulse, -0.55, 0.55);
-      // Subtle vertical inertia kick opposite to scroll motion
-      fillVel = clamp(fillVel - impulse * 0.24, -0.45, 0.45);
-      targetWaveEnergy = Math.min(2.35, targetWaveEnergy + Math.abs(velocity) * 0.48);
-    }
-
     function handleOrientation(event) {
       if (event.gamma === null || typeof event.gamma === 'undefined') return;
       gyroActive = true;
@@ -357,16 +328,10 @@
       var beta = typeof event.beta === 'number' ? clamp(event.beta, -45, 90) : 45;
 
       // Convert device roll to liquid counter-tilt so water stays horizontal with gravity
-      gyroTiltTarget = (-gamma / 40) * 0.24;
+      gyroTiltTarget = -gamma / 40;
       // Subtle pitch offset shifts perceived depth slightly
       gyroFillOffset = clamp((beta - 45) / 160, -0.08, 0.08);
 
-      var dGamma = gamma - lastGamma;
-      lastGamma = gamma;
-      if (Math.abs(dGamma) > 0.6) {
-        pendingSlosh = clamp(pendingSlosh - dGamma * 0.008, -0.45, 0.45);
-        targetWaveEnergy = Math.min(2.2, targetWaveEnergy + Math.abs(dGamma) * 0.032);
-      }
       updateScrollTargets();
     }
 
@@ -398,28 +363,35 @@
     }
 
     function onPointerMove(e) {
-      if (prefersReduced || gyroActive) return;
+      if (prefersReduced || userPaused || gyroActive || e.pointerType === 'touch') return;
       var rect = vessel.getBoundingClientRect();
       var xNorm = clamp((e.clientX - rect.left) / Math.max(1, rect.width), 0, 1);
       var dx = xNorm - pointerXNorm;
       pointerXNorm = xNorm;
       if (Math.abs(dx) > 0.002) {
-        pendingSlosh = clamp(pendingSlosh + clamp(dx * 0.55, -0.1, 0.1), -0.4, 0.4);
-        pointerRipple = Math.min(1.0, pointerRipple + Math.abs(dx) * 2.4);
+        pointerSlosh = clamp(pointerSlosh + dx * 0.75, -0.25, 0.25);
+        pointerRipple = Math.min(0.6, pointerRipple + Math.abs(dx));
       }
     }
 
     function resize() {
       var rect = vessel.getBoundingClientRect();
-      width = Math.max(1, Math.round(rect.width));
-      height = Math.max(1, Math.round(rect.height));
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      var nextWidth = Math.max(1, Math.round(rect.width));
+      var nextHeight = Math.max(1, Math.round(rect.height));
+      var nextDpr = Math.min(window.devicePixelRatio || 1, 2);
+      if (nextWidth === width && nextHeight === height && nextDpr === dpr) return;
+
+      updateScrollTargets();
+      if (!width) {
+        fillLevel = targetFill;
+        backFillLevel = targetFill;
+      }
+      width = nextWidth;
+      height = nextHeight;
+      dpr = nextDpr;
       canvas.width = Math.round(width * dpr);
       canvas.height = Math.round(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      updateScrollTargets();
-      fillLevel = targetFill;
-      backFillLevel = targetFill;
       renderFrame(time);
     }
 
@@ -430,7 +402,7 @@
       var ripple = 0;
       if (pointerRipple > 0.01) {
         var dist = Math.abs(x / width - pointerXNorm);
-        ripple = Math.exp(-dist * 10) * Math.sin(dist * 34 - time * 9) * pointerRipple * 6;
+        ripple = Math.exp(-dist * 10) * Math.sin(dist * 34 - time * 5) * pointerRipple * 4;
       }
       return baseY + centered * slope + primary + secondary + ripple;
     }
@@ -512,7 +484,7 @@
       var backBaseY = height * (1 - backFillLevel);
       var slope = Math.tan(tiltAngle);
       var backSlope = Math.tan(backTiltAngle);
-      var baseAmp = prefersReduced ? 3.5 : (5.5 + waveEnergy * 8.5);
+      var baseAmp = prefersReduced ? 3.5 : 4.5 + waveEnergy * 6.5;
 
       // Back wave (soft misty matcha green, slightly lagged in height & tilt)
       drawWaveLayer({
@@ -520,9 +492,9 @@
         slope: backSlope * 0.9,
         amp: baseAmp * 0.85,
         freq: (Math.PI * 2) / Math.max(360, width * 0.72),
-        phase: -t * 1.15 + 1.4,
+        phase: -t * 0.75 + 1.4,
         secondaryFreq: (Math.PI * 2) / Math.max(190, width * 0.34),
-        secondaryPhase: t * 0.9,
+        secondaryPhase: t * 0.65,
         topColor: 'rgba(148, 174, 118, 0.2)',
         midColor: 'rgba(126, 154, 96, 0.25)',
         bottomColor: 'rgba(102, 132, 74, 0.3)',
@@ -536,9 +508,9 @@
         slope: slope,
         amp: baseAmp,
         freq: (Math.PI * 2) / Math.max(320, width * 0.62),
-        phase: t * 1.55,
+        phase: t * 1.05,
         secondaryFreq: (Math.PI * 2) / Math.max(170, width * 0.28),
-        secondaryPhase: t * 1.25,
+        secondaryPhase: t * 0.85,
         topColor: 'rgba(134, 166, 102, 0.26)',
         midColor: 'rgba(112, 144, 82, 0.31)',
         bottomColor: 'rgba(88, 118, 62, 0.37)',
@@ -559,39 +531,41 @@
         lastTs = 0;
         return;
       }
-      if (!lastTs) lastTs = ts;
-      var dt = Math.min(0.045, (ts - lastTs) / 1000);
+      var elapsed = lastTs ? (ts - lastTs) / 1000 : 0;
       lastTs = ts;
+      var dt = Math.min(0.045, elapsed);
       time += dt;
 
-      // 2nd-order inertial water level (lags & gently overshoots like real liquid)
-      var fillAccel = (targetFill - fillLevel) * 7.2 - fillVel * 3.2;
-      fillVel += fillAccel * dt;
+      // A bounded velocity input prevents bursts of scroll events from stacking impulses.
+      var currentScrollY = window.scrollY;
+      var scrollDelta = currentScrollY - lastScrollY;
+      lastScrollY = currentScrollY;
+      if (scrollDelta) updateScrollTargets();
+      var scrollInput = clamp(scrollDelta / (Math.max(elapsed, 0.001) * 2000), -1, 1);
+      var sloshTime = scrollInput ? 0.24 : 0.52;
+      scrollSlosh += (scrollInput - scrollSlosh) * (1 - Math.exp(-dt / sloshTime));
+
+      // Limit crest speed in CSS pixels so a taller mobile vessel stays as calm as desktop.
+      var maxFillSpeed = Math.min(0.15, 120 / height);
+      var fillAccel = (targetFill - fillLevel) * 4.8 - fillVel * 4.2;
+      fillVel = clamp(fillVel + fillAccel * dt, -maxFillSpeed, maxFillSpeed);
       fillLevel = clamp(fillLevel + fillVel * dt, 0.18, 0.82);
-      // Rear wave trails slightly behind front wave for 3D liquid depth
-      backFillLevel += (fillLevel - backFillLevel) * Math.min(1, dt * 4.2);
+      backFillLevel += (fillLevel - backFillLevel) * (1 - Math.exp(-dt / 0.3));
 
-      // Release buffered scroll/gyro impulse gradually into tilt velocity
-      var sloshTransfer = pendingSlosh * Math.min(1, dt * 5.2);
-      pendingSlosh -= sloshTransfer;
-      tiltVel += sloshTransfer * 2.8;
-
-      // Smoothly lag gyroscope tilt target for fluid heaviness
-      gyroTiltSmoothed += (gyroTiltTarget - gyroTiltSmoothed) * Math.min(1, dt * 3.4);
-
-      // Lower-frequency, heavier spring-damper slosh (rocks 2-3 times before settling)
-      targetTilt = gyroActive ? gyroTiltSmoothed : 0;
-      var stiffness = 6.2;
-      var damping = 1.65;
-      var accel = (targetTilt - tiltAngle) * stiffness - tiltVel * damping;
+      // Scale tilt by the edge displacement to keep wide vessels from exaggerating it.
+      var tiltLimit = Math.atan(Math.min(70 / width, 0.18));
+      gyroTiltSmoothed += (gyroTiltTarget - gyroTiltSmoothed) * (1 - Math.exp(-dt / 0.35));
+      pointerSlosh *= Math.exp(-dt / 0.42);
+      var targetTilt = tiltLimit * clamp(scrollSlosh * 0.65 + gyroTiltSmoothed * 0.8 + pointerSlosh, -1, 1);
+      var accel = (targetTilt - tiltAngle) * 7.5 - tiltVel * 3.3;
       tiltVel += accel * dt;
-      tiltAngle = clamp(tiltAngle + tiltVel * dt, -0.26, 0.26);
-      backTiltAngle += (tiltAngle - backTiltAngle) * Math.min(1, dt * 4.0);
+      tiltAngle = clamp(tiltAngle + tiltVel * dt, -tiltLimit, tiltLimit);
+      backTiltAngle += (tiltAngle - backTiltAngle) * (1 - Math.exp(-dt / 0.34));
 
-      // Wave energy builds smoothly and decays gradually so ripples linger naturally
-      targetWaveEnergy += (0.28 - targetWaveEnergy) * Math.min(1, dt * 1.15);
-      waveEnergy += (targetWaveEnergy - waveEnergy) * Math.min(1, dt * 3.4);
-      pointerRipple *= Math.pow(0.28, dt);
+      // The crest builds after the input and subsides gradually as the water settles.
+      var targetWaveEnergy = 0.28 + Math.min(0.65, Math.abs(scrollSlosh) * 0.56 + Math.abs(tiltVel) * 1.8 + pointerRipple * 0.2);
+      waveEnergy += (targetWaveEnergy - waveEnergy) * (1 - Math.exp(-dt / 0.45));
+      pointerRipple *= Math.exp(-dt / 0.6);
 
       // Advance subtle rising bubbles
       var bubbleBoost = 1 + waveEnergy * 0.7;
@@ -605,13 +579,9 @@
     }
 
     function start() {
-      if (prefersReduced || userPaused) {
+      if (!prefersReduced && !userPaused && !rafId && inView && !document.hidden) {
         updateScrollTargets();
-        fillLevel = targetFill;
-        renderFrame(time);
-        return;
-      }
-      if (!rafId && inView && !document.hidden) {
+        lastScrollY = window.scrollY;
         lastTs = 0;
         rafId = window.requestAnimationFrame(tick);
       }
@@ -649,24 +619,648 @@
       start();
     }
 
-    setupGyroscope();
-    window.addEventListener('scroll', onScroll, { passive: true });
+    if (!prefersReduced) setupGyroscope();
     vessel.addEventListener('pointermove', onPointerMove, { passive: true });
     document.addEventListener('visibilitychange', function () {
       if (document.hidden) stop();
       else if (inView) start();
     });
     window.addEventListener('resize', resize, { passive: true });
+    if ('ResizeObserver' in window) new ResizeObserver(resize).observe(vessel);
     resize();
+  }
+
+  /* ========================================================================
+     3. AGENTIC INSPECTION PLATFORM — request → reasoning → tools → pipeline
+     Each finished tool call fills its own slot in the pipeline, so the
+     viewer sees cause and result side by side.
+     ======================================================================== */
+  function initAgentDemo() {
+    var stage = document.querySelector('[data-agent-demo]');
+    if (!stage) return;
+
+    var q = function (sel) { return stage.querySelector(sel); };
+    var qa = function (sel) { return Array.prototype.slice.call(stage.querySelectorAll(sel)); };
+
+    var composer = q('.wk-agent-composer');
+    var composerText = q('[data-composer-text]');
+    var composerSend = q('[data-composer-send]');
+    var statusEl = q('[data-agent-status]');
+    var statusText = q('[data-agent-status-text]');
+    var toggleBtn = q('[data-agent-toggle]');
+    var replayBtn = q('[data-agent-replay]');
+
+    var stepUser = q('[data-step="user"]');
+    var thinkEl = q('[data-step="think"]');
+    var thinkLabel = q('[data-think-label]');
+    var thinkShown = q('[data-think-shown]');
+    var thinkRest = q('[data-think-rest]');
+    var toolsEl = q('[data-step="tools"]');
+    var pipeEl = q('[data-step="pipeline"]');
+    var badge = q('[data-pipe-badge]');
+    var badgeText = q('[data-pipe-badge-text]');
+    var metricsEl = q('[data-pipe-metrics]');
+    var tools = qa('[data-tool]');
+    var nodes = qa('[data-pipe-node]');
+    var links = qa('[data-pipe-link]');
+    var counters = qa('[data-count]');
+
+    var promptStr = '這批外殼有一些刮傷跟凹痕，幫我試試看能不能自動抓出來？';
+    var placeholderStr = '描述想檢測的瑕疵，並附帶 OK / NG 樣本...';
+    var thoughtStr = thinkShown ? thinkShown.textContent : '';
+
+    var timers = [];
+    var rafId = 0;
+    var inView = false;
+    var userPaused = false;
+    var hasStarted = false;
+
+    function clearTimers() {
+      for (var i = 0; i < timers.length; i++) window.clearTimeout(timers[i]);
+      timers = [];
+      if (rafId) window.cancelAnimationFrame(rafId);
+      rafId = 0;
+    }
+
+    function schedule(fn, delay) {
+      var id = window.setTimeout(function () {
+        if (userPaused || document.hidden || prefersReduced) return;
+        fn();
+      }, delay);
+      timers.push(id);
+    }
+
+    function setStatus(kind, text) {
+      if (statusEl) statusEl.setAttribute('data-agent-status', kind);
+      if (statusText) statusText.textContent = text;
+    }
+
+    function setThought(n) {
+      if (!thinkShown || !thinkRest) return;
+      thinkShown.textContent = thoughtStr.slice(0, n);
+      thinkRest.textContent = thoughtStr.slice(n);
+    }
+
+    function setTool(el, state) {
+      if (el) el.setAttribute('data-tool-state', state);
+    }
+
+    function lightNode(idx) {
+      if (nodes[idx]) nodes[idx].classList.add('is-on');
+      for (var i = 0; i < links.length; i++) {
+        if (+links[i].getAttribute('data-pipe-link') === idx) links[i].classList.add('is-on');
+      }
+    }
+
+    function formatCount(el, v) {
+      var dec = +(el.getAttribute('data-decimals') || 0);
+      return v.toFixed(dec) + (el.getAttribute('data-suffix') || '');
+    }
+
+    function countUp(duration) {
+      var t0 = 0;
+      function frame(ts) {
+        if (!t0) t0 = ts;
+        var p = Math.min(1, (ts - t0) / duration);
+        var e = 1 - Math.pow(1 - p, 3);
+        for (var i = 0; i < counters.length; i++) {
+          var c = counters[i];
+          c.textContent = formatCount(c, +c.getAttribute('data-count') * e);
+        }
+        if (p < 1 && !userPaused) rafId = window.requestAnimationFrame(frame);
+        else rafId = 0;
+      }
+      rafId = window.requestAnimationFrame(frame);
+    }
+
+    function setCountersFinal() {
+      for (var i = 0; i < counters.length; i++) {
+        counters[i].textContent = formatCount(counters[i], +counters[i].getAttribute('data-count'));
+      }
+    }
+
+    function showCompleteState() {
+      clearTimers();
+      stage.classList.remove('is-exiting');
+      stage.setAttribute('data-state', 'complete');
+      setStatus('ready', 'Pipeline ready');
+      if (composer) composer.classList.remove('is-typing');
+      if (composerText) composerText.textContent = placeholderStr;
+      if (composerSend) composerSend.classList.remove('is-ready', 'is-sent');
+      if (thinkEl) thinkEl.classList.remove('is-thinking');
+      if (thinkLabel) thinkLabel.textContent = 'Thought · 1.6s';
+      setThought(thoughtStr.length);
+      tools.forEach(function (t) { t.removeAttribute('data-tool-state'); });
+      nodes.forEach(function (n) { n.classList.add('is-on'); });
+      links.forEach(function (l) { l.classList.add('is-on'); });
+      if (badge) badge.removeAttribute('data-pipe-state');
+      if (badgeText) badgeText.textContent = 'PoC Pipeline Ready';
+      if (metricsEl) metricsEl.classList.add('is-visible');
+      setCountersFinal();
+    }
+
+    function resetForRun() {
+      clearTimers();
+      stage.classList.remove('is-exiting');
+      stage.setAttribute('data-state', 'playing');
+      qa('[data-step]').forEach(function (s) { s.classList.remove('is-visible'); });
+      setStatus('idle', 'Composing…');
+      if (thinkEl) thinkEl.classList.remove('is-thinking');
+      if (thinkLabel) thinkLabel.textContent = 'Thinking';
+      setThought(0);
+      tools.forEach(function (t) { setTool(t, 'pending'); });
+      nodes.forEach(function (n) { n.classList.remove('is-on'); });
+      links.forEach(function (l) { l.classList.remove('is-on'); });
+      if (badge) badge.setAttribute('data-pipe-state', 'building');
+      if (badgeText) badgeText.textContent = 'Assembling pipeline…';
+      if (metricsEl) metricsEl.classList.remove('is-visible');
+      for (var i = 0; i < counters.length; i++) counters[i].textContent = formatCount(counters[i], 0);
+      if (composer) composer.classList.add('is-typing');
+      if (composerText) composerText.textContent = '';
+      if (composerSend) composerSend.classList.remove('is-ready', 'is-sent');
+    }
+
+    function reveal(el) {
+      if (el) el.classList.add('is-visible');
+    }
+
+    function runCycle() {
+      if (prefersReduced || userPaused || document.hidden) return;
+      resetForRun();
+
+      // Phase 1 — the request is typed into the composer
+      var charIdx = 0;
+      function typeNext() {
+        charIdx += 1;
+        if (composerText) composerText.textContent = promptStr.slice(0, charIdx);
+        if (charIdx < promptStr.length) {
+          schedule(typeNext, 42);
+        } else {
+          if (composerSend) composerSend.classList.add('is-ready');
+          schedule(sendPrompt, 420);
+        }
+      }
+
+      // Phase 2 — sent; the agent reasons and streams its plan
+      function sendPrompt() {
+        if (composerSend) {
+          composerSend.classList.remove('is-ready');
+          composerSend.classList.add('is-sent');
+        }
+        if (composer) composer.classList.remove('is-typing');
+        if (composerText) composerText.textContent = placeholderStr;
+        reveal(stepUser);
+
+        schedule(function () {
+          if (composerSend) composerSend.classList.remove('is-sent');
+          setStatus('working', 'Thinking');
+          if (thinkEl) thinkEl.classList.add('is-thinking');
+          reveal(thinkEl);
+          streamThought(0);
+        }, 460);
+      }
+
+      function streamThought(n) {
+        setThought(n);
+        if (n < thoughtStr.length) {
+          schedule(function () { streamThought(n + 3); }, 26);
+        } else {
+          schedule(planTools, 260);
+        }
+      }
+
+      // Phase 3 — the plan appears as four pending calls and an empty pipeline
+      function planTools() {
+        if (thinkEl) thinkEl.classList.remove('is-thinking');
+        if (thinkLabel) thinkLabel.textContent = 'Thought · 1.6s';
+        setStatus('working', 'Planned 4 calls');
+        reveal(toolsEl);
+        schedule(function () { reveal(pipeEl); }, 160);
+        schedule(function () { runTool(0); }, 820);
+      }
+
+      // Phase 4 — each call runs, finishes, and fills its pipeline slot
+      function runTool(idx) {
+        if (idx >= tools.length) {
+          schedule(finish, 360);
+          return;
+        }
+        var t = tools[idx];
+        setStatus('working', 'Running ' + (idx + 1) + ' / ' + tools.length);
+        setTool(t, 'running');
+
+        schedule(function () {
+          setTool(t, 'done');
+          lightNode(+t.getAttribute('data-node'));
+          schedule(function () { runTool(idx + 1); }, 300);
+        }, 820);
+      }
+
+      // Phase 5 — pipeline ready, validation numbers count in, hold, loop
+      function finish() {
+        if (badge) badge.removeAttribute('data-pipe-state');
+        if (badgeText) badgeText.textContent = 'PoC Pipeline Ready';
+        if (metricsEl) metricsEl.classList.add('is-visible');
+        setStatus('ready', 'Pipeline ready');
+        countUp(900);
+
+        schedule(function () {
+          stage.classList.add('is-exiting');
+          schedule(function () {
+            if (inView && !userPaused && !prefersReduced) runCycle();
+          }, 360);
+        }, 5600);
+      }
+
+      schedule(typeNext, 380);
+    }
+
+    function syncToggle() {
+      stage.setAttribute('data-paused', userPaused ? 'true' : 'false');
+      if (!toggleBtn) return;
+      toggleBtn.setAttribute('aria-pressed', userPaused ? 'true' : 'false');
+      toggleBtn.setAttribute('aria-label', userPaused ? '播放 Agent 編排演示' : '暫停 Agent 編排演示');
+    }
+
+    if (toggleBtn) {
+      toggleBtn.addEventListener('click', function () {
+        userPaused = !userPaused;
+        syncToggle();
+        if (userPaused) {
+          // Settle on the finished result rather than freezing mid-step
+          showCompleteState();
+        } else if (!prefersReduced) {
+          runCycle();
+        }
+      });
+    }
+
+    if (replayBtn) {
+      replayBtn.addEventListener('click', function () {
+        userPaused = false;
+        syncToggle();
+        if (prefersReduced) showCompleteState();
+        else runCycle();
+      });
+    }
+
+    if (prefersReduced) {
+      showCompleteState();
+      return;
+    }
+
+    if ('IntersectionObserver' in window) {
+      var observer = new IntersectionObserver(
+        function (entries) {
+          inView = entries[0].isIntersecting;
+          if (inView && !userPaused) {
+            if (!hasStarted || timers.length === 0) {
+              hasStarted = true;
+              runCycle();
+            }
+          } else if (!inView) {
+            showCompleteState();
+          }
+        },
+        { threshold: 0.3 }
+      );
+      observer.observe(stage);
+    } else {
+      inView = true;
+      hasStarted = true;
+      runCycle();
+    }
+
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) {
+        showCompleteState();
+      } else if (inView && !userPaused && !prefersReduced) {
+        runCycle();
+      }
+    });
+  }
+
+  /* ========================================================================
+     4. MDIM — Continuous End-to-End Diffusion Sequence + SGIM & Whole-Page Compare
+     ======================================================================== */
+  function initMdimDemo() {
+    var stage = document.querySelector('[data-mdim-demo]');
+    if (!stage) return;
+
+    var q = function (sel) { return stage.querySelector(sel); };
+    var qa = function (sel) { return Array.prototype.slice.call(stage.querySelectorAll(sel)); };
+
+    var progressEl = q('[data-mdim-progress]');
+    var replayBtn = q('[data-mdim-replay]');
+    var toggleBtn = q('[data-mdim-toggle]');
+
+    var modeTabs = qa('[data-mdim-mode]');
+    var stageBtns = qa('[data-mdim-jump]');
+    var frames = qa('[data-frame]');
+
+    var sgimCompare = q('[data-mdim-sgim-compare]');
+    var sgimRange = q('[data-mdim-sgim-range]');
+    var wholeCompare = q('[data-mdim-whole-compare]');
+    var wholeRange = q('[data-mdim-whole-range]');
+
+    // Single unbroken forward timeline: Input -> Mask -> Stage 1 SGI (8) -> Stage 2 FRI+SVAE (6)
+    var TIMELINE = [
+      { layers: ['input'],          stage: 0, dur: 1100 },
+      { layers: ['input', 'mask'],  stage: 0, dur: 1200 },
+      { layers: ['s1-1'],           stage: 1, dur: 260 },
+      { layers: ['s1-2'],           stage: 1, dur: 260 },
+      { layers: ['s1-3'],           stage: 1, dur: 260 },
+      { layers: ['s1-4'],           stage: 1, dur: 260 },
+      { layers: ['s1-5'],           stage: 1, dur: 260 },
+      { layers: ['s1-6'],           stage: 1, dur: 260 },
+      { layers: ['s1-7'],           stage: 1, dur: 260 },
+      { layers: ['s1-8'],           stage: 1, dur: 820 },
+      { layers: ['s2-1'],           stage: 2, dur: 300 },
+      { layers: ['s2-2'],           stage: 2, dur: 300 },
+      { layers: ['s2-3'],           stage: 2, dur: 300 },
+      { layers: ['s2-4'],           stage: 2, dur: 300 },
+      { layers: ['s2-5'],           stage: 2, dur: 300 },
+      { layers: ['s2-6'],           stage: 2, dur: 2600 }
+    ];
+
+    var STAGE_START_IDX = [0, 2, 10];
+
+    var frameTimer = 0;
+    var sgimRaf = 0;
+    var wholeRaf = 0;
+    var inView = false;
+    var userPaused = false;
+    var hasStarted = false;
+    var wholeSwept = false;
+    var sgimSwept = false;
+    var mode = 'pipeline';
+    var curIdx = 0;
+
+    function clearPlayback() {
+      if (frameTimer) window.clearTimeout(frameTimer);
+      frameTimer = 0;
+    }
+
+    function setWipe(el, range, pct) {
+      var clamped = Math.max(4, Math.min(96, pct));
+      if (el) el.style.setProperty('--wipe', clamped.toFixed(2) + '%');
+      if (range) range.value = String(Math.round(clamped));
+    }
+
+    function sweepWipe(el, range, from, to, duration, setRaf, onDone) {
+      var t0 = 0;
+      function tick(ts) {
+        if (!t0) t0 = ts;
+        var p = Math.min(1, (ts - t0) / duration);
+        var e = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+        setWipe(el, range, from + (to - from) * e);
+        if (p < 1) {
+          setRaf(window.requestAnimationFrame(tick));
+        } else {
+          setRaf(0);
+          if (onDone) onDone();
+        }
+      }
+      setRaf(window.requestAnimationFrame(tick));
+    }
+
+    function syncToggle() {
+      stage.setAttribute('data-paused', userPaused ? 'true' : 'false');
+      if (!toggleBtn) return;
+      toggleBtn.setAttribute('aria-pressed', userPaused ? 'true' : 'false');
+      toggleBtn.setAttribute('aria-label', userPaused ? '播放演示' : '暫停演示');
+    }
+
+    function renderFrame(idx) {
+      curIdx = idx;
+      var item = TIMELINE[idx];
+      var keep = item.layers;
+
+      for (var i = 0; i < frames.length; i++) {
+        var el = frames[i];
+        var key = el.getAttribute('data-frame');
+        el.classList.toggle('is-active', keep.indexOf(key) !== -1);
+      }
+
+      if (progressEl) {
+        var stageIdx = item.stage;
+        var stageStart = STAGE_START_IDX[stageIdx] || 0;
+        var stageEnd = stageIdx + 1 < STAGE_START_IDX.length ? STAGE_START_IDX[stageIdx + 1] : TIMELINE.length;
+        var stageSpan = Math.max(1, stageEnd - stageStart);
+        var inStage = (idx - stageStart + 1) / stageSpan;
+        var frac = (stageIdx + inStage) / STAGE_START_IDX.length;
+        progressEl.style.transform = 'scaleX(' + frac.toFixed(4) + ')';
+      }
+
+      for (var s = 0; s < stageBtns.length; s++) {
+        var isCurrent = s === item.stage;
+        stageBtns[s].classList.toggle('is-active', isCurrent);
+        stageBtns[s].setAttribute('aria-pressed', isCurrent ? 'true' : 'false');
+      }
+    }
+
+    function scheduleNext() {
+      clearPlayback();
+      if (prefersReduced || userPaused || document.hidden || mode !== 'pipeline' || !inView) return;
+      stage.setAttribute('data-state', 'playing');
+      var item = TIMELINE[curIdx];
+      frameTimer = window.setTimeout(function () {
+        if (userPaused || document.hidden || mode !== 'pipeline' || !inView) return;
+        var next = (curIdx + 1) % TIMELINE.length;
+        renderFrame(next);
+        scheduleNext();
+      }, item.dur);
+    }
+
+    function setMode(nextMode) {
+      mode = nextMode;
+      stage.setAttribute('data-mode', mode);
+      modeTabs.forEach(function (tab) {
+        var active = tab.getAttribute('data-mdim-mode') === mode;
+        tab.classList.toggle('is-active', active);
+        tab.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+
+      if (mode === 'sgim') {
+        clearPlayback();
+        if (sgimCompare) sgimCompare.classList.add('is-active');
+        if (!sgimSwept && !prefersReduced) {
+          sgimSwept = true;
+          setWipe(sgimCompare, sgimRange, 76);
+          sweepWipe(sgimCompare, sgimRange, 76, 24, 1200, function (id) { sgimRaf = id; }, function () {
+            sweepWipe(sgimCompare, sgimRange, 24, 50, 750, function (id) { sgimRaf = id; });
+          });
+        }
+      } else {
+        if (sgimRaf) { window.cancelAnimationFrame(sgimRaf); sgimRaf = 0; }
+        if (sgimCompare) sgimCompare.classList.remove('is-active');
+        renderFrame(curIdx);
+        if (!userPaused && !prefersReduced) scheduleNext();
+      }
+    }
+
+    // Mode tabs (Continuous Pipeline vs High-Res SGIM Proof)
+    modeTabs.forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        setMode(tab.getAttribute('data-mdim-mode'));
+      });
+    });
+
+    // Clickable 3-stage jump buttons
+    stageBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var stg = +btn.getAttribute('data-mdim-jump');
+        if (mode !== 'pipeline') setMode('pipeline');
+        renderFrame(STAGE_START_IDX[stg] || 0);
+        if (!userPaused && !prefersReduced) scheduleNext();
+      });
+    });
+
+    function bindCompareSlider(el, range, cancelRaf) {
+      if (!el || !range) return;
+
+      function setFromClientX(clientX) {
+        var rect = el.getBoundingClientRect();
+        if (!rect.width) return;
+        var pct = ((clientX - rect.left) / rect.width) * 100;
+        setWipe(el, range, pct);
+      }
+
+      var dragging = false;
+      range.addEventListener('pointerdown', function (e) {
+        if (e.button && e.button !== 0) return;
+        cancelRaf();
+        dragging = true;
+        if (typeof range.setPointerCapture === 'function') {
+          try { range.setPointerCapture(e.pointerId); } catch (err) {}
+        }
+        setFromClientX(e.clientX);
+      });
+
+      range.addEventListener('pointermove', function (e) {
+        if (!dragging) return;
+        setFromClientX(e.clientX);
+      });
+
+      function stopDrag(e) {
+        if (!dragging) return;
+        dragging = false;
+        if (typeof range.releasePointerCapture === 'function') {
+          try { range.releasePointerCapture(e.pointerId); } catch (err) {}
+        }
+      }
+
+      range.addEventListener('pointerup', stopDrag);
+      range.addEventListener('pointercancel', stopDrag);
+
+      // Keep keyboard accessibility (ArrowLeft / ArrowRight) working smoothly
+      range.addEventListener('input', function () {
+        if (dragging) return;
+        cancelRaf();
+        setWipe(el, range, +range.value);
+      });
+    }
+
+    // Interactive SGIM slider
+    bindCompareSlider(sgimCompare, sgimRange, function () {
+      if (sgimRaf) { window.cancelAnimationFrame(sgimRaf); sgimRaf = 0; }
+    });
+
+    // Interactive Whole-Page slider
+    bindCompareSlider(wholeCompare, wholeRange, function () {
+      if (wholeRaf) { window.cancelAnimationFrame(wholeRaf); wholeRaf = 0; }
+    });
+
+    if (toggleBtn) {
+      toggleBtn.addEventListener('click', function () {
+        userPaused = !userPaused;
+        syncToggle();
+        if (userPaused) {
+          clearPlayback();
+          stage.setAttribute('data-state', 'paused');
+        } else {
+          if (mode !== 'pipeline') setMode('pipeline');
+          if (!prefersReduced) scheduleNext();
+        }
+      });
+    }
+
+    if (replayBtn) {
+      replayBtn.addEventListener('click', function () {
+        userPaused = false;
+        syncToggle();
+        if (mode !== 'pipeline') setMode('pipeline');
+        renderFrame(0);
+        if (!prefersReduced) scheduleNext();
+      });
+    }
+
+    if (prefersReduced) {
+      userPaused = true;
+      syncToggle();
+      stage.setAttribute('data-state', 'paused');
+      renderFrame(TIMELINE.length - 1);
+      setWipe(wholeCompare, wholeRange, 50);
+      return;
+    }
+
+    function runWholePageIntroSweep() {
+      if (wholeSwept || prefersReduced) return;
+      wholeSwept = true;
+      setWipe(wholeCompare, wholeRange, 72);
+      sweepWipe(wholeCompare, wholeRange, 72, 28, 1300, function (id) { wholeRaf = id; }, function () {
+        sweepWipe(wholeCompare, wholeRange, 28, 50, 800, function (id) { wholeRaf = id; });
+      });
+    }
+
+    if ('IntersectionObserver' in window) {
+      var observer = new IntersectionObserver(
+        function (entries) {
+          inView = entries[0].isIntersecting;
+          if (inView) {
+            runWholePageIntroSweep();
+            if (!userPaused && mode === 'pipeline') {
+              if (!hasStarted) {
+                hasStarted = true;
+                renderFrame(0);
+              }
+              scheduleNext();
+            }
+          } else {
+            clearPlayback();
+          }
+        },
+        { threshold: 0.2 }
+      );
+      observer.observe(stage);
+    } else {
+      inView = true;
+      hasStarted = true;
+      runWholePageIntroSweep();
+      renderFrame(0);
+      scheduleNext();
+    }
+
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) {
+        clearPlayback();
+      } else if (inView && !userPaused && mode === 'pipeline' && !prefersReduced) {
+        scheduleNext();
+      }
+    });
   }
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', function () {
       initWeatherRadar();
       initExpenseBucket();
+      initAgentDemo();
+      initMdimDemo();
     });
   } else {
     initWeatherRadar();
     initExpenseBucket();
+    initAgentDemo();
+    initMdimDemo();
   }
 })();

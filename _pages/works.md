@@ -2,7 +2,7 @@
 title: "作品集"
 layout: single
 classes: works-page
-excerpt: "AI Research Engineer 作品集：從 DuoAD、LSSGen 前沿研究到超高解析度免訓練瑕疵檢測、獨立產品與硬體原型實作。"
+excerpt: "AI Research Engineer @ Inventec AI Center 作品集：從自主定義問題、DuoAD / LSSGen 論文研究與跨國專利，到 4K+ 免訓練低顯存產線落地與獨立產品實作。"
 sitemap: true
 permalink: /works/
 breadcrumbs: false
@@ -13,52 +13,60 @@ comments: false
 
 <header class="wk-hero" data-enter>
   <div class="wk-container wk-hero__inner">
-    <div class="wk-hero__grid">
-      <div class="wk-hero__copy">
-        <h1 class="wk-hero__title">從前沿研究，<br>到產線與真實產品。</h1>
-        <p class="wk-hero__lead">專注於電腦視覺、異常檢測與生成式模型研究。從國際會議論文與專利，到 4K+ 免訓練瑕疵檢測、獨立 Android 產品與硬體原型的端到端交付。</p>
-        <div class="wk-hero__actions">
-          <a href="#ai-research" class="wk-btn wk-btn--ink">探索旗艦研究 <svg class="wk-arrow" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M3.5 8h9M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-          <a href="/about/" class="wk-btn wk-btn--ghost">完整經歷與履歷</a>
-        </div>
-      </div>
-
-      <div class="wk-hero__ledger">
-        <dl class="wk-proof-strip" aria-label="核心研究與技術亮點">
-          <div class="wk-proof-item">
-            <dt>第一作者論文</dt>
-            <dd><strong>2 篇</strong><span>DuoAD (arXiv ’26) · LSSGen (ICCVW ’25)</span></dd>
-          </div>
-          <div class="wk-proof-item">
-            <dt>申請中專利家族</dt>
-            <dd><strong>6 項</strong><span>台 / 中 / 美 擴散合成與瑕疵檢測</span></dd>
-          </div>
-          <div class="wk-proof-item">
-            <dt>工業視覺落地</dt>
-            <dd><strong>4K+</strong><span>免訓練、極少樣本邊緣瑕疵檢測</span></dd>
-          </div>
-          <div class="wk-proof-item">
-            <dt>擴散模型加速</dt>
-            <dd><strong>1.5×</strong><span>FLUX.1-dev · 54s → 36s</span></dd>
-          </div>
-        </dl>
-
-        <div class="wk-hero__featured" aria-label="旗艦論文快速跳轉">
-          <a href="#ai-research" class="wk-quick-jump">
-            <span class="wk-quick-jump__meta">arXiv ’26</span>
-            <strong>DuoAD</strong>
-            <span class="wk-quick-jump__sub">97.7% MVTec-AD · Training-Free</span>
-            <svg class="wk-arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3.5 8h9M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </a>
-          <a href="#lssgen-section" class="wk-quick-jump">
-            <span class="wk-quick-jump__meta">ICCVW ’25</span>
-            <strong>LSSGen</strong>
-            <span class="wk-quick-jump__sub">1.5× Speedup · 1/16× Attn Cost</span>
-            <svg class="wk-arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3.5 8h9M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </a>
-        </div>
+    <div class="wk-hero__intro">
+      <h1 class="wk-hero__title">從自主定義問題，<br>到學術 SOTA 與產線實際落地。</h1>
+      <p class="wk-hero__role">AI Research Engineer · Inventec AI Center (2024 – Present)</p>
+      <p class="wk-hero__lead">專注電腦視覺、異常檢測、生成式模型與 Agentic AI，完整貫穿自主研究、跨國專利佈局到工廠系統落地交付。</p>
+      <div class="wk-hero__actions">
+        <a href="#ai-research" class="wk-btn wk-btn--ink">探索旗艦研究 <svg class="wk-arrow" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M3.5 8h9M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a href="#production-systems" class="wk-btn wk-btn--ghost">產線系統與架構</a>
+        <a href="/about/" class="wk-link-inline wk-hero__about">關於我 / Resume <svg class="wk-arrow" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M3.5 8h9M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </div>
     </div>
+
+    <ol class="wk-e2e-track" aria-label="從自主規劃到產線落地的完整實踐鏈">
+      <li class="wk-e2e-step">
+        <div class="wk-e2e-step__head">
+          <span class="wk-e2e-step__num">01</span>
+          <strong class="wk-e2e-step__title">自主定義路線</strong>
+        </div>
+        <p class="wk-e2e-step__desc">從產線痛點出發，獨立規劃免訓練檢測與 Agentic 流程。</p>
+        <div class="wk-e2e-step__links">
+          <a href="#agentic-platform" class="wk-e2e-link">Agentic 平台 <svg class="wk-arrow" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3.5 8h9M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </li>
+      <li class="wk-e2e-step">
+        <div class="wk-e2e-step__head">
+          <span class="wk-e2e-step__num">02</span>
+          <strong class="wk-e2e-step__title">學術突破與專利</strong>
+        </div>
+        <p class="wk-e2e-step__desc">2 篇第一作者論文與 6 項台 / 中 / 美專利家族。</p>
+        <div class="wk-e2e-step__links">
+          <a href="#ai-research" class="wk-e2e-link">DuoAD <svg class="wk-arrow" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3.5 8h9M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a href="#lssgen-section" class="wk-e2e-link">LSSGen <svg class="wk-arrow" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3.5 8h9M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </li>
+      <li class="wk-e2e-step">
+        <div class="wk-e2e-step__head">
+          <span class="wk-e2e-step__num">03</span>
+          <strong class="wk-e2e-step__title">克服部署瓶頸</strong>
+        </div>
+        <p class="wk-e2e-step__desc">4K+ 原生解析、免訓練與 &lt; 4 GB 邊緣即時推論。</p>
+        <div class="wk-e2e-step__links">
+          <a href="#ind-track-laptop" class="wk-e2e-link">筆電產線引擎 <svg class="wk-arrow" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3.5 8h9M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </li>
+      <li class="wk-e2e-step">
+        <div class="wk-e2e-step__head">
+          <span class="wk-e2e-step__num">04</span>
+          <strong class="wk-e2e-step__title">進廠交付與超越商用</strong>
+        </div>
+        <p class="wk-e2e-step__desc">2 週獨立交付、99.9%+ Recall，計量超越商業 AOI。</p>
+        <div class="wk-e2e-step__links">
+          <a href="#ind-track-server" class="wk-e2e-link">伺服器計量系統 <svg class="wk-arrow" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3.5 8h9M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </li>
+    </ol>
   </div>
 </header>
 
@@ -66,6 +74,7 @@ comments: false
   <div class="wk-container wk-subnav__inner">
     <div class="wk-subnav__links">
       <a href="#ai-research" class="is-active">AI Research</a>
+      <a href="#production-systems">Production Systems</a>
       <a href="#applied-ai">Applied AI</a>
       <a href="#personal-products">Independent Products</a>
       <a href="#visual-interactive">Visual &amp; Interactive</a>
@@ -262,7 +271,333 @@ comments: false
 </section>
 
 <!-- ========================================================================
-     CHAPTER 2: APPLIED AI & RESEARCH (FEATURED GALLERY + COMPACT INDEX)
+     CHAPTER 2: PRODUCTION SYSTEMS & ARCHITECTURE (NDA-SAFE BLUEPRINTS)
+     ======================================================================== -->
+<section class="wk-band wk-band--white" id="production-systems" aria-labelledby="heading-production-systems">
+  <div class="wk-container">
+    <div class="wk-section-head">
+      <h2 id="heading-production-systems">Production Systems &amp; Architecture</h2>
+      <p>結合深度學習、經典視覺計量與 Agent 流程，獨立完成演算法核心、後端服務與前端介面的整合與交付。</p>
+    </div>
+    <p class="wk-nda-note">以下皆為去識別化之概念示意與模擬流程，實際部署架構與細節略有差異。</p>
+
+    <div class="wk-system-list">
+      <article class="wk-system-row wk-system-row--industrial">
+        <div class="wk-ind-header">
+          <div class="wk-system-row__head">
+            <h3>Industrial Inspection Systems</h3>
+            <span class="wk-card__year">2025 – 2026</span>
+          </div>
+          <p class="wk-card__highlight">512–4K+ Resolution · Training-Free · Real-Time (&lt; 4 GB VRAM) · 產線實拍數據驗證 99.9%+ Recall</p>
+          <div class="wk-ind-header__meta">
+            <p class="wk-card__desc">繼團隊初版 detector training based 系統後，我將核心演進為免訓練即時 ViT based 異常檢測（DuoAD），並整合 FastAPI 與 Windows App 完成工廠交付，橫跨筆電外觀與伺服器連接器等產線落地。</p>
+            <ul class="wk-skill-row">
+              <li>DuoAD</li>
+              <li>OpenCV Metrology</li>
+              <li>Edge &lt; 4GB VRAM</li>
+              <li>FastAPI</li>
+              <li>Windows App</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="wk-ind-board" aria-label="產線瑕疵檢測系統架構：以 DuoAD 免訓練 ViT based 異常檢測為共用核心，分別落地於筆電外觀瑕疵檢測（FastAPI）與伺服器連接器 Pin 異常與偏移檢測（Windows App）兩套產線系統">
+          <div class="wk-ind-core">
+            <div class="wk-ind-core__title">
+              <span class="wk-dot wk-dot--amber" aria-hidden="true"></span>
+              <strong>DuoAD Anomaly Engine</strong>
+              <span class="wk-ind-core__role">Shared Core · ViT-Based AD</span>
+            </div>
+            <div class="wk-ind-core__specs">
+              <span>Training-Free</span>
+              <span>512–4K+ Native Resolution</span>
+              <span>&lt; 4 GB VRAM</span>
+            </div>
+          </div>
+
+          <div class="wk-ind-branch" aria-hidden="true">
+            <svg viewBox="0 0 1000 18" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M500 0 V9 H250 V18" stroke="#111317" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+              <path d="M500 0 V9 H750 V18" stroke="#a31616" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+            </svg>
+          </div>
+
+          <div class="wk-ind-tracks">
+            <section class="wk-ind-track" aria-labelledby="ind-track-laptop">
+              <div class="wk-ind-track__head">
+                <h4 id="ind-track-laptop">筆電外觀瑕疵檢測</h4>
+                <span class="wk-ind-track__badge">Laptop Line</span>
+              </div>
+
+              <div class="wk-ind-flow" role="list" aria-label="筆電外觀瑕疵檢測流程">
+                <div class="wk-ind-node" role="listitem">
+                  <strong>Laptop Image Input</strong>
+                  <span>512–4096+ px</span>
+                </div>
+                <svg class="wk-ind-flow__arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2.5 8h10M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <div class="wk-ind-node wk-ind-node--core" role="listitem">
+                  <strong>DuoAD</strong>
+                  <span>Shared Core</span>
+                </div>
+                <svg class="wk-ind-flow__arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2.5 8h10M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <div class="wk-ind-node wk-ind-node--out" role="listitem">
+                  <strong>FastAPI</strong>
+                  <span>Factory Service</span>
+                </div>
+              </div>
+
+              <p class="wk-ind-track__desc">以免訓練即時 ViT based 異常檢測取代需標註訓練之流程，彈性支援 512–4096+ 解析度影像於 &lt; 4 GB VRAM 即時推論，達成 99.9%+ Recall 與個位數誤報。</p>
+
+              <dl class="wk-ind-kpis" aria-label="筆電外觀瑕疵檢測關鍵指標">
+                <div class="wk-ind-kpi">
+                  <dt>實拍 Recall</dt>
+                  <dd>99.9%+</dd>
+                </div>
+                <div class="wk-ind-kpi">
+                  <dt>誤報表現</dt>
+                  <dd>個位數 FP</dd>
+                </div>
+                <div class="wk-ind-kpi">
+                  <dt>512–4K+ 顯存</dt>
+                  <dd>&lt; 4 GB</dd>
+                </div>
+              </dl>
+            </section>
+
+            <section class="wk-ind-track wk-ind-track--server" aria-labelledby="ind-track-server">
+              <div class="wk-ind-track__head">
+                <h4 id="ind-track-server">伺服器連接器 Pin 異常與偏移檢測</h4>
+                <span class="wk-ind-track__badge wk-ind-track__badge--brand">Server Line</span>
+              </div>
+
+              <div class="wk-ind-flow" role="list" aria-label="伺服器連接器 Pin 異常與偏移檢測流程">
+                <div class="wk-ind-node" role="listitem">
+                  <strong>Server Pin Input</strong>
+                  <span>Same AOI Hardware</span>
+                </div>
+                <svg class="wk-ind-flow__arrow wk-ind-flow__arrow--brand" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2.5 8h10M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <div class="wk-ind-node-stack" role="listitem">
+                  <div class="wk-ind-node wk-ind-node--core wk-ind-node--compact">
+                    <strong>DuoAD</strong>
+                    <span>Pin 異常</span>
+                  </div>
+                  <div class="wk-ind-node wk-ind-node--brand wk-ind-node--compact">
+                    <strong>OpenCV Metrology</strong>
+                    <span>微米偏移計量</span>
+                  </div>
+                </div>
+                <svg class="wk-ind-flow__arrow wk-ind-flow__arrow--brand" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2.5 8h10M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <div class="wk-ind-node wk-ind-node--out" role="listitem">
+                  <strong>Windows App</strong>
+                  <span>Factory Delivery</span>
+                </div>
+              </div>
+
+              <p class="wk-ind-track__desc">共用 DuoAD 於 2 天完成 Pin 異常 PoC、2 週完成演算法與 Windows App 交付；另於相同相機硬體下，1 週內以獨立自研 OpenCV 微米級幾何計量超越既有商業 AOI，通過 AI 伺服器客戶精度驗證。</p>
+
+              <dl class="wk-ind-kpis" aria-label="伺服器連接器檢測關鍵指標">
+                <div class="wk-ind-kpi">
+                  <dt>PoC → App 交付</dt>
+                  <dd>2 天 / 2 週</dd>
+                </div>
+                <div class="wk-ind-kpi">
+                  <dt>OpenCV 計量</dt>
+                  <dd>1 週自研</dd>
+                </div>
+                <div class="wk-ind-kpi">
+                  <dt>客戶驗證</dt>
+                  <dd class="is-brand">精度優於商業 AOI</dd>
+                </div>
+              </dl>
+            </section>
+          </div>
+        </div>
+      </article>
+
+      <article class="wk-system-row wk-system-row--agent" id="agentic-platform">
+        <div class="wk-system-row__copy">
+          <div class="wk-system-row__head">
+            <h3>Agentic Inspection Automation Platform</h3>
+            <span class="wk-card__year">2025 – 2026</span>
+          </div>
+          <p class="wk-card__highlight">獨立架構與開發 · 自然語言驅動多模型視覺檢測工作流</p>
+          <p class="wk-card__desc">解決產線檢測需求繁雜、人工評估耗時的痛點。獨立完成前後端架構與 Agent 編排，讓系統自動完成資料收件分流，並依需求調度與組合多種視覺模型。</p>
+          <ul class="wk-system-points">
+            <li><strong>獨立全端開發</strong>：負責系統架構、Agent 工具編排、FastAPI 後端 API 與 React 前端介面。</li>
+            <li><strong>縮減人工評估成本</strong>：標準化案件提交與可行性自動分流，快速生成客製化異常檢測管線。</li>
+          </ul>
+          <ul class="wk-skill-row">
+            <li>LangChain Deep Agents</li>
+            <li>FastAPI</li>
+            <li>React</li>
+            <li>Multi-Model Orchestration</li>
+            <li>Workflow Automation</li>
+          </ul>
+        </div>
+
+        <div class="wk-agent-stage" data-agent-demo data-state="complete" aria-label="Agentic 檢測自動化平台互動演示：輸入產線需求後，Agent 先推理規劃，再依序呼叫四個工具，逐步組裝出完整的視覺檢測管線並回報驗證指標">
+          <div class="wk-agent-bar">
+            <div class="wk-agent-bar__brand">
+              <span class="wk-agent-bar__title">Inspection Agent</span>
+              <span class="wk-agent-status" data-agent-status="ready">
+                <span class="wk-agent-status__dot" aria-hidden="true"></span>
+                <span data-agent-status-text>Pipeline ready</span>
+              </span>
+            </div>
+            <div class="wk-agent-bar__controls">
+              <button type="button" class="wk-agent-ctrl" data-agent-replay aria-label="重播 Agent 編排演示" title="重播演示">
+                <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M2.5 8a5.5 5.5 0 1 1 1.4 3.65M2.5 12V8.5H6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span>重播</span>
+              </button>
+              <button type="button" class="wk-agent-ctrl" data-agent-toggle aria-pressed="false" aria-label="暫停 Agent 編排演示" title="暫停 / 播放">
+                <svg class="wk-agent-icon--pause" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M5.5 3.5v9M10.5 3.5v9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                <svg class="wk-agent-icon--play" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M5 3.5 12.5 8 5 12.5z" fill="currentColor"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="wk-agent-stream" data-agent-stream>
+            <!-- 1. User request -->
+            <div class="wk-agent-msg wk-agent-msg--user" data-step="user">
+              <div class="wk-agent-bubble">
+                <p>這批外殼有一些刮傷跟凹痕，幫我試試看能不能自動抓出來？</p>
+                <div class="wk-agent-attach">
+                  <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M2 4.5A1.5 1.5 0 0 1 3.5 3h3l1.3 1.5h4.7A1.5 1.5 0 0 1 14 6v5.5a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 2 11.5z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+                  <span>housing_4k_samples/</span>
+                  <em>20 OK · 15 NG · 4K+</em>
+                </div>
+              </div>
+            </div>
+
+            <!-- 2. Reasoning (streams in) -->
+            <div class="wk-agent-think" data-step="think">
+              <div class="wk-agent-think__head">
+                <span class="wk-agent-think__spinner" aria-hidden="true"></span>
+                <svg class="wk-agent-think__check" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span class="wk-agent-think__label" data-think-label>Thought · 1.6s</span>
+              </div>
+              <p class="wk-agent-think__body" data-think-body><span data-think-shown>樣本數偏少（20 OK / 15 NG）且為 4K+ 高解析影像，不適合直接訓練偵測模型。先以 ROI Align 對齊目標區域，再以 DuoAD 搭配 High-Resolution Optimization 進行免訓練檢測，於剩餘 27 張驗證 Recall 與誤漏報。</span><span class="wk-agent-think__rest" data-think-rest aria-hidden="true"></span></p>
+            </div>
+
+            <!-- 3. Planned tool calls: pending -> running -> done -->
+            <ol class="wk-agent-tools" data-step="tools" aria-label="Agent 工具呼叫紀錄">
+              <li class="wk-tool-card" data-tool data-node="0">
+                <span class="wk-tool-card__state" aria-hidden="true">
+                  <span class="wk-tool-card__spinner"></span>
+                  <svg class="wk-tool-card__check" viewBox="0 0 16 16" width="10" height="10"><path d="M3.5 8.5 6.5 11.5 12.5 4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+                <span class="wk-tool-card__main">
+                  <code class="wk-tool-card__name">inspect_dataset</code>
+                  <code class="wk-tool-card__arg">housing_4k_samples/</code>
+                </span>
+                <span class="wk-tool-card__res">20 OK · 15 NG</span>
+              </li>
+              <li class="wk-tool-card" data-tool data-node="1">
+                <span class="wk-tool-card__state" aria-hidden="true">
+                  <span class="wk-tool-card__spinner"></span>
+                  <svg class="wk-tool-card__check" viewBox="0 0 16 16" width="10" height="10"><path d="M3.5 8.5 6.5 11.5 12.5 4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+                <span class="wk-tool-card__main">
+                  <code class="wk-tool-card__name">roi_align</code>
+                  <code class="wk-tool-card__arg">mode="auto_align"</code>
+                </span>
+                <span class="wk-tool-card__res">35 ROI aligned</span>
+              </li>
+              <li class="wk-tool-card wk-tool-card--brand" data-tool data-node="2">
+                <span class="wk-tool-card__state" aria-hidden="true">
+                  <span class="wk-tool-card__spinner"></span>
+                  <svg class="wk-tool-card__check" viewBox="0 0 16 16" width="10" height="10"><path d="M3.5 8.5 6.5 11.5 12.5 4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+                <span class="wk-tool-card__main">
+                  <code class="wk-tool-card__name">duoad.run_eval</code>
+                  <code class="wk-tool-card__arg">ref=8 OK, high_res_opt=true</code>
+                </span>
+                <span class="wk-tool-card__res">thr = 0.62</span>
+              </li>
+              <li class="wk-tool-card" data-tool data-node="3">
+                <span class="wk-tool-card__state" aria-hidden="true">
+                  <span class="wk-tool-card__spinner"></span>
+                  <svg class="wk-tool-card__check" viewBox="0 0 16 16" width="10" height="10"><path d="M3.5 8.5 6.5 11.5 12.5 4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+                <span class="wk-tool-card__main">
+                  <code class="wk-tool-card__name">export_poc_pipeline</code>
+                  <code class="wk-tool-card__arg">report + web_ui</code>
+                </span>
+                <span class="wk-tool-card__res">PoC ready</span>
+              </li>
+            </ol>
+
+            <!-- 4. Pipeline: each finished tool fills its node -->
+            <div class="wk-agent-pipe" data-step="pipeline">
+              <div class="wk-agent-pipe__head">
+                <span class="wk-agent-pipe__badge" data-pipe-badge>
+                  <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span data-pipe-badge-text>PoC Pipeline Ready</span>
+                </span>
+                <span class="wk-agent-pipe__meta">Val: 27 imgs (12 OK / 15 NG)</span>
+              </div>
+
+              <div class="wk-pipe-flow" role="list" aria-label="自動組裝完成之視覺檢測管線">
+                <div class="wk-pipe-node" role="listitem" data-pipe-node="0">
+                  <span class="wk-pipe-node__tag">INPUT</span>
+                  <strong>4K+ Frame</strong>
+                </div>
+                <span class="wk-pipe-link" data-pipe-link="1" aria-hidden="true"></span>
+                <div class="wk-pipe-node" role="listitem" data-pipe-node="1">
+                  <span class="wk-pipe-node__tag">PREPROCESS</span>
+                  <strong>ROI Align</strong>
+                </div>
+                <span class="wk-pipe-link" data-pipe-link="2" aria-hidden="true"></span>
+                <div class="wk-pipe-node wk-pipe-node--brand" role="listitem" data-pipe-node="2">
+                  <span class="wk-pipe-node__tag">HIGH-RES OPT</span>
+                  <strong>DuoAD</strong>
+                </div>
+                <span class="wk-pipe-link" data-pipe-link="3" aria-hidden="true"></span>
+                <div class="wk-pipe-node wk-pipe-node--out" role="listitem" data-pipe-node="3">
+                  <span class="wk-pipe-node__tag">OUTPUT</span>
+                  <strong>OK / NG</strong>
+                </div>
+              </div>
+
+              <dl class="wk-pipe-metrics" data-pipe-metrics aria-label="驗證集檢測指標">
+                <div class="wk-pipe-metric">
+                  <dt>Recall</dt>
+                  <dd class="is-brand" data-count="100" data-suffix="%">100%</dd>
+                </div>
+                <div class="wk-pipe-metric">
+                  <dt>Precision</dt>
+                  <dd data-count="93.8" data-decimals="1" data-suffix="%">93.8%</dd>
+                </div>
+                <div class="wk-pipe-metric">
+                  <dt>FP</dt>
+                  <dd data-count="1">1</dd>
+                </div>
+                <div class="wk-pipe-metric">
+                  <dt>FN</dt>
+                  <dd class="is-brand" data-count="0">0</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+
+          <!-- Composer -->
+          <div class="wk-agent-composer" aria-hidden="true">
+            <div class="wk-agent-composer__input">
+              <span class="wk-agent-composer__text" data-composer-text>描述想檢測的瑕疵，並附帶 OK / NG 樣本...</span>
+              <span class="wk-agent-composer__caret" data-composer-caret></span>
+            </div>
+            <span class="wk-agent-composer__send" data-composer-send>
+              <svg viewBox="0 0 16 16" width="13" height="13"><path d="M8 12.5V3.5M4.2 7.2 8 3.4l3.8 3.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ========================================================================
+     CHAPTER 3: APPLIED AI & RESEARCH (FEATURED GALLERY + COMPACT INDEX)
      ======================================================================== -->
 <section class="wk-band wk-band--alabaster" id="applied-ai" aria-labelledby="heading-applied-ai">
   <div class="wk-container">
@@ -272,27 +607,139 @@ comments: false
     </div>
 
     <div class="wk-grid">
-      <article class="wk-card wk-card--wide wk-card--contain wk-card--linked">
+      <article class="wk-card wk-card--wide wk-card--mdim">
         <div class="wk-card__header">
           <div>
-            <h3>漫畫修補 (Inpainting) &amp; 漫畫復原 (Restoration)</h3>
-            <p class="wk-card__highlight">NTUST 碩士論文 · User Study 優於 LaMa、Stable Diffusion 與 Xie et al.</p>
+            <h3>漫畫修補與復原 · Manga Inpainting &amp; Restoration</h3>
+            <p class="wk-card__highlight">兩階段 Cascade 解決高解析度失真，端到端完成對話框修補、畫格延展與去泛黃</p>
           </div>
-          <span class="wk-card__year">2024</span>
+          <span class="wk-card__year">NTUST 碩士論文 · 2024</span>
         </div>
-        <p class="wk-card__desc">改良 Latent Diffusion 於黑白漫畫修補的結構失真問題，並設計 Symmetric VAE 去除老化紙本漫畫的髒污與泛黃。</p>
-        <div class="wk-media wk-media--panorama">
-          <a href="/assets/imgs/Projects/Software/AI/MDIM/Inpainting.jpg"><img loading="lazy" src="/assets/imgs/Projects/Software/AI/MDIM/Inpainting.jpg" alt="漫畫修補與復原流程：輸入、模型處理與輸出結果"></a>
+
+        <div class="wk-mdim" data-mdim-demo data-mode="pipeline" data-state="playing" aria-label="MDIM 端到端漫畫修補與復原演示">
+          <div class="wk-mdim__grid">
+            <!-- LEFT: Continuous End-to-End Diffusion Sequence + SGIM High-Res Compare -->
+            <div class="wk-mdim__col">
+              <div class="wk-mdim__figure">
+                <div class="wk-mdim__head">
+                  <div class="wk-mdim__tabs" role="tablist" aria-label="檢視模式">
+                    <button type="button" class="wk-mdim__tab is-active" role="tab" aria-selected="true" data-mdim-mode="pipeline">去噪流程</button>
+                    <button type="button" class="wk-mdim__tab" role="tab" aria-selected="false" data-mdim-mode="sgim">Cascade 對比</button>
+                  </div>
+                  <div class="wk-mdim__controls">
+                    <button type="button" class="wk-mdim__icon-btn" data-mdim-replay aria-label="重播演示" title="重播">
+                      <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2.5 8a5.5 5.5 0 1 1 1.4 3.65M2.5 12V8.5H6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
+                    <button type="button" class="wk-mdim__icon-btn" data-mdim-toggle aria-pressed="false" aria-label="暫停演示" title="暫停 / 播放">
+                      <svg class="wk-mdim__icon-pause" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M5.5 3.5v9M10.5 3.5v9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                      <svg class="wk-mdim__icon-play" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M5 3.5 12.5 8 5 12.5z" fill="currentColor"/></svg>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="wk-mdim__frame" data-mdim-frame>
+                  <!-- 01: Aged scan + binary mask -->
+                  <img class="wk-mdim__layer is-active" data-frame="input" src="/assets/imgs/works/mdim/input.jpg" alt="老化泛黃的漫畫掃描原圖，包含待修補對話框與待延展底部區域">
+                  <img class="wk-mdim__layer wk-mdim__layer--mask" data-frame="mask" src="/assets/imgs/works/mdim/mask.png" alt="" aria-hidden="true">
+
+                  <!-- 02: Stage 1 SGI continuous denoising -->
+                  <img class="wk-mdim__layer wk-mdim__layer--seq" data-frame="s1-1" src="/assets/imgs/works/mdim/s1-1.jpg" alt="" aria-hidden="true">
+                  <img class="wk-mdim__layer wk-mdim__layer--seq" data-frame="s1-2" src="/assets/imgs/works/mdim/s1-2.jpg" alt="" aria-hidden="true">
+                  <img class="wk-mdim__layer wk-mdim__layer--seq" data-frame="s1-3" src="/assets/imgs/works/mdim/s1-3.jpg" alt="" aria-hidden="true">
+                  <img class="wk-mdim__layer wk-mdim__layer--seq" data-frame="s1-4" src="/assets/imgs/works/mdim/s1-4.jpg" alt="" aria-hidden="true">
+                  <img class="wk-mdim__layer wk-mdim__layer--seq" data-frame="s1-5" src="/assets/imgs/works/mdim/s1-5.jpg" alt="" aria-hidden="true">
+                  <img class="wk-mdim__layer wk-mdim__layer--seq" data-frame="s1-6" src="/assets/imgs/works/mdim/s1-6.jpg" alt="" aria-hidden="true">
+                  <img class="wk-mdim__layer wk-mdim__layer--seq" data-frame="s1-7" src="/assets/imgs/works/mdim/s1-7.jpg" alt="" aria-hidden="true">
+                  <img class="wk-mdim__layer wk-mdim__layer--seq" data-frame="s1-8" src="/assets/imgs/works/mdim/s1-8.jpg" alt="Stage 1 低解析度 SGI 建構完成之全域結構" aria-hidden="true">
+
+                  <!-- 03: Stage 2 FRI + SVAE continuous refinement -->
+                  <img class="wk-mdim__layer wk-mdim__layer--seq" data-frame="s2-1" src="/assets/imgs/works/mdim/s2-1.jpg" alt="" aria-hidden="true">
+                  <img class="wk-mdim__layer wk-mdim__layer--seq" data-frame="s2-2" src="/assets/imgs/works/mdim/s2-2.jpg" alt="" aria-hidden="true">
+                  <img class="wk-mdim__layer wk-mdim__layer--seq" data-frame="s2-3" src="/assets/imgs/works/mdim/s2-3.jpg" alt="" aria-hidden="true">
+                  <img class="wk-mdim__layer wk-mdim__layer--seq" data-frame="s2-4" src="/assets/imgs/works/mdim/s2-4.jpg" alt="" aria-hidden="true">
+                  <img class="wk-mdim__layer wk-mdim__layer--seq" data-frame="s2-5" src="/assets/imgs/works/mdim/s2-5.jpg" alt="" aria-hidden="true">
+                  <img class="wk-mdim__layer wk-mdim__layer--seq" data-frame="s2-6" src="/assets/imgs/works/mdim/s2-6.jpg" alt="Stage 2 原解析度 FRI 與 Symmetric VAE 完工之純黑白高解析度成果">
+
+                  <!-- SGIM High-Res Comparison -->
+                  <div class="wk-mdim__compare" data-mdim-sgim-compare style="--wipe: 50%;">
+                    <img class="wk-mdim__compare-after" src="/assets/imgs/works/mdim/with-sgim.jpg" alt="導入兩階段 Cascade 的高解析度修補結果：服裝輪廓與網點完整連貫">
+                    <img class="wk-mdim__compare-before" src="/assets/imgs/works/mdim/no-sgim.jpg" alt="未導入 Cascade 直接高解析度修補的結果：出現衣物斷裂與結構失真">
+                    <span class="wk-mdim__tag wk-mdim__tag--left">no Cascade</span>
+                    <span class="wk-mdim__tag wk-mdim__tag--right">Cascade</span>
+                    <div class="wk-mdim__divider" aria-hidden="true">
+                      <span class="wk-mdim__knob">
+                        <svg viewBox="0 0 16 16" width="12" height="12"><path d="M5.5 4.5 2 8l3.5 3.5M10.5 4.5 14 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                      </span>
+                    </div>
+                    <input type="range" class="wk-mdim__range" data-mdim-sgim-range min="6" max="94" value="50" aria-label="拖曳比較 no Cascade 與 Cascade 高解析度修補差異">
+                  </div>
+                </div>
+
+                <div class="wk-mdim__timeline" data-mdim-timeline>
+                  <div class="wk-mdim__track" aria-hidden="true">
+                    <span class="wk-mdim__progress" data-mdim-progress></span>
+                  </div>
+                  <div class="wk-mdim__steps">
+                    <button type="button" class="wk-mdim__step is-active" aria-pressed="true" data-mdim-jump="0">01 原圖</button>
+                    <button type="button" class="wk-mdim__step" aria-pressed="false" data-mdim-jump="1">02 SGI 結構</button>
+                    <button type="button" class="wk-mdim__step" aria-pressed="false" data-mdim-jump="2">03 FRI 精修</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- RIGHT: Whole-Page Manga Before -> After Comparison -->
+            <div class="wk-mdim__col wk-mdim__col--whole">
+              <div class="wk-mdim__figure wk-mdim__figure--whole">
+                <div class="wk-mdim__head">
+                  <span class="wk-mdim__label">整頁修補對比</span>
+                </div>
+
+                <div class="wk-mdim__whole-frame" data-mdim-whole-compare style="--wipe: 50%;">
+                  <img class="wk-mdim__compare-after" src="/assets/imgs/works/mdim/whole-after.jpg" alt="整頁漫畫經 MDIM 端到端修補完工結果：所有對話框移除並完整補齊背景、髮絲與速度線">
+                  <img class="wk-mdim__compare-before" src="/assets/imgs/works/mdim/whole-before.jpg" alt="整頁漫畫原圖：包含多個對話框遮擋人物與背景">
+                  <span class="wk-mdim__tag wk-mdim__tag--left">原圖</span>
+                  <span class="wk-mdim__tag wk-mdim__tag--right">MDIM</span>
+                  <div class="wk-mdim__divider" aria-hidden="true">
+                    <span class="wk-mdim__knob">
+                      <svg viewBox="0 0 16 16" width="12" height="12"><path d="M5.5 4.5 2 8l3.5 3.5M10.5 4.5 14 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </span>
+                  </div>
+                  <input type="range" class="wk-mdim__range" data-mdim-whole-range min="4" max="96" value="50" aria-label="拖曳比較整頁漫畫原圖與 MDIM 完工差異">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <dl class="wk-mdim__metrics" aria-label="MDIM 量化評估亮點">
+            <div class="wk-mdim__metric">
+              <dt>Inpainting CMMD</dt>
+              <dd class="is-brand">0.033</dd>
+              <dd class="wk-mdim__metric-sub">vs SD 0.127 · LaMa 0.143</dd>
+            </div>
+            <div class="wk-mdim__metric">
+              <dt>Restoration PSNR</dt>
+              <dd>25.16 dB</dd>
+              <dd class="wk-mdim__metric-sub">vs DE-GAN 9.90 dB</dd>
+            </div>
+            <div class="wk-mdim__metric">
+              <dt>User Study</dt>
+              <dd class="is-brand">#1</dd>
+              <dd class="wk-mdim__metric-sub">vs LaMa / SD / Xie et al.</dd>
+            </div>
+          </dl>
         </div>
+
         <div class="wk-card__footer">
           <ul class="wk-skill-row">
             <li>Latent Diffusion</li>
+            <li>Two-Stage Cascade</li>
             <li>Symmetric VAE</li>
-            <li>Image Restoration</li>
             <li>PyTorch</li>
           </ul>
           <div class="wk-card__links">
             <a href="https://imrton.github.io/%E5%B0%88%E6%A1%88/MangaInpainting/" class="wk-link-inline">Project Page <svg class="wk-arrow" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M3.5 8h9M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            <a href="https://github.com/ImRTon/Manga-Diffusion-Inpaint" class="wk-link-inline">GitHub <svg class="wk-arrow" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M3.5 8h9M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           </div>
         </div>
       </article>
@@ -526,7 +973,7 @@ comments: false
     <div class="wk-container">
       <div class="wk-section-head">
         <h2 id="heading-products">Independent Products</h2>
-        <p>結合 Agentic Engineering 工作流，從問題定義、介面設計到原生 Android 程式碼架構獨立完成 0→1 交付。</p>
+        <p>運用 AI 輔助開發流程，從問題定義、介面設計到原生 Android 實作，獨立完成並開源的個人應用。</p>
       </div>
     </div>
   </div>
@@ -549,16 +996,41 @@ comments: false
         </g>
 
         <g class="wk-weather-map__taiwan">
-          <path class="wk-weather-map__island" d="M 978 136 C 992 136, 1008 144, 1024 156 C 1038 166, 1046 176, 1040 186 C 1029 198, 1018 206, 1019 222 C 1020 236, 1022 248, 1014 272 C 1005 298, 998 326, 991 356 C 984 386, 976 418, 966 448 C 956 476, 943 502, 934 528 C 926 552, 926 580, 923 604 C 921 614, 913 614, 910 603 C 908 594, 905 588, 902 595 C 899 601, 892 597, 891 584 C 889 564, 882 544, 871 524 C 858 500, 842 478, 833 450 C 824 422, 822 392, 827 360 C 832 328, 846 296, 864 266 C 882 236, 902 206, 924 182 C 942 162, 958 148, 968 140 C 972 137, 975 136, 978 136 Z"/>
+          <!-- Natural Earth 1:10m Admin 0 (v5.1.2), public domain.
+               Coastlines use a north-up equirectangular projection at 23.6°N. -->
+          <path class="wk-weather-map__island" d="M 1045.1 183.5 1034.5 196.9 1032.3 207.6 1034.1 218.7 1033.4 226.5 1035.0 229.5 1042.0 233.0
+            1036.7 234.1 1038.6 239.7 1038.2 242.4 1035.3 244.1 1036.6 249.4 1028.9 256.3 1029.0 261.2
+            1026.1 270.4 1027.9 273.6 1019.0 283.6 1018.2 286.3 1013.7 290.0 1011.0 298.9 1006.6 306.3
+            1009.4 315.0 1007.1 319.6 997.9 360.4 995.5 365.2 987.9 409.6 981.0 422.0 979.9 437.4 977.5 442.3
+            973.1 446.1 966.9 463.6 961.2 472.3 952.8 479.9 952.8 485.7 951.2 489.0 932.0 506.1 927.1 516.5
+            921.6 524.5 918.3 538.8 913.0 549.9 912.7 590.7 910.7 597.3 907.1 600.4 907.7 612.0 905.5 608.6
+            898.3 604.3 894.4 603.3 894.2 606.6 891.4 607.4 889.6 605.8 890.2 601.2 887.2 595.4 887.4 587.5
+            889.2 582.6 879.4 557.1 872.8 546.0 866.1 541.3 865.3 538.8 852.6 530.7 848.4 530.5 842.0 525.4
+            836.1 517.0 842.4 524.6 839.7 517.4 830.2 505.8 831.8 501.5 831.1 498.7 825.1 487.1 825.6 480.4
+            822.0 474.2 820.5 464.4 817.7 460.6 821.3 456.0 820.8 453.4 817.7 453.0 815.7 456.9 814.0 456.8
+            813.2 451.0 811.2 450.2 807.9 453.0 806.4 451.7 807.0 447.2 811.8 445.7 812.3 444.2 807.0 442.3
+            807.0 441.3 810.8 441.3 807.0 436.6 807.3 434.6 810.5 432.3 809.5 428.7 813.4 417.5 815.4 416.4
+            813.6 415.1 814.4 413.1 818.5 412.5 818.1 411.0 814.9 411.5 814.9 409.8 816.1 407.1 820.5 407.0
+            816.7 397.9 817.7 395.1 816.2 394.4 819.6 388.7 815.4 389.0 815.4 384.7 817.6 382.2 817.8 368.1
+            821.4 359.5 823.1 350.3 827.6 342.8 830.4 340.7 832.5 334.3 837.0 329.5 844.5 311.8 852.4 303.5
+            853.7 295.7 862.9 284.7 865.3 275.6 871.3 262.9 883.0 249.1 889.9 231.7 893.2 230.8 899.7 223.5
+            905.9 223.4 905.5 220.8 911.7 212.6 916.6 202.2 915.7 199.4 918.7 192.7 922.3 189.8 923.6 184.8
+            929.0 176.3 935.9 169.4 945.0 166.4 955.5 160.8 970.9 158.1 977.1 154.2 981.4 154.6 983.7 157.9
+            985.4 157.2 979.3 150.7 984.5 142.5 992.5 137.2 997.9 136.0 1003.2 136.6 1012.0 148.7 1016.5 148.2
+            1015.5 151.2 1019.0 154.4 1043.4 160.4 1045.0 161.4 1044.3 167.2 1046.8 173.3 1053.0 173.5
+            1057.9 176.2 Z"/>
           <path class="wk-weather-map__ridge" d="M 986 196 C 998 228, 992 274, 979 324 C 966 374, 949 428, 928 474 C 912 508, 898 518, 892 492 C 886 466, 886 416, 898 362 C 910 308, 932 252, 956 214 C 968 195, 979 182, 986 196 Z"/>
           <path class="wk-weather-map__ridge" d="M 970 256 C 974 288, 966 332, 954 374 C 942 414, 926 446, 916 436 C 907 426, 910 384, 922 340 C 934 296, 952 258, 964 248 C 968 245, 969 249, 970 256 Z"/>
-          <path class="wk-weather-map__island" d="M 766 404 C 771 399, 779 401, 780 408 C 781 414, 775 419, 769 417 C 764 415, 762 409, 766 404 Z"/>
-          <circle class="wk-weather-map__island" cx="760" cy="426" r="3.2"/>
-          <circle class="wk-weather-map__island" cx="774" cy="430" r="2.4"/>
-          <circle class="wk-weather-map__island" cx="1046" cy="204" r="3.2"/>
-          <circle class="wk-weather-map__island" cx="998" cy="496" r="3.8"/>
-          <circle class="wk-weather-map__island" cx="994" cy="560" r="5"/>
-          <circle class="wk-weather-map__island" cx="850" cy="534" r="2.8"/>
+          <path class="wk-weather-map__island" d="M 1000.9 592.3 1004.2 595.3 1004.0 596.6 1001.4 597.5 994.4 593.6 992.5 591.8 993.1 589.2
+            991.7 587.0 1001.3 587.0 Z
+            M 753.9 373.0 756.2 377.2 756.6 380.6 753.0 378.6 749.0 380.2 747.8 383.5 743.1 385.2 738.3 381.9
+            739.0 380.6 740.3 382.2 742.3 382.6 746.1 380.6 742.5 377.8 741.6 378.7 741.6 374.8 743.5 375.1
+            749.4 372.0 748.6 374.8 753.1 374.3 Z
+            M 731.9 373.0 733.5 367.9 735.0 366.4 737.1 368.1 735.0 370.7 733.8 377.5 727.4 378.7 728.3 377.1
+            731.6 376.3 Z
+            M 744.2 369.5 740.7 364.3 743.4 362.3 747.3 365.9 746.1 367.1 745.8 370.0 Z
+            M 987.7 505.8 987.3 503.5 992.7 503.4 992.2 509.3 989.1 508.3 Z
+            M 802.1 394.3 815.4 380.4 811.0 387.6 805.5 393.4 800.3 397.0 Z"/>
         </g>
 
         <g class="wk-weather-map__rings" stroke="currentColor" stroke-width="1">
@@ -599,9 +1071,9 @@ comments: false
           <p class="wk-product-split__lead">為台灣日常移動打造的視覺化天氣判讀 App。</p>
           <p class="wk-product-split__desc">先以決策摘要卡抓住出門重點，再把雷達迴波、累積雨量、雲層與風場疊合在互動地圖上，直接串接中央氣象署 CWA 開放資料。</p>
           <ul class="wk-feature-list">
-            <li><strong>出門決策摘要卡</strong> — 掌握即時降雨趨勢與溫濕體感</li>
-            <li><strong>多圖層互動雷達</strong> — 疊加迴波、未來雨量、雲層與風場</li>
-            <li><strong>在地微氣候串接</strong> — 直接整合中央氣象署 CWA 開放資料</li>
+            <li><strong>出門決策摘要卡</strong>：掌握即時降雨趨勢與溫濕體感</li>
+            <li><strong>多圖層互動雷達</strong>：疊加迴波、未來雨量、雲層與風場</li>
+            <li><strong>在地微氣候串接</strong>：直接整合中央氣象署 CWA 開放資料</li>
           </ul>
           <ul class="wk-skill-row" aria-label="How's the Weather 技術棧">
             <li>Kotlin</li>
@@ -668,18 +1140,34 @@ comments: false
           </div>
         </div>
 
-        <article class="wk-product-split wk-product-split--reverse wk-stage__inner">
-          <div class="wk-product-split__copy">
+        <article class="wk-bucket-showcase wk-stage__inner">
+          <div class="wk-bucket-showcase__intro">
             <div class="wk-product-split__head">
               <h3>Expense Bucket</h3>
               <span class="wk-pill wk-pill--bucket">Android App · 0→1</span>
             </div>
             <p class="wk-product-split__lead">結合通知辨識與發票掃描的智慧預算記帳 App。</p>
+          </div>
+
+          <div class="wk-device-stage wk-bucket-showcase__screens" role="group" aria-label="Expense Bucket 應用程式畫面">
+            <div class="wk-phone">
+              <a href="{{ '/assets/imgs/Projects/Software/ExpenseBucket/home.jpg' | relative_url }}">
+                <img loading="lazy" decoding="async" width="720" height="1538" src="{{ '/assets/imgs/Projects/Software/ExpenseBucket/home.jpg' | relative_url }}" alt="Expense Bucket 月預算水位與交易紀錄首頁">
+              </a>
+            </div>
+            <div class="wk-phone">
+              <a href="{{ '/assets/imgs/Projects/Software/ExpenseBucket/stats_expense.jpg' | relative_url }}">
+                <img loading="lazy" decoding="async" width="720" height="1538" src="{{ '/assets/imgs/Projects/Software/ExpenseBucket/stats_expense.jpg' | relative_url }}" alt="Expense Bucket 每月支出統計、收支摘要與長條圖">
+              </a>
+            </div>
+          </div>
+
+          <div class="wk-bucket-showcase__details">
             <p class="wk-product-split__desc">自動從刷卡消費通知與電子發票 QR Code 建立可編輯草稿，減少手動輸入負擔，同時保留每筆交易與預算分配的最終控制權。</p>
             <ul class="wk-feature-list">
-              <li><strong>自動消費擷取</strong> — 偵測 Android 通知與發票 QR Code 建立草稿</li>
-              <li><strong>信用卡回饋追蹤</strong> — 即時計算各卡回饋規則與每月上限</li>
-              <li><strong>多幣別旅遊帳本</strong> — 獨立專案預算管理與即時匯率換算</li>
+              <li><strong>自動消費擷取</strong>：偵測 Android 通知與發票 QR Code 建立草稿</li>
+              <li><strong>信用卡回饋追蹤</strong>：即時計算各卡回饋規則與每月上限</li>
+              <li><strong>多幣別旅遊帳本</strong>：獨立專案預算管理與即時匯率換算</li>
             </ul>
             <ul class="wk-skill-row" aria-label="Expense Bucket 技術棧">
               <li>Kotlin</li>
@@ -691,24 +1179,6 @@ comments: false
             </ul>
             <div class="wk-product-split__cta">
               <a href="https://github.com/ImRTon/Expense-Bucket" class="wk-btn wk-btn--ink">GitHub · Source Code <svg class="wk-arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3.5 8h9M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-            </div>
-          </div>
-
-          <div class="wk-device-stage wk-device-stage--three" aria-label="Expense Bucket 應用程式畫面">
-            <div class="wk-phone">
-              <a href="https://raw.githubusercontent.com/ImRTon/Expense-Bucket/main/docs/screenshots/home.jpg">
-                <img loading="lazy" src="https://raw.githubusercontent.com/ImRTon/Expense-Bucket/main/docs/screenshots/home.jpg" alt="Expense Bucket 月預算水位與交易紀錄首頁">
-              </a>
-            </div>
-            <div class="wk-phone">
-              <a href="https://raw.githubusercontent.com/ImRTon/Expense-Bucket/main/docs/screenshots/drafts.jpg">
-                <img loading="lazy" src="https://raw.githubusercontent.com/ImRTon/Expense-Bucket/main/docs/screenshots/drafts.jpg" alt="從 Android 通知自動偵測消費並等待使用者確認">
-              </a>
-            </div>
-            <div class="wk-phone">
-              <a href="https://raw.githubusercontent.com/ImRTon/Expense-Bucket/main/docs/screenshots/project_detail.jpg">
-                <img loading="lazy" src="https://raw.githubusercontent.com/ImRTon/Expense-Bucket/main/docs/screenshots/project_detail.jpg" alt="Expense Bucket 旅遊專案的多幣別預算與消費分類">
-              </a>
             </div>
           </div>
         </article>
@@ -1053,11 +1523,11 @@ comments: false
   <div class="wk-container">
     <div class="wk-close__inner">
       <div class="wk-close__copy">
-        <h2>想進一步了解完整經歷、專利與產線系統架構？</h2>
-        <p>包含 Agentic 檢測自動化平台、Diffusion 瑕疵合成技術指導、GPU 叢集維運與完整經歷細節。</p>
+        <h2>想進一步了解完整經歷、專利與交付實績？</h2>
+        <p>完整收錄中／英文版個人簡介（繁體中文 · English）、6 項專利家族、產線系統交付紀錄與技術棧。</p>
       </div>
       <div class="wk-close__actions">
-        <a href="/about/" class="wk-btn wk-btn--white">前往關於我與完整經歷 <svg class="wk-arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3.5 8h9M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a href="/about/" class="wk-btn wk-btn--white">前往關於我 (繁中 / EN) <svg class="wk-arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3.5 8h9M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         <a href="https://github.com/ImRTon" class="wk-btn wk-btn--dark-outline">GitHub</a>
         <a href="https://www.linkedin.com/in/tang-nick" class="wk-btn wk-btn--dark-outline">LinkedIn</a>
         <a href="mailto:col360785@gmail.com" class="wk-btn wk-btn--dark-outline">Email</a>
