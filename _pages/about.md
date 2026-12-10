@@ -32,7 +32,7 @@ comments: false
       </div>
 
       <p class="about-hero__lead" data-i18n="zh-TW">專注於電腦視覺、異常檢測、生成式模型與 Agentic AI。擅長從實際限制出發定義技術路線，實現 4K+ 高解析度、Training-Free 且 Real-Time 的邊緣瑕疵檢測系統，並獨立完成後端服務與 Web 介面交付。</p>
-      <p class="about-hero__lead" data-i18n="en">AI Research Engineer focusing on computer vision, anomaly detection, generative models, and agentic systems. Experienced in defining technical roadmaps under strict constraints, from 4K+ training-free real-time edge inspection to end-to-end software delivery.</p>
+      <p class="about-hero__lead" data-i18n="en">AI Research Engineer focusing on computer vision, anomaly detection, generative models, and agentic systems. Experienced in defining technical roadmaps under strict constraints, from 4K+ resolution, training-free, real-time edge inspection to end-to-end software delivery.</p>
 
       <div class="about-hero__actions">
         <a href="/works/" class="ab-btn ab-btn--ink">
@@ -93,8 +93,8 @@ comments: false
       </dt>
       <dd>
         <strong>&lt; 4 GB</strong>
-        <span data-i18n="zh-TW">4K+ · Training-Free · Real-Time (A2000)</span>
-        <span data-i18n="en">4K+ · Training-Free · Real-Time (A2000)</span>
+        <span data-i18n="zh-TW">4K+ Resolution · Training-Free · Real-Time (A2000)</span>
+        <span data-i18n="en">4K+ Resolution · Training-Free · Real-Time (A2000)</span>
       </dd>
     </div>
   </dl>
@@ -123,15 +123,15 @@ comments: false
         </header>
         <div class="about-exp__body">
           <ul class="about-exp__points" data-i18n="zh-TW">
-            <li><strong>高解析度免訓練即時異常檢測</strong>：繼團隊初版 YOLO + AD 協作架構後，獨立定義並實作新一代 4K+、Training-Free、Real-Time 檢測方法（DuoAD 論文與專利）。2 天內完成伺服器連接器 PoC，2 週內獨立交付演算法與 Web 檢測系統（FastAPI + React）至工廠。原生支援 4000×3000+ 影像，於 &lt; 4 GB VRAM（NVIDIA A2000）經多條產線實拍數據驗證達成 99.9%+ Recall 與個位數誤報率。</li>
-            <li><strong>高精度經典視覺計量</strong>：針對微米級伺服器連接器 Pin 腳偏移檢測，在相同相機硬體條件下，1 週內以自研 OpenCV 幾何計量演算法超越既有商業 AOI 設備，通過 AI 伺服器客戶的精度驗證規格（原商業設備未達標）。</li>
+            <li><strong>高解析度免訓練即時異常檢測</strong>：繼團隊初版 YOLO + AD 協作架構後，在筆電外觀瑕疵檢測等長期專案中，獨立定義並實作新一代 4K+ Resolution、Training-Free、Real-Time 核心檢測方法（DuoAD 論文與專利）。原生支援 4000×3000+ 影像，於 &lt; 4 GB VRAM（NVIDIA A2000）經多條產線實拍數據驗證達成 99.9%+ Recall 與個位數誤報率；憑藉免訓練核心演算法的高遷移性，可快速套用至其他領域，曾於 2 天內完成伺服器連接器異常檢測 PoC。</li>
+            <li><strong>高精度經典視覺計量</strong>：針對微米級伺服器連接器 Pin 腳偏移檢測，以自研 OpenCV 幾何計量方法於 2 週內獨立完成演算法與 Windows App 檢測系統 PoC 並交付至工廠。在相同相機硬體條件下超越既有商業 AOI 設備，通過 AI 伺服器客戶的精度驗證規格（原商業設備未達標）。</li>
             <li><strong>Agentic 瑕疵檢測平台</strong>：獨立架構並建置面向非工程師使用者的 Agentic AI 平台（LangChain Deep Agents + FastAPI + React）。使用者只需以日常語言提出檢測需求，即可由 Agent 規劃檢測流程並動態生成對應的操作介面，協助快速產出與驗證產線 PoC，大幅降低視覺檢測的導入門檻。</li>
             <li><strong>Diffusion 加速與瑕疵影像合成</strong>：發表 LSSGen（ICCVW 2025）實現 1.5× 推論加速。另負責團隊瑕疵影像合成的技術指導，涵蓋訓練方法、防過擬合設計、瑕疵外觀適應與可控影像合成。</li>
             <li><strong>研究基礎設施與 GPU 叢集維運</strong>：維護 Slurm 與 Open OnDemand 實驗與訓練流程、介面體驗優化及多 GPU 資源排程。</li>
           </ul>
           <ul class="about-exp__points" data-i18n="en">
-            <li><strong>High-Res, Training-Free, Real-Time Anomaly Detection</strong>: Following an initial collaborative YOLO + AD version, independently architected and implemented the next-generation 4K+, training-free, real-time inspection method (DuoAD paper &amp; patents). Delivered a server connector PoC in 2 days and shipped the core algorithm and web inspection system (FastAPI + React) to the factory in 2 weeks. Validated on 4000×3000+ imagery across multiple production lines, achieving 99.9%+ recall and a single-digit FP rate within &lt; 4 GB VRAM (NVIDIA A2000).</li>
-            <li><strong>Precision Classical-CV Metrology</strong>: Engineered a custom OpenCV geometric/sub-pixel algorithm within 1 week for micro-scale connector pin-shift inspection. Under identical camera hardware, it outperformed an existing commercial AOI system and passed AI server customer qualification specs where the commercial tool fell short.</li>
+            <li><strong>High-Res, Training-Free, Real-Time Anomaly Detection</strong>: Following the team's initial collaborative YOLO + AD version, independently architected and implemented the next-generation 4K+ resolution, training-free, real-time core inspection algorithm (DuoAD paper &amp; patents) through long-term laptop defect inspection initiatives. Validated on 4000×3000+ imagery across multiple production lines, achieving 99.9%+ recall and a single-digit FP rate within &lt; 4 GB VRAM (NVIDIA A2000). Leveraging the transferability of this training-free core, applying it to new domains is fast—completing a server connector anomaly detection PoC in 2 days.</li>
+            <li><strong>Precision Classical-CV Metrology</strong>: Built a custom OpenCV geometric/sub-pixel metrology method for micro-scale server connector pin-shift inspection, independently delivering the algorithm and Windows App inspection system PoC to the factory within 2 weeks. Under identical camera hardware, it outperformed an existing commercial AOI system and passed AI server customer qualification specs where the commercial tool fell short.</li>
             <li><strong>Agentic Inspection Platform</strong>: Architected and built an Agentic AI platform (LangChain Deep Agents + FastAPI + React) for non-technical users. By describing inspection needs in plain language, users can have the agent plan the inspection workflow and dynamically generate a tailored interface to rapidly build and validate production-line PoCs.</li>
             <li><strong>Diffusion Acceleration &amp; Defect Synthesis</strong>: Proposed latent-space scaling (LSSGen, ICCVW 2025) for 1.5× faster inference with lightweight adapter training. Also provided technical direction for defect synthesis, covering training methodology, overfitting mitigation, and controllable image compositing.</li>
             <li><strong>Research Infrastructure &amp; GPU Cluster</strong>: Maintained Slurm and Open OnDemand workflows for shared experiments, training pipelines, UI/UX improvements, and GPU resource scheduling.</li>
@@ -186,7 +186,7 @@ comments: false
         <h3>DuoAD</h3>
         <p class="about-pub__paper">Leveraging ViT <code>[CLS]</code> Dual Characteristics for Training-Free Few-Shot Anomaly Detection</p>
         <p data-i18n="zh-TW">只需極少正常樣本、免訓練即可達到 Few-Shot Anomaly Detection SOTA（MVTec-AD 97.7% AUROC），並作為核心演算法投入產線 4K+ 高解析度瑕疵檢測。</p>
-        <p data-i18n="en">Training-free few-shot anomaly detection leveraging ViT <code>[CLS]</code> dual characteristics to reach 97.7% MVTec-AD AUROC without per-class tuning. Adopted as a core algorithm for 4K+ industrial inspection.</p>
+        <p data-i18n="en">Training-free few-shot anomaly detection leveraging ViT <code>[CLS]</code> dual characteristics to reach 97.7% MVTec-AD AUROC without per-class tuning. Adopted as a core algorithm for 4K+ resolution industrial inspection.</p>
         <div class="about-pub__links">
           <a href="/%E8%AB%96%E6%96%87/DuoAD/">Project Page <svg class="ab-arrow" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M3.5 8h9M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           <a href="https://arxiv.org/abs/2607.23924">arXiv <svg class="ab-arrow" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M3.5 8h9M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a>

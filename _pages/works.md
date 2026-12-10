@@ -2,7 +2,7 @@
 title: "作品集"
 layout: single
 classes: works-page
-excerpt: "AI Research Engineer @ Inventec AI Center 作品集：從自主定義問題、DuoAD / LSSGen 論文研究與跨國專利，到 4K+ 免訓練低顯存產線落地與獨立產品實作。"
+excerpt: "AI Research Engineer @ Inventec AI Center 作品集：從自主定義問題、DuoAD / LSSGen 論文研究與跨國專利，到 4K+ 解析度免訓練低顯存產線落地與獨立產品實作。"
 sitemap: true
 permalink: /works/
 breadcrumbs: false
@@ -12,6 +12,9 @@ comments: false
 ---
 
 <header class="wk-hero" data-enter>
+  <div class="wk-hero__wall" aria-hidden="true">
+    <canvas class="wk-hero__canvas" aria-hidden="true"></canvas>
+  </div>
   <div class="wk-container wk-hero__inner">
     <div class="wk-hero__intro">
       <h1 class="wk-hero__title">從自主定義問題，<br>到學術 SOTA 與產線實際落地。</h1>
@@ -68,6 +71,12 @@ comments: false
       </li>
     </ol>
   </div>
+  <button class="wk-hero__pause" type="button" aria-label="暫停封面動畫" aria-pressed="false" hidden>
+    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+      <path class="wk-hero__pause-bars" d="M5.5 4v8m5-8v8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      <path class="wk-hero__pause-play" d="m6 4 6 4-6 4z" fill="currentColor"/>
+    </svg>
+  </button>
 </header>
 
 <nav class="wk-subnav" aria-label="作品分類導覽">
@@ -1562,3 +1571,4 @@ comments: false
 })();
 </script>
 <script src="/assets/js/works-interactive.js" defer></script>
+<script src="/assets/js/works-cover.js" defer></script>
