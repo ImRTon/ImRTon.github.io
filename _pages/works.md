@@ -649,31 +649,31 @@ comments: false
 
                 <div class="wk-mdim__frame" data-mdim-frame>
                   <!-- 01: Aged scan + binary mask -->
-                  <img loading="lazy" decoding="async" class="wk-mdim__layer is-active" data-frame="input" src="/assets/imgs/works/mdim/input.jpg" alt="老化泛黃的漫畫掃描原圖，包含待修補對話框與待延展底部區域">
-                  <img loading="lazy" decoding="async" class="wk-mdim__layer wk-mdim__layer--mask" data-frame="mask" src="/assets/imgs/works/mdim/mask.png" alt="" aria-hidden="true">
+                  <img loading="lazy" decoding="async" class="wk-mdim__layer is-active" data-frame="input" src="/assets/imgs/works/mdim/input.webp" alt="老化泛黃的漫畫掃描原圖，包含待修補對話框與待延展底部區域">
+                  <img loading="lazy" decoding="async" class="wk-mdim__layer wk-mdim__layer--mask" data-frame="mask" src="/assets/imgs/works/mdim/mask.webp" alt="" aria-hidden="true">
 
                   <!-- 02: Stage 1 SGI continuous denoising -->
-                  <img loading="lazy" decoding="async" class="wk-mdim__layer wk-mdim__layer--seq" data-frame="s1-1" src="/assets/imgs/works/mdim/s1-1.jpg" alt="" aria-hidden="true">
-                  <img loading="lazy" decoding="async" class="wk-mdim__layer wk-mdim__layer--seq" data-frame="s1-2" src="/assets/imgs/works/mdim/s1-2.jpg" alt="" aria-hidden="true">
-                  <img loading="lazy" decoding="async" class="wk-mdim__layer wk-mdim__layer--seq" data-frame="s1-3" src="/assets/imgs/works/mdim/s1-3.jpg" alt="" aria-hidden="true">
-                  <img loading="lazy" decoding="async" class="wk-mdim__layer wk-mdim__layer--seq" data-frame="s1-4" src="/assets/imgs/works/mdim/s1-4.jpg" alt="" aria-hidden="true">
-                  <img loading="lazy" decoding="async" class="wk-mdim__layer wk-mdim__layer--seq" data-frame="s1-5" src="/assets/imgs/works/mdim/s1-5.jpg" alt="" aria-hidden="true">
-                  <img loading="lazy" decoding="async" class="wk-mdim__layer wk-mdim__layer--seq" data-frame="s1-6" src="/assets/imgs/works/mdim/s1-6.jpg" alt="" aria-hidden="true">
-                  <img loading="lazy" decoding="async" class="wk-mdim__layer wk-mdim__layer--seq" data-frame="s1-7" src="/assets/imgs/works/mdim/s1-7.jpg" alt="" aria-hidden="true">
-                  <img loading="lazy" decoding="async" class="wk-mdim__layer wk-mdim__layer--seq" data-frame="s1-8" src="/assets/imgs/works/mdim/s1-8.jpg" alt="Stage 1 低解析度 SGI 建構完成之全域結構" aria-hidden="true">
+                  <img loading="lazy" decoding="async" class="wk-mdim__layer wk-mdim__layer--seq" data-frame="s1-1" src="/assets/imgs/works/mdim/s1-1.webp" alt="" aria-hidden="true">
+                  <img loading="lazy" decoding="async" class="wk-mdim__layer wk-mdim__layer--seq" data-frame="s1-2" src="/assets/imgs/works/mdim/s1-2.webp" alt="" aria-hidden="true">
+                  <img loading="lazy" decoding="async" class="wk-mdim__layer wk-mdim__layer--seq" data-frame="s1-3" src="/assets/imgs/works/mdim/s1-3.webp" alt="" aria-hidden="true">
+                  <img loading="lazy" decoding="async" class="wk-mdim__layer wk-mdim__layer--seq" data-frame="s1-4" src="/assets/imgs/works/mdim/s1-4.webp" alt="" aria-hidden="true">
+                  <img loading="lazy" decoding="async" class="wk-mdim__layer wk-mdim__layer--seq" data-frame="s1-5" src="/assets/imgs/works/mdim/s1-5.webp" alt="" aria-hidden="true">
+                  <img loading="lazy" decoding="async" class="wk-mdim__layer wk-mdim__layer--seq" data-frame="s1-6" src="/assets/imgs/works/mdim/s1-6.webp" alt="" aria-hidden="true">
+                  <img loading="lazy" decoding="async" class="wk-mdim__layer wk-mdim__layer--seq" data-frame="s1-7" src="/assets/imgs/works/mdim/s1-7.webp" alt="" aria-hidden="true">
+                  <img loading="lazy" decoding="async" class="wk-mdim__layer wk-mdim__layer--seq" data-frame="s1-8" src="/assets/imgs/works/mdim/s1-8.webp" alt="Stage 1 低解析度 SGI 建構完成之全域結構" aria-hidden="true">
 
                   <!-- 03: Stage 2 FRI + SVAE continuous refinement -->
-                  <img loading="lazy" decoding="async" class="wk-mdim__layer wk-mdim__layer--seq" data-frame="s2-1" src="/assets/imgs/works/mdim/s2-1.jpg" alt="" aria-hidden="true">
-                  <img loading="lazy" decoding="async" class="wk-mdim__layer wk-mdim__layer--seq" data-frame="s2-2" src="/assets/imgs/works/mdim/s2-2.jpg" alt="" aria-hidden="true">
-                  <img loading="lazy" decoding="async" class="wk-mdim__layer wk-mdim__layer--seq" data-frame="s2-3" src="/assets/imgs/works/mdim/s2-3.jpg" alt="" aria-hidden="true">
-                  <img loading="lazy" decoding="async" class="wk-mdim__layer wk-mdim__layer--seq" data-frame="s2-4" src="/assets/imgs/works/mdim/s2-4.jpg" alt="" aria-hidden="true">
-                  <img loading="lazy" decoding="async" class="wk-mdim__layer wk-mdim__layer--seq" data-frame="s2-5" src="/assets/imgs/works/mdim/s2-5.jpg" alt="" aria-hidden="true">
-                  <img loading="lazy" decoding="async" class="wk-mdim__layer wk-mdim__layer--seq" data-frame="s2-6" src="/assets/imgs/works/mdim/s2-6.jpg" alt="Stage 2 原解析度 FRI 與 Symmetric VAE 完工之純黑白高解析度成果">
+                  <img loading="lazy" decoding="async" class="wk-mdim__layer wk-mdim__layer--seq" data-frame="s2-1" src="/assets/imgs/works/mdim/s2-1.webp" alt="" aria-hidden="true">
+                  <img loading="lazy" decoding="async" class="wk-mdim__layer wk-mdim__layer--seq" data-frame="s2-2" src="/assets/imgs/works/mdim/s2-2.webp" alt="" aria-hidden="true">
+                  <img loading="lazy" decoding="async" class="wk-mdim__layer wk-mdim__layer--seq" data-frame="s2-3" src="/assets/imgs/works/mdim/s2-3.webp" alt="" aria-hidden="true">
+                  <img loading="lazy" decoding="async" class="wk-mdim__layer wk-mdim__layer--seq" data-frame="s2-4" src="/assets/imgs/works/mdim/s2-4.webp" alt="" aria-hidden="true">
+                  <img loading="lazy" decoding="async" class="wk-mdim__layer wk-mdim__layer--seq" data-frame="s2-5" src="/assets/imgs/works/mdim/s2-5.webp" alt="" aria-hidden="true">
+                  <img loading="lazy" decoding="async" class="wk-mdim__layer wk-mdim__layer--seq" data-frame="s2-6" src="/assets/imgs/works/mdim/s2-6.webp" alt="Stage 2 原解析度 FRI 與 Symmetric VAE 完工之純黑白高解析度成果">
 
                   <!-- SGIM High-Res Comparison -->
                   <div class="wk-mdim__compare" data-mdim-sgim-compare style="--wipe: 50%;">
-                    <img loading="lazy" decoding="async" class="wk-mdim__compare-after" src="/assets/imgs/works/mdim/with-sgim.jpg" alt="導入兩階段 Cascade 的高解析度修補結果：服裝輪廓與網點完整連貫">
-                    <img loading="lazy" decoding="async" class="wk-mdim__compare-before" src="/assets/imgs/works/mdim/no-sgim.jpg" alt="未導入 Cascade 直接高解析度修補的結果：出現衣物斷裂與結構失真">
+                    <img loading="lazy" decoding="async" class="wk-mdim__compare-after" src="/assets/imgs/works/mdim/with-sgim.webp" alt="導入兩階段 Cascade 的高解析度修補結果：服裝輪廓與網點完整連貫">
+                    <img loading="lazy" decoding="async" class="wk-mdim__compare-before" src="/assets/imgs/works/mdim/no-sgim.webp" alt="未導入 Cascade 直接高解析度修補的結果：出現衣物斷裂與結構失真">
                     <span class="wk-mdim__tag wk-mdim__tag--left">no Cascade</span>
                     <span class="wk-mdim__tag wk-mdim__tag--right">Cascade</span>
                     <div class="wk-mdim__divider" aria-hidden="true">
@@ -706,8 +706,8 @@ comments: false
                 </div>
 
                 <div class="wk-mdim__whole-frame" data-mdim-whole-compare style="--wipe: 50%;">
-                  <img loading="lazy" decoding="async" class="wk-mdim__compare-after" src="/assets/imgs/works/mdim/whole-after.jpg" alt="整頁漫畫經 MDIM 端到端修補完工結果：所有對話框移除並完整補齊背景、髮絲與速度線">
-                  <img loading="lazy" decoding="async" class="wk-mdim__compare-before" src="/assets/imgs/works/mdim/whole-before.jpg" alt="整頁漫畫原圖：包含多個對話框遮擋人物與背景">
+                  <img loading="lazy" decoding="async" class="wk-mdim__compare-after" src="/assets/imgs/works/mdim/whole-after.webp" alt="整頁漫畫經 MDIM 端到端修補完工結果：所有對話框移除並完整補齊背景、髮絲與速度線">
+                  <img loading="lazy" decoding="async" class="wk-mdim__compare-before" src="/assets/imgs/works/mdim/whole-before.webp" alt="整頁漫畫原圖：包含多個對話框遮擋人物與背景">
                   <span class="wk-mdim__tag wk-mdim__tag--left">原圖</span>
                   <span class="wk-mdim__tag wk-mdim__tag--right">MDIM</span>
                   <div class="wk-mdim__divider" aria-hidden="true">
@@ -855,8 +855,8 @@ comments: false
         <div class="wk-index-row__body">
           <p>以 Detectron2 訓練 MViT 骨幹之 Instance Segmentation 模型，作為自動化漫畫理解與修補管線的前處理基礎。</p>
           <div class="wk-media wk-media--two wk-media--portrait wk-media--contain-box">
-            <a href="/assets/imgs/Projects/Software/AI/MangaSegmentation/MViT1.png"><img loading="lazy" src="/assets/imgs/Projects/Software/AI/MangaSegmentation/MViT1.png" alt="漫畫頁面的畫格與對話框實例切割結果"></a>
-            <a href="/assets/imgs/Projects/Software/AI/MangaSegmentation/MViT2.png"><img loading="lazy" src="/assets/imgs/Projects/Software/AI/MangaSegmentation/MViT2.png" alt="另一頁漫畫的畫格與對話框實例切割結果"></a>
+            <a href="/assets/imgs/Projects/Software/AI/MangaSegmentation/MViT1.webp"><img loading="lazy" src="/assets/imgs/Projects/Software/AI/MangaSegmentation/MViT1.webp" alt="漫畫頁面的畫格與對話框實例切割結果"></a>
+            <a href="/assets/imgs/Projects/Software/AI/MangaSegmentation/MViT2.webp"><img loading="lazy" src="/assets/imgs/Projects/Software/AI/MangaSegmentation/MViT2.webp" alt="另一頁漫畫的畫格與對話框實例切割結果"></a>
           </div>
           <div class="wk-index-row__foot">
             <ul class="wk-skill-row"><li>MViT</li><li>Detectron2</li><li>Instance Segmentation</li></ul>
