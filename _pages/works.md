@@ -78,6 +78,7 @@ comments: false
     </svg>
   </button>
 </header>
+<script src="/assets/js/works-cover.js" async></script>
 
 <nav class="wk-subnav" aria-label="作品分類導覽">
   <div class="wk-container wk-subnav__inner">
@@ -174,12 +175,12 @@ comments: false
     <div class="wk-plate-grid">
       <div class="wk-plate">
         <a href="/assets/imgs/Papers/DuoAD/teaser.jpg" class="wk-plate__frame" aria-label="檢視 DuoAD Concept Teaser 原圖">
-          <img src="/assets/imgs/Papers/DuoAD/teaser.jpg" alt="DuoAD 利用 CLS token 的語意穩定性與結構敏感性進行異常檢測">
+          <img loading="lazy" decoding="async" src="/assets/imgs/Papers/DuoAD/teaser.webp" alt="DuoAD 利用 CLS token 的語意穩定性與結構敏感性進行異常檢測">
         </a>
       </div>
       <div class="wk-plate">
         <a href="/assets/imgs/Papers/DuoAD/framework.jpg" class="wk-plate__frame" aria-label="檢視 DuoAD Architecture Pipeline 原圖">
-          <img src="/assets/imgs/Papers/DuoAD/framework.jpg" alt="DuoAD 自校準資料增強與 attention 引導異常檢測流程">
+          <img loading="lazy" decoding="async" src="/assets/imgs/Papers/DuoAD/framework.webp" alt="DuoAD 自校準資料增強與 attention 引導異常檢測流程">
         </a>
       </div>
     </div>
@@ -267,12 +268,12 @@ comments: false
     <div class="wk-plate-grid">
       <div class="wk-plate">
         <a href="/assets/imgs/Papers/LSSGen/teaser.jpg" class="wk-plate__frame" aria-label="檢視 LSSGen 品質與速度比較原圖">
-          <img loading="lazy" src="/assets/imgs/Papers/LSSGen/teaser.jpg" alt="LSSGen 與 FLUX.1-dev、MegaFusion 的生成品質與速度比較">
+          <img loading="lazy" decoding="async" src="/assets/imgs/Papers/LSSGen/teaser.webp" alt="LSSGen 與 FLUX.1-dev、MegaFusion 的生成品質與速度比較">
         </a>
       </div>
       <div class="wk-plate">
         <a href="/assets/imgs/Papers/LSSGen/DynaFlow_v3.jpg" class="wk-plate__frame" aria-label="檢視 LSSGen 多階段架構原圖">
-          <img loading="lazy" src="/assets/imgs/Papers/LSSGen/DynaFlow_v3.jpg" alt="LSSGen 多階段 Latent Space Scaling 生成流程架構">
+          <img loading="lazy" decoding="async" src="/assets/imgs/Papers/LSSGen/DynaFlow_v3.webp" alt="LSSGen 多階段 Latent Space Scaling 生成流程架構">
         </a>
       </div>
     </div>
@@ -648,31 +649,31 @@ comments: false
 
                 <div class="wk-mdim__frame" data-mdim-frame>
                   <!-- 01: Aged scan + binary mask -->
-                  <img class="wk-mdim__layer is-active" data-frame="input" src="/assets/imgs/works/mdim/input.jpg" alt="老化泛黃的漫畫掃描原圖，包含待修補對話框與待延展底部區域">
-                  <img class="wk-mdim__layer wk-mdim__layer--mask" data-frame="mask" src="/assets/imgs/works/mdim/mask.png" alt="" aria-hidden="true">
+                  <img loading="lazy" decoding="async" class="wk-mdim__layer is-active" data-frame="input" src="/assets/imgs/works/mdim/input.jpg" alt="老化泛黃的漫畫掃描原圖，包含待修補對話框與待延展底部區域">
+                  <img loading="lazy" decoding="async" class="wk-mdim__layer wk-mdim__layer--mask" data-frame="mask" src="/assets/imgs/works/mdim/mask.png" alt="" aria-hidden="true">
 
                   <!-- 02: Stage 1 SGI continuous denoising -->
-                  <img class="wk-mdim__layer wk-mdim__layer--seq" data-frame="s1-1" src="/assets/imgs/works/mdim/s1-1.jpg" alt="" aria-hidden="true">
-                  <img class="wk-mdim__layer wk-mdim__layer--seq" data-frame="s1-2" src="/assets/imgs/works/mdim/s1-2.jpg" alt="" aria-hidden="true">
-                  <img class="wk-mdim__layer wk-mdim__layer--seq" data-frame="s1-3" src="/assets/imgs/works/mdim/s1-3.jpg" alt="" aria-hidden="true">
-                  <img class="wk-mdim__layer wk-mdim__layer--seq" data-frame="s1-4" src="/assets/imgs/works/mdim/s1-4.jpg" alt="" aria-hidden="true">
-                  <img class="wk-mdim__layer wk-mdim__layer--seq" data-frame="s1-5" src="/assets/imgs/works/mdim/s1-5.jpg" alt="" aria-hidden="true">
-                  <img class="wk-mdim__layer wk-mdim__layer--seq" data-frame="s1-6" src="/assets/imgs/works/mdim/s1-6.jpg" alt="" aria-hidden="true">
-                  <img class="wk-mdim__layer wk-mdim__layer--seq" data-frame="s1-7" src="/assets/imgs/works/mdim/s1-7.jpg" alt="" aria-hidden="true">
-                  <img class="wk-mdim__layer wk-mdim__layer--seq" data-frame="s1-8" src="/assets/imgs/works/mdim/s1-8.jpg" alt="Stage 1 低解析度 SGI 建構完成之全域結構" aria-hidden="true">
+                  <img loading="lazy" decoding="async" class="wk-mdim__layer wk-mdim__layer--seq" data-frame="s1-1" src="/assets/imgs/works/mdim/s1-1.jpg" alt="" aria-hidden="true">
+                  <img loading="lazy" decoding="async" class="wk-mdim__layer wk-mdim__layer--seq" data-frame="s1-2" src="/assets/imgs/works/mdim/s1-2.jpg" alt="" aria-hidden="true">
+                  <img loading="lazy" decoding="async" class="wk-mdim__layer wk-mdim__layer--seq" data-frame="s1-3" src="/assets/imgs/works/mdim/s1-3.jpg" alt="" aria-hidden="true">
+                  <img loading="lazy" decoding="async" class="wk-mdim__layer wk-mdim__layer--seq" data-frame="s1-4" src="/assets/imgs/works/mdim/s1-4.jpg" alt="" aria-hidden="true">
+                  <img loading="lazy" decoding="async" class="wk-mdim__layer wk-mdim__layer--seq" data-frame="s1-5" src="/assets/imgs/works/mdim/s1-5.jpg" alt="" aria-hidden="true">
+                  <img loading="lazy" decoding="async" class="wk-mdim__layer wk-mdim__layer--seq" data-frame="s1-6" src="/assets/imgs/works/mdim/s1-6.jpg" alt="" aria-hidden="true">
+                  <img loading="lazy" decoding="async" class="wk-mdim__layer wk-mdim__layer--seq" data-frame="s1-7" src="/assets/imgs/works/mdim/s1-7.jpg" alt="" aria-hidden="true">
+                  <img loading="lazy" decoding="async" class="wk-mdim__layer wk-mdim__layer--seq" data-frame="s1-8" src="/assets/imgs/works/mdim/s1-8.jpg" alt="Stage 1 低解析度 SGI 建構完成之全域結構" aria-hidden="true">
 
                   <!-- 03: Stage 2 FRI + SVAE continuous refinement -->
-                  <img class="wk-mdim__layer wk-mdim__layer--seq" data-frame="s2-1" src="/assets/imgs/works/mdim/s2-1.jpg" alt="" aria-hidden="true">
-                  <img class="wk-mdim__layer wk-mdim__layer--seq" data-frame="s2-2" src="/assets/imgs/works/mdim/s2-2.jpg" alt="" aria-hidden="true">
-                  <img class="wk-mdim__layer wk-mdim__layer--seq" data-frame="s2-3" src="/assets/imgs/works/mdim/s2-3.jpg" alt="" aria-hidden="true">
-                  <img class="wk-mdim__layer wk-mdim__layer--seq" data-frame="s2-4" src="/assets/imgs/works/mdim/s2-4.jpg" alt="" aria-hidden="true">
-                  <img class="wk-mdim__layer wk-mdim__layer--seq" data-frame="s2-5" src="/assets/imgs/works/mdim/s2-5.jpg" alt="" aria-hidden="true">
-                  <img class="wk-mdim__layer wk-mdim__layer--seq" data-frame="s2-6" src="/assets/imgs/works/mdim/s2-6.jpg" alt="Stage 2 原解析度 FRI 與 Symmetric VAE 完工之純黑白高解析度成果">
+                  <img loading="lazy" decoding="async" class="wk-mdim__layer wk-mdim__layer--seq" data-frame="s2-1" src="/assets/imgs/works/mdim/s2-1.jpg" alt="" aria-hidden="true">
+                  <img loading="lazy" decoding="async" class="wk-mdim__layer wk-mdim__layer--seq" data-frame="s2-2" src="/assets/imgs/works/mdim/s2-2.jpg" alt="" aria-hidden="true">
+                  <img loading="lazy" decoding="async" class="wk-mdim__layer wk-mdim__layer--seq" data-frame="s2-3" src="/assets/imgs/works/mdim/s2-3.jpg" alt="" aria-hidden="true">
+                  <img loading="lazy" decoding="async" class="wk-mdim__layer wk-mdim__layer--seq" data-frame="s2-4" src="/assets/imgs/works/mdim/s2-4.jpg" alt="" aria-hidden="true">
+                  <img loading="lazy" decoding="async" class="wk-mdim__layer wk-mdim__layer--seq" data-frame="s2-5" src="/assets/imgs/works/mdim/s2-5.jpg" alt="" aria-hidden="true">
+                  <img loading="lazy" decoding="async" class="wk-mdim__layer wk-mdim__layer--seq" data-frame="s2-6" src="/assets/imgs/works/mdim/s2-6.jpg" alt="Stage 2 原解析度 FRI 與 Symmetric VAE 完工之純黑白高解析度成果">
 
                   <!-- SGIM High-Res Comparison -->
                   <div class="wk-mdim__compare" data-mdim-sgim-compare style="--wipe: 50%;">
-                    <img class="wk-mdim__compare-after" src="/assets/imgs/works/mdim/with-sgim.jpg" alt="導入兩階段 Cascade 的高解析度修補結果：服裝輪廓與網點完整連貫">
-                    <img class="wk-mdim__compare-before" src="/assets/imgs/works/mdim/no-sgim.jpg" alt="未導入 Cascade 直接高解析度修補的結果：出現衣物斷裂與結構失真">
+                    <img loading="lazy" decoding="async" class="wk-mdim__compare-after" src="/assets/imgs/works/mdim/with-sgim.jpg" alt="導入兩階段 Cascade 的高解析度修補結果：服裝輪廓與網點完整連貫">
+                    <img loading="lazy" decoding="async" class="wk-mdim__compare-before" src="/assets/imgs/works/mdim/no-sgim.jpg" alt="未導入 Cascade 直接高解析度修補的結果：出現衣物斷裂與結構失真">
                     <span class="wk-mdim__tag wk-mdim__tag--left">no Cascade</span>
                     <span class="wk-mdim__tag wk-mdim__tag--right">Cascade</span>
                     <div class="wk-mdim__divider" aria-hidden="true">
@@ -705,8 +706,8 @@ comments: false
                 </div>
 
                 <div class="wk-mdim__whole-frame" data-mdim-whole-compare style="--wipe: 50%;">
-                  <img class="wk-mdim__compare-after" src="/assets/imgs/works/mdim/whole-after.jpg" alt="整頁漫畫經 MDIM 端到端修補完工結果：所有對話框移除並完整補齊背景、髮絲與速度線">
-                  <img class="wk-mdim__compare-before" src="/assets/imgs/works/mdim/whole-before.jpg" alt="整頁漫畫原圖：包含多個對話框遮擋人物與背景">
+                  <img loading="lazy" decoding="async" class="wk-mdim__compare-after" src="/assets/imgs/works/mdim/whole-after.jpg" alt="整頁漫畫經 MDIM 端到端修補完工結果：所有對話框移除並完整補齊背景、髮絲與速度線">
+                  <img loading="lazy" decoding="async" class="wk-mdim__compare-before" src="/assets/imgs/works/mdim/whole-before.jpg" alt="整頁漫畫原圖：包含多個對話框遮擋人物與背景">
                   <span class="wk-mdim__tag wk-mdim__tag--left">原圖</span>
                   <span class="wk-mdim__tag wk-mdim__tag--right">MDIM</span>
                   <div class="wk-mdim__divider" aria-hidden="true">
@@ -1571,4 +1572,3 @@ comments: false
 })();
 </script>
 <script src="/assets/js/works-interactive.js" defer></script>
-<script src="/assets/js/works-cover.js" defer></script>
