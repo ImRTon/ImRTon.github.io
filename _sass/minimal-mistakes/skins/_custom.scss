@@ -774,6 +774,72 @@ body {
     }
   }
 
+  .about-pubs-coauthor {
+    margin: 1.25rem 0 0 !important;
+    padding: 0 !important;
+    list-style: none !important;
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .about-pub-coauthor {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem 1.25rem;
+    margin: 0 !important;
+    padding: 1rem 1.35rem;
+    border: 1px solid var(--ab-hairline);
+    border-radius: 12px;
+    background: var(--ab-white);
+  }
+
+  .about-pub-coauthor__main {
+    min-width: 0;
+    flex: 1 1 26rem;
+  }
+
+  .about-pub-coauthor__title {
+    margin: 0 !important;
+    color: var(--ab-ink);
+    font-size: 0.96rem;
+    font-weight: 700;
+    line-height: 1.45;
+  }
+
+  .about-pub-coauthor__authors {
+    margin: 0.25rem 0 0 !important;
+    color: var(--ab-muted);
+    font-size: 0.84rem;
+    line-height: 1.5;
+
+    strong {
+      color: var(--ab-body);
+      font-weight: 700;
+    }
+  }
+
+  .about-pub-coauthor__meta {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+    flex-shrink: 0;
+  }
+
+  .ab-pill--light {
+    background: #f3f5f8;
+    color: var(--ab-ink);
+    border: 1px solid var(--ab-hairline-strong);
+  }
+
+  .ab-pill--light-muted {
+    background: var(--ab-white);
+    color: var(--ab-muted);
+    border: 1px solid var(--ab-hairline);
+  }
+
   /* Editorial Experience Ledger — Architectural Header Band + Clean Body */
   .about-exp {
     display: grid;

@@ -31,8 +31,8 @@ comments: false
         </div>
       </div>
 
-      <p class="about-hero__lead" data-i18n="zh-TW">專注於電腦視覺、異常檢測、生成式模型與 Agentic AI。擅長從實際限制出發定義技術路線，實現 4K+ 高解析度、Training-Free 且 Real-Time 的邊緣瑕疵檢測系統，並獨立完成後端服務與 Web 介面交付。</p>
-      <p class="about-hero__lead" data-i18n="en">AI Research Engineer focusing on computer vision, anomaly detection, generative models, and agentic systems. Experienced in defining technical roadmaps under strict constraints, from 4K+ resolution, training-free, real-time edge inspection to end-to-end software delivery.</p>
+      <p class="about-hero__lead" data-i18n="zh-TW">專注於電腦視覺、異常檢測、生成式模型與 Agentic AI。擅長從實際限制出發定義技術路線，實現 4096+ 高解析度、Training-Free 邊緣瑕疵檢測與 OpenAI Triton 自研推論引擎，並獨立完成後端服務與 Web 介面交付。</p>
+      <p class="about-hero__lead" data-i18n="en">AI Research Engineer focusing on computer vision, anomaly detection, generative models, and agentic systems. Experienced in defining technical roadmaps under strict constraints—from 4096+ resolution, training-free edge inspection and custom OpenAI Triton inference engines to end-to-end software delivery.</p>
 
       <div class="about-hero__actions">
         <a href="/works/" class="ab-btn ab-btn--ink">
@@ -88,13 +88,16 @@ comments: false
     </div>
     <div class="about-stat">
       <dt>
-        <span data-i18n="zh-TW">邊緣推論規格</span>
-        <span data-i18n="en">Edge Footprint</span>
+        <span data-i18n="zh-TW">端到端推論效能</span>
+        <span data-i18n="en">E2E Inference</span>
       </dt>
       <dd>
-        <strong>&lt; 4 GB</strong>
-        <span data-i18n="zh-TW">4K+ Resolution · Training-Free · Real-Time (A2000)</span>
-        <span data-i18n="en">4K+ Resolution · Training-Free · Real-Time (A2000)</span>
+        <strong>
+          <span data-i18n="zh-TW">3s / 17 面</span>
+          <span data-i18n="en">3s E2E</span>
+        </strong>
+        <span data-i18n="zh-TW">80W 邊緣 GPU · 4096+ · OpenAI Triton 推論引擎</span>
+        <span data-i18n="en">17 Surfaces (4096+) · 80W Edge GPU · OpenAI Triton</span>
       </dd>
     </div>
   </dl>
@@ -123,16 +126,16 @@ comments: false
         </header>
         <div class="about-exp__body">
           <ul class="about-exp__points" data-i18n="zh-TW">
-            <li><strong>高解析度免訓練即時異常檢測</strong>：繼團隊初版 YOLO + AD 協作架構後，在筆電外觀瑕疵檢測等長期專案中，獨立定義並實作新一代 4K+ Resolution、Training-Free、Real-Time 核心檢測方法（DuoAD 論文與專利）。原生支援 4000×3000+ 影像，於 &lt; 4 GB VRAM（NVIDIA A2000）經多條產線實拍數據驗證達成 99.9%+ Recall 與個位數誤報率；憑藉免訓練核心演算法的高遷移性，可快速套用至其他領域，曾於 2 天內完成伺服器連接器異常檢測 PoC。</li>
+            <li><strong>高解析度免訓練異常檢測核心與自研推論引擎</strong>：繼團隊初版 YOLO + AD 協作架構後，獨立定義並產品化新一代 4096+ Resolution、Training-Free 核心檢測方法（DuoAD 論文與專利），並抽象為共用核心演算法函式庫（Core Algorithm Library），實際支撐筆電外觀產線、伺服器連接器檢測與 Agentic 平台等多項服務。另獨立以 OpenAI Triton 與 PyTorch 打造高效客製化推論引擎並封裝為 FastAPI 服務，於單張 80W 邊緣 GPU 即可在 3 秒內完成整台筆電 17 面（4096+ 解析度）端到端推論，同時將顯存用量壓在 4 GB 以內；經多條產線實拍驗證達成 99.9%+ Recall 與個位數誤報，並於 2 天內完成伺服器連接器異常檢測 PoC。</li>
             <li><strong>高精度經典視覺計量</strong>：針對微米級伺服器連接器 Pin 腳偏移檢測，以自研 OpenCV 幾何計量方法於 2 週內獨立完成演算法與 Windows App 檢測系統 PoC 並交付至工廠。在相同相機硬體條件下超越既有商業 AOI 設備，通過 AI 伺服器客戶的精度驗證規格（原商業設備未達標）。</li>
-            <li><strong>Agentic 瑕疵檢測平台</strong>：獨立架構並建置面向非工程師使用者的 Agentic AI 平台（LangChain Deep Agents + FastAPI + React）。使用者只需以日常語言提出檢測需求，即可由 Agent 規劃檢測流程並動態生成對應的操作介面，協助快速產出與驗證產線 PoC，大幅降低視覺檢測的導入門檻。</li>
+            <li><strong>Agentic 瑕疵檢測平台（Generative UI）</strong>：獨立架構並建置面向非工程師使用者的對話式 AI Agent 平台（LangChain Deep Agents + FastAPI + React）。跳脫傳統固定流程（Fixed-Flow）設計，在簡潔對話介面中由 Agent 依需求動態生成專屬互動式工業工具 UI（例如缺標註時即時產出標註工具、驗證階段生成 A/B 視覺對照與效能介面），自動化承接常規 PoC 評估，在不擴編團隊人力的情況下規模化檢測導入。</li>
             <li><strong>Diffusion 加速與瑕疵影像合成</strong>：發表 LSSGen（ICCVW 2025）實現 1.5× 推論加速。另負責團隊瑕疵影像合成的技術指導，涵蓋訓練方法、防過擬合設計、瑕疵外觀適應與可控影像合成。</li>
             <li><strong>研究基礎設施與 GPU 叢集維運</strong>：維護 Slurm 與 Open OnDemand 實驗與訓練流程、介面體驗優化及多 GPU 資源排程。</li>
           </ul>
           <ul class="about-exp__points" data-i18n="en">
-            <li><strong>High-Res, Training-Free, Real-Time Anomaly Detection</strong>: Following the team's initial collaborative YOLO + AD version, independently architected and implemented the next-generation 4K+ resolution, training-free, real-time core inspection algorithm (DuoAD paper &amp; patents) through long-term laptop defect inspection initiatives. Validated on 4000×3000+ imagery across multiple production lines, achieving 99.9%+ recall and a single-digit FP rate within &lt; 4 GB VRAM (NVIDIA A2000). Leveraging the transferability of this training-free core, applying it to new domains is fast—completing a server connector anomaly detection PoC in 2 days.</li>
+            <li><strong>Core Anomaly Detection Library &amp; Custom Inference Engine</strong>: Following the team's initial collaborative YOLO + AD version, independently architected and productized the next-generation 4096+ resolution, training-free detection method (DuoAD paper &amp; patents) as a shared core algorithm library powering laptop surface inspection, server connector inspection, and the internal agentic platform. Independently built a high-efficiency custom inference engine with OpenAI Triton and PyTorch deployed as a FastAPI service, achieving 3-second end-to-end inference across all 17 laptop surfaces (4096+ resolution) on a single 80W edge GPU while keeping VRAM usage under 4 GB. Validated across multiple production lines with 99.9%+ recall and single-digit FPs, and rapidly transferred to complete a server connector PoC in 2 days.</li>
             <li><strong>Precision Classical-CV Metrology</strong>: Built a custom OpenCV geometric/sub-pixel metrology method for micro-scale server connector pin-shift inspection, independently delivering the algorithm and Windows App inspection system PoC to the factory within 2 weeks. Under identical camera hardware, it outperformed an existing commercial AOI system and passed AI server customer qualification specs where the commercial tool fell short.</li>
-            <li><strong>Agentic Inspection Platform</strong>: Architected and built an Agentic AI platform (LangChain Deep Agents + FastAPI + React) for non-technical users. By describing inspection needs in plain language, users can have the agent plan the inspection workflow and dynamically generate a tailored interface to rapidly build and validate production-line PoCs.</li>
+            <li><strong>Agentic Inspection Platform (Generative UI)</strong>: Independently architected and built a conversational AI agent platform (LangChain Deep Agents + FastAPI + React) for non-technical users. Moving beyond rigid pipelines, it combines a clean chat UX with Generative UI to dynamically render interactive labeling tools and visual A/B comparisons on demand, scaling routine PoC delivery without expanding engineering headcount.</li>
             <li><strong>Diffusion Acceleration &amp; Defect Synthesis</strong>: Proposed latent-space scaling (LSSGen, ICCVW 2025) for 1.5× faster inference with lightweight adapter training. Also provided technical direction for defect synthesis, covering training methodology, overfitting mitigation, and controllable image compositing.</li>
             <li><strong>Research Infrastructure &amp; GPU Cluster</strong>: Maintained Slurm and Open OnDemand workflows for shared experiments, training pipelines, UI/UX improvements, and GPU resource scheduling.</li>
           </ul>
@@ -210,6 +213,19 @@ comments: false
         </div>
       </article>
     </div>
+
+    <ul class="about-pubs-coauthor" aria-label="共同作者期刊論文">
+      <li class="about-pub-coauthor">
+        <div class="about-pub-coauthor__main">
+          <p class="about-pub-coauthor__title">Mitigating Data Absence in Federated Learning Using Privacy-Controllable Data Digests</p>
+          <p class="about-pub-coauthor__authors">Chih-Fan Hsu, Ming-Ching Chang, <strong>Jyun-Ze Tang</strong>, and Wei-Chao Chen</p>
+        </div>
+        <div class="about-pub-coauthor__meta">
+          <span class="ab-pill ab-pill--light">ACM TIST · Accepted</span>
+          <span class="ab-pill ab-pill--light-muted">Co-Author</span>
+        </div>
+      </li>
+    </ul>
   </section>
 
   <div class="about-columns">
@@ -315,7 +331,7 @@ comments: false
       </div>
       <div class="about-skill-card">
         <h3>Agentic AI &amp; Web / App</h3>
-        <ul><li>LangChain Deep Agents</li><li>FastAPI</li><li>React / TypeScript</li><li>Web UI</li><li>Kotlin / Compose</li></ul>
+        <ul><li>LangChain Deep Agents</li><li>Generative UI</li><li>FastAPI</li><li>React / TypeScript</li><li>Kotlin / Compose</li></ul>
       </div>
       <div class="about-skill-card">
         <h3>AI Coding &amp; Agent Workflows</h3>
@@ -323,7 +339,7 @@ comments: false
       </div>
       <div class="about-skill-card">
         <h3>Deployment &amp; Infra</h3>
-        <ul><li>Python</li><li>C/C++</li><li>PyTorch</li><li>ONNX / TensorRT</li><li>Docker</li><li>Slurm / Open OnDemand</li></ul>
+        <ul><li>Python</li><li>C/C++</li><li>PyTorch</li><li>OpenAI Triton</li><li>ONNX / TensorRT</li><li>Docker</li><li>Slurm / Open OnDemand</li></ul>
       </div>
       <div class="about-skill-card">
         <h3>3D, Graphics &amp; Hardware</h3>
