@@ -10,7 +10,7 @@ title                    : "ImRTon's coding space"
 title_separator          : "-"
 subtitle                 :
 name                     : "阿湯"
-description              : "An amazing website."
+description              : "AI Research Engineer，專注電腦視覺、免訓練高解析度異常檢測、生成式模型、OpenAI Triton 推論優化與 Agentic AI 系統實作與論文筆記。"
 url                      : "https://ImRTon.github.io"
 baseurl                  :
 repository               : "ImRTon/ImRTon.github.io"
