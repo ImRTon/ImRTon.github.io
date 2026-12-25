@@ -43,7 +43,7 @@ comments: false
           <span class="wk-e2e-step__num">02</span>
           <strong class="wk-e2e-step__title">學術突破與專利</strong>
         </div>
-        <p class="wk-e2e-step__desc">2 篇第一作者論文與 6 項台 / 中 / 美專利家族。</p>
+        <p class="wk-e2e-step__desc">2 篇第一作者論文與 7 項台 / 中 / 美專利家族。</p>
         <div class="wk-e2e-step__links">
           <a href="#ai-research" class="wk-e2e-link">DuoAD <svg class="wk-arrow" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3.5 8h9M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           <a href="#lssgen-section" class="wk-e2e-link">LSSGen <svg class="wk-arrow" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3.5 8h9M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
@@ -54,7 +54,7 @@ comments: false
           <span class="wk-e2e-step__num">03</span>
           <strong class="wk-e2e-step__title">克服部署瓶頸</strong>
         </div>
-        <p class="wk-e2e-step__desc">OpenAI Triton 引擎，80W 邊緣 GPU 3 秒完成 17 面 4K+ 推論。</p>
+        <p class="wk-e2e-step__desc">OpenAI Triton 引擎，80W 邊緣 GPU 3 秒完成近 20 面 4K+ 推論。</p>
         <div class="wk-e2e-step__links">
           <a href="#ind-track-laptop" class="wk-e2e-link">筆電產線引擎 <svg class="wk-arrow" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3.5 8h9M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
@@ -109,7 +109,7 @@ comments: false
           </div>
         </div>
         <p class="wk-flagship__paper">Leveraging ViT <code>[CLS]</code> Dual Characteristics for Training-Free Few-Shot Anomaly Detection</p>
-        <p class="wk-flagship__summary">善用 ViT <code>[CLS]</code> token 的雙重特性：以穩定全域語意自動校準資料增強，再以局部敏感的 attention logits 強化瑕疵定位。免訓練、免逐類調參即達 Few-Shot AD SOTA，並作為產線高解析度檢測核心演算法之一投入部署。</p>
+        <p class="wk-flagship__summary">善用 ViT <code>[CLS]</code> token 的雙重特性，以穩定全域語意自動校準資料增強，再以局部敏感的 attention logits 強化瑕疵定位。免訓練、免逐類調參即達 Few-Shot AD SOTA，並作為產線高解析度檢測核心演算法之一投入部署。</p>
       </div>
 
       <div class="wk-flagship__side">
@@ -158,7 +158,7 @@ comments: false
         <div class="wk-metric-row">
           <div class="wk-metric">
             <strong class="wk-metric__val wk-metric__val--emerald">3<span>s</span></strong>
-            <span class="wk-metric__label">整機 17 面 4096+ 端到端推論</span>
+            <span class="wk-metric__label">整機近 20 面 4096+ 端到端推論</span>
           </div>
           <div class="wk-metric">
             <strong class="wk-metric__val wk-metric__val--emerald">80W</strong>
@@ -289,7 +289,6 @@ comments: false
       <h2 id="heading-production-systems">Production Systems &amp; Architecture</h2>
       <p>結合深度學習、經典視覺計量與 Agent 流程，獨立完成演算法核心、後端服務與前端介面的整合與交付。</p>
     </div>
-    <p class="wk-nda-note">以下皆為去識別化之概念示意與模擬流程，實際部署架構與細節略有差異。</p>
 
     <div class="wk-system-list">
       <article class="wk-system-row wk-system-row--industrial">
@@ -298,9 +297,9 @@ comments: false
             <h3>Industrial Inspection Systems</h3>
             <span class="wk-card__year">2025 – 2026</span>
           </div>
-          <p class="wk-card__highlight">512–4096+ Resolution · Training-Free · OpenAI Triton Inference Engine · 80W 單卡 3 秒完檢整機 17 面 · 99.9%+ Recall</p>
+          <p class="wk-card__highlight">512–4096+ Resolution · Training-Free · 新機種導入 1+ 月 → 5 分鐘 · OpenAI Triton 推論 10s → 3s · 99.9%+ Recall</p>
           <div class="wk-ind-header__meta">
-            <p class="wk-card__desc">繼團隊初版 detector training based 系統後，我將免訓練即時 ViT based 異常檢測（DuoAD）抽象為共用核心演算法函式庫（Core Algorithm Library），實際支撐筆電外觀產線、伺服器連接器檢測與 Agentic 平台等多項服務；並獨立以 OpenAI Triton 與 PyTorch 打造高效客製化推論引擎，於單張 80W 邊緣 GPU 在 3 秒內完成整台筆電 17 面（4096+ 解析度）端到端推論，整合 FastAPI 與 Windows App 完成工廠交付。</p>
+            <p class="wk-card__desc">繼團隊初版 detector training based 系統後，我將免訓練即時 ViT based 異常檢測（DuoAD）抽象為共用核心演算法函式庫（Core Algorithm Library），實際支撐筆電外觀產線、伺服器連接器檢測與 Agentic 平台等多項服務。另將前處理全數移至 GPU，並以 OpenAI Triton 打造客製化推論引擎，於單張 80W 邊緣 GPU 將整機近 20 面（4096+）端到端推論從 10 秒壓至 3 秒，同時整合 FastAPI 與 Windows App 完成系統交付。</p>
             <ul class="wk-skill-row">
               <li>DuoAD</li>
               <li>OpenAI Triton</li>
@@ -312,7 +311,7 @@ comments: false
           </div>
         </div>
 
-        <div class="wk-ind-board" aria-label="產線瑕疵檢測系統架構：以 DuoAD 免訓練 ViT based 異常檢測與 OpenAI Triton 自研推論引擎為共用核心，分別落地於筆電外觀瑕疵檢測（80W 單卡邊緣 GPU 整機 17 面 4096+ 3 秒端到端推論，FastAPI）與伺服器連接器 Pin 異常與偏移檢測（Windows App）兩套產線系統">
+        <div class="wk-ind-board" aria-label="產線瑕疵檢測系統架構，以 DuoAD 免訓練 ViT based 異常檢測與 OpenAI Triton 自研推論引擎為共用核心，分別落地於筆電外觀瑕疵檢測與伺服器連接器 Pin 異常及偏移檢測兩套產線系統">
           <div class="wk-ind-core">
             <div class="wk-ind-core__title">
               <span class="wk-dot wk-dot--amber" aria-hidden="true"></span>
@@ -321,8 +320,8 @@ comments: false
             </div>
             <div class="wk-ind-core__specs">
               <span>Training-Free</span>
-              <span>512–4096+ Native Resolution</span>
-              <span>OpenAI Triton Engine</span>
+              <span>導入 1+ 月 → 5 分鐘</span>
+              <span>Triton 1.5× vs GPU PyTorch</span>
               <span>&lt; 4 GB VRAM</span>
             </div>
           </div>
@@ -343,7 +342,7 @@ comments: false
 
               <div class="wk-ind-flow" role="list" aria-label="筆電外觀瑕疵檢測流程">
                 <div class="wk-ind-node" role="listitem">
-                  <strong>17 Surfaces Input</strong>
+                  <strong>~20 Surfaces Input</strong>
                   <span>4096+ px · Full Laptop</span>
                 </div>
                 <svg class="wk-ind-flow__arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2.5 8h10M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -354,20 +353,20 @@ comments: false
                 <svg class="wk-ind-flow__arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2.5 8h10M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 <div class="wk-ind-node wk-ind-node--out" role="listitem">
                   <strong>FastAPI</strong>
-                  <span>3s E2E · 80W Edge GPU</span>
+                  <span>10s → 3s · 80W Edge GPU</span>
                 </div>
               </div>
 
-              <p class="wk-ind-track__desc">以免訓練即時 ViT based 異常檢測取代需標註訓練之流程，並獨立以 OpenAI Triton 與 PyTorch 打造高效客製化推論引擎。在單張 80W 邊緣 GPU 上僅需 3 秒即可完成整台筆電 17 面（4096+ 解析度）端到端推論，同時維持 &lt; 4 GB 低顯存用量、99.9%+ Recall 與個位數誤報。</p>
+              <p class="wk-ind-track__desc">以免訓練即時 ViT based 異常檢測將新機種導入時間由 1 個月以上縮短至 5 分鐘（Memory Bank 最佳化）。推論端先將 JPEG 解碼、Normalization 與 Resize 全數遷移至 GPU（10s 降至 3.9s），再以 OpenAI Triton 算子壓至 3.0s，排除 I/O 後純運算較優化版 PyTorch 再快 1.5×，於單張 80W GPU 維持 &lt; 4 GB 顯存、99.9%+ Recall 與個位數誤報。</p>
 
               <dl class="wk-ind-kpis" aria-label="筆電外觀瑕疵檢測關鍵指標">
                 <div class="wk-ind-kpi">
-                  <dt>整機 17 面 (4096+)</dt>
-                  <dd class="is-brand">3s 端到端</dd>
+                  <dt>近 20 面 (4096+) 推論</dt>
+                  <dd class="is-brand">10s → 3.0s</dd>
                 </div>
                 <div class="wk-ind-kpi">
-                  <dt>OpenAI Triton 引擎</dt>
-                  <dd>80W Edge GPU</dd>
+                  <dt>新機種導入</dt>
+                  <dd>1+ 月 → 5 分鐘</dd>
                 </div>
                 <div class="wk-ind-kpi">
                   <dt>實拍驗證 · 個位數 FP</dt>
@@ -401,11 +400,11 @@ comments: false
                 <svg class="wk-ind-flow__arrow wk-ind-flow__arrow--brand" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2.5 8h10M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 <div class="wk-ind-node wk-ind-node--out" role="listitem">
                   <strong>Windows App</strong>
-                  <span>Factory Delivery</span>
+                  <span>2-Week Delivery</span>
                 </div>
               </div>
 
-              <p class="wk-ind-track__desc">共用 DuoAD 於 2 天完成 Pin 異常 PoC、2 週完成演算法與 Windows App 交付；另於相同相機硬體下，1 週內以獨立自研 OpenCV 微米級幾何計量超越既有商業 AOI，通過 AI 伺服器客戶精度驗證。</p>
+              <p class="wk-ind-track__desc">共用 DuoAD 於 2 天完成 Pin 異常 PoC，並於 2 週完成演算法與 Windows App 交付。另於相同相機硬體下，1 週內以獨立自研 OpenCV 微米級幾何計量超越既有商業 AOI 算法，順利通過 AI 伺服器客戶精度驗證。</p>
 
               <dl class="wk-ind-kpis" aria-label="伺服器連接器檢測關鍵指標">
                 <div class="wk-ind-kpi">
@@ -432,15 +431,14 @@ comments: false
             <h3>Agentic Inspection Automation Platform</h3>
             <span class="wk-card__year">2025 – 2026</span>
           </div>
-          <p class="wk-card__highlight">獨立架構與開發 · Generative UI 動態互動介面 · 跳脫 Fixed-Flow 的自然語言檢測平台</p>
-          <p class="wk-card__desc">跳脫傳統固定流程（Fixed-Flow）框架，保留簡潔的對話互動體驗，同時由 Agent 依任務需求動態生成專屬工業工具 UI——缺標註時即時產出標註工具，驗證階段自動生成 A/B 視覺對照與效能介面，快速對接非工程師產線需求。</p>
+          <p class="wk-card__highlight">獨立架構與開發 · Agent 即時動態生成視覺工具介面 · 剛發布即協助完成 2 項檢測專案</p>
+          <p class="wk-card__desc">跳脫傳統固定流程（Fixed-Flow）框架，保留簡潔的對話互動體驗，同時由 Agent 依視覺任務即時撰寫並渲染專屬工業工具 UI。例如在缺乏標註時產出標註工具，驗證階段則生成 A/B 視覺對照與效能看板，比純 CLI Coding Agent（如 OpenCode）更契合 CV 任務的視覺互動需求。</p>
           <ul class="wk-system-points">
-            <li><strong>Generative UI 與全端架構</strong>：獨立負責系統架構、LangChain Deep Agents 編排、FastAPI 後端與 React 動態生成式介面，結合簡潔對話 UX 與按需渲染之工業檢測工具（標註工具、A/B 對照圖等）。</li>
-            <li><strong>自動化常規 PoC 評估</strong>：讓非工程師以自然語言快速完成客製化檢測導入與驗證，自動化承接常規評估作業，在不擴編團隊人力的情況下規模化 PoC 交付。</li>
+            <li><strong>動態視覺工具介面與全端架構</strong>，獨立負責系統架構、LangChain Deep Agents 編排、FastAPI 後端與 React 動態介面，結合簡潔對話體驗與由 Agent 按需產出的工業視覺工具（標註工具與 A/B 影像對照等）。</li>
+            <li><strong>自動化常規 PoC 評估</strong>，內部剛發布即協助推進 2 項檢測專案並持續累積數據，讓非工程師以自然語言加速驗證，在不擴編團隊人力的情況下規模化 PoC 交付。</li>
           </ul>
           <ul class="wk-skill-row">
             <li>LangChain Deep Agents</li>
-            <li>Generative UI</li>
             <li>FastAPI</li>
             <li>React</li>
             <li>Multi-Model Orchestration</li>
@@ -594,6 +592,7 @@ comments: false
 
           <!-- Composer -->
           <div class="wk-agent-composer" aria-hidden="true">
+            <span class="wk-agent-composer__bloom" aria-hidden="true"></span>
             <div class="wk-agent-composer__input">
               <span class="wk-agent-composer__text" data-composer-text>描述想檢測的瑕疵，並附帶 OK / NG 樣本...</span>
               <span class="wk-agent-composer__caret" data-composer-caret></span>
@@ -1536,7 +1535,7 @@ comments: false
     <div class="wk-close__inner">
       <div class="wk-close__copy">
         <h2>想進一步了解完整經歷、專利與交付實績？</h2>
-        <p>完整收錄中／英文版個人簡介（繁體中文 · English）、6 項專利家族、產線系統交付紀錄與技術棧。</p>
+        <p>完整收錄中／英文版個人簡介（繁體中文 · English）、7 項專利家族、產線系統交付紀錄與技術棧。</p>
       </div>
       <div class="wk-close__actions">
         <a href="/about/" class="wk-btn wk-btn--white">前往關於我 (繁中 / EN) <svg class="wk-arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3.5 8h9M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a>

@@ -2199,17 +2199,8 @@
 }
 
 /* ==========================================================================
-   NDA-Safe Production Systems & Architecture Blueprints
+   Production Systems & Architecture
    ========================================================================== */
-.wk-nda-note {
-  margin: -1.5rem 0 clamp(1.75rem, 3.5vw, 2.5rem) !important;
-  color: var(--wk-ink-muted);
-  font-family: "Manrope", "Noto Sans TC", sans-serif !important;
-  font-size: 13px;
-  font-weight: 500;
-  line-height: 1.5;
-}
-
 .wk-system-list {
   display: grid;
   gap: 0;
@@ -3511,26 +3502,156 @@
   }
 }
 
-/* ---------- Composer ---------- */
+/* ---------- Composer (with Libraries.dev BorderBeam light-theme glow) ---------- */
+@property --wk-beam-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: true;
+}
+
 .wk-agent-composer {
+  --beam-strength: 0.72;
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
   margin: 0 16px 14px;
-  padding: 6px 7px 6px 14px;
+  padding: 7px 7px 7px 15px;
   border-radius: 999px;
   border: 1px solid var(--ag-line-strong);
   background: var(--ag-surface);
-  transition: border-color 0.2s var(--wk-ease), box-shadow 0.2s var(--wk-ease);
+  overflow: hidden;
+  box-shadow: 0 2px 10px -6px rgba(17, 19, 23, 0.14);
+  transition: border-color 0.25s var(--wk-ease), box-shadow 0.25s var(--wk-ease);
+  animation: wkComposerBeamSpin 3.4s linear infinite;
+
+  /* Crisp traveling iridescent border stroke (Libraries.dev BorderBeam light theme) */
+  &::after {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1.75px;
+    background: conic-gradient(
+      from var(--wk-beam-angle),
+      transparent 0%,
+      transparent 40%,
+      rgba(56, 189, 248, 0.35) 48%,
+      rgba(37, 99, 235, 0.85) 55%,
+      rgba(139, 92, 246, 0.92) 62%,
+      rgba(236, 72, 153, 0.92) 69%,
+      rgba(249, 115, 22, 0.9) 75%,
+      rgba(20, 184, 166, 0.45) 82%,
+      transparent 90%,
+      transparent 100%
+    );
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    pointer-events: none;
+    z-index: 3;
+    opacity: calc(0.68 * var(--beam-strength));
+    animation: wkComposerBeamHue 12s ease-in-out infinite;
+    transition: opacity 0.35s ease;
+  }
+
+  /* Subtle inner rim glow along the white input surface */
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 7px;
+    background: conic-gradient(
+      from var(--wk-beam-angle),
+      transparent 0%,
+      transparent 44%,
+      rgba(56, 189, 248, 0.28) 53%,
+      rgba(139, 92, 246, 0.34) 62%,
+      rgba(236, 72, 153, 0.34) 70%,
+      rgba(249, 115, 22, 0.28) 78%,
+      transparent 88%,
+      transparent 100%
+    );
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    filter: blur(7px) saturate(1.35);
+    pointer-events: none;
+    z-index: 1;
+    opacity: calc(0.5 * var(--beam-strength));
+    animation: wkComposerBeamHue 12s ease-in-out infinite;
+    transition: opacity 0.35s ease;
+  }
 
   &.is-typing {
-    border-color: var(--ag-red);
-    box-shadow: 0 2px 10px -4px rgba(163, 22, 22, 0.25);
+    --beam-strength: 1;
+    border-color: rgba(205, 210, 218, 0.55);
+    box-shadow: 0 4px 16px -8px rgba(99, 102, 241, 0.28);
+  }
+}
+
+.wk-agent-composer__bloom {
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 2.5px;
+  background: conic-gradient(
+    from var(--wk-beam-angle),
+    transparent 0%,
+    transparent 56%,
+    rgba(139, 92, 246, 0.22) 63%,
+    rgba(236, 72, 153, 0.65) 69%,
+    rgba(249, 115, 22, 0.5) 74%,
+    transparent 82%,
+    transparent 100%
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  filter: blur(5px) saturate(1.35);
+  pointer-events: none;
+  z-index: 2;
+  opacity: calc(0.45 * var(--beam-strength));
+  transition: opacity 0.35s ease;
+}
+
+.wk-agent-stage[data-paused="true"] .wk-agent-composer {
+  animation-play-state: paused;
+
+  &::before,
+  &::after {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes wkComposerBeamSpin {
+  to {
+    --wk-beam-angle: 360deg;
+  }
+}
+
+@keyframes wkComposerBeamHue {
+  0% {
+    filter: hue-rotate(-25deg) saturate(1.25);
+  }
+
+  50% {
+    filter: hue-rotate(25deg) saturate(1.25);
+  }
+
+  100% {
+    filter: hue-rotate(-25deg) saturate(1.25);
   }
 }
 
 .wk-agent-composer__input {
+  position: relative;
+  z-index: 4;
   display: flex;
   align-items: center;
   min-width: 0;
@@ -3571,6 +3692,8 @@
 }
 
 .wk-agent-composer__send {
+  position: relative;
+  z-index: 4;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -3675,10 +3798,19 @@
 
   .wk-agent-think__spinner,
   .wk-tool-card__spinner,
+  .wk-agent-composer,
+  .wk-agent-composer::before,
+  .wk-agent-composer::after,
   .wk-agent-composer__caret,
   .wk-agent-status__dot::after,
   .wk-tool-card::before {
     animation: none !important;
+  }
+
+  .wk-agent-composer::before,
+  .wk-agent-composer::after,
+  .wk-agent-composer__bloom {
+    display: none !important;
   }
 }
 
