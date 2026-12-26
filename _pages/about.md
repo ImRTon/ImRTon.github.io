@@ -100,11 +100,15 @@ comments: false
   </dl>
 
   <section class="about-section" aria-labelledby="ab-exp">
-    <div class="ab-section-head">
+    <div class="ab-section-head ab-section-head--row">
       <h2 id="ab-exp">
         <span data-i18n="zh-TW">經歷</span>
         <span data-i18n="en">Experience</span>
       </h2>
+      <button type="button" class="ab-toggle-all" id="about-exp-toggle-all" aria-expanded="false">
+        <span data-i18n="zh-TW" data-label-expand="展開全部詳情" data-label-collapse="收合全部詳情">展開全部詳情</span>
+        <span data-i18n="en" data-label-expand="Expand all details" data-label-collapse="Collapse all details">Expand all details</span>
+      </button>
     </div>
 
     <ol class="about-exp">
@@ -131,16 +135,23 @@ comments: false
                 <a href="/works/#ind-track-laptop" class="about-proj__link">系統架構 <svg class="ab-arrow" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3.5 8h9M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
               </div>
               <p class="about-proj__intro">繼團隊初版 Detector 與 AD 協作架構後，獨立定義新一代 4096+ 解析度免訓練檢測路線，並抽象為跨產線共用之核心演算法函式庫。</p>
-              <dl class="about-proj__rows">
-                <div class="about-proj__row">
-                  <dt class="about-proj__label">技術</dt>
-                  <dd>提出善用 ViT <code>[CLS]</code> 雙重特性的免訓練 Few-Shot AD 方法（DuoAD），並封裝為共用 Core Algorithm Library，統一支撐筆電外觀產線、伺服器連接器檢測與 Agentic 平台。</dd>
-                </div>
-                <div class="about-proj__row">
-                  <dt class="about-proj__label about-proj__label--impact">影響</dt>
-                  <dd>新機種導入時間由 <strong>1 個月以上縮短至 5 分鐘</strong>（Memory Bank 最佳化時間）。多條產線實拍驗證達 <strong>99.9%+ Recall 與個位數誤報</strong>，並於 <strong>2 天</strong>內跨線完成伺服器連接器異常檢測 PoC。核心方法亦整理發表為第一作者論文（DuoAD）並佈局跨國專利。</dd>
-                </div>
-              </dl>
+              <details class="about-proj__details">
+                <summary class="about-proj__summary">
+                  <svg class="about-proj__chevron" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span class="about-proj__summary-label">技術與影響</span>
+                  <span class="about-proj__summary-hint">換線 1+ 月 → 5 分鐘 · 99.9%+ Recall</span>
+                </summary>
+                <dl class="about-proj__rows">
+                  <div class="about-proj__row">
+                    <dt class="about-proj__label">技術</dt>
+                    <dd>提出善用 ViT <code>[CLS]</code> 雙重特性的免訓練 Few-Shot AD 方法（DuoAD），並封裝為共用 Core Algorithm Library，統一支撐筆電外觀產線、伺服器連接器檢測與 Agentic 平台。</dd>
+                  </div>
+                  <div class="about-proj__row">
+                    <dt class="about-proj__label about-proj__label--impact">影響</dt>
+                    <dd>新機種導入時間由 <strong>1 個月以上縮短至 5 分鐘</strong>（Memory Bank 最佳化時間）。多條產線實拍驗證達 <strong>99.9%+ Recall 與個位數誤報</strong>，並於 <strong>2 天</strong>內跨線完成伺服器連接器異常檢測 PoC。核心方法亦整理發表為第一作者論文（DuoAD）並佈局跨國專利。</dd>
+                  </div>
+                </dl>
+              </details>
             </article>
 
             <article class="about-proj">
@@ -149,16 +160,23 @@ comments: false
                 <a href="/works/#ind-track-laptop" class="about-proj__link">推論架構 <svg class="ab-arrow" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3.5 8h9M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
               </div>
               <p class="about-proj__intro">針對 4096+ 高解析度多面檢測於低功耗邊緣設備的延遲與顯存瓶頸，獨立打造客製化 GPU 推論引擎與生產級 API 服務。</p>
-              <dl class="about-proj__rows">
-                <div class="about-proj__row">
-                  <dt class="about-proj__label">技術</dt>
-                  <dd>將 JPEG 解碼、Normalization 與 Resize 全數遷移至 GPU 打造極致優化 PyTorch 管線，再以 <strong>OpenAI Triton</strong> 撰寫客製化算子加速推論核心，並封裝為 FastAPI 服務。</dd>
-                </div>
-                <div class="about-proj__row">
-                  <dt class="about-proj__label about-proj__label--impact">影響</dt>
-                  <dd>單張 80W 邊緣 GPU 完成整機近 20 面（4096+）端到端推論，耗時由<strong>初版 10s 降至 GPU PyTorch 3.9s，再透過 Triton 壓至 3.0s</strong>，整體達成 <strong>3.3× 加速</strong>。排除 I/O 後，純運算較優化版 PyTorch 再快 <strong>1.5×</strong>，顯存同時維持在 <strong>&lt; 4 GB VRAM</strong>。</dd>
-                </div>
-              </dl>
+              <details class="about-proj__details">
+                <summary class="about-proj__summary">
+                  <svg class="about-proj__chevron" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span class="about-proj__summary-label">技術與影響</span>
+                  <span class="about-proj__summary-hint">10s → 3.0s (3.3×) · &lt; 4 GB VRAM</span>
+                </summary>
+                <dl class="about-proj__rows">
+                  <div class="about-proj__row">
+                    <dt class="about-proj__label">技術</dt>
+                    <dd>將 JPEG 解碼、Normalization 與 Resize 全數遷移至 GPU 打造極致優化 PyTorch 管線，再以 <strong>OpenAI Triton</strong> 撰寫客製化算子加速推論核心，並封裝為 FastAPI 服務。</dd>
+                  </div>
+                  <div class="about-proj__row">
+                    <dt class="about-proj__label about-proj__label--impact">影響</dt>
+                    <dd>單張 80W 邊緣 GPU 完成整機近 20 面（4096+）端到端推論，耗時由<strong>初版 10s 降至 GPU PyTorch 3.9s，再透過 Triton 壓至 3.0s</strong>，整體達成 <strong>3.3× 加速</strong>。排除 I/O 後，純運算較優化版 PyTorch 再快 <strong>1.5×</strong>，顯存同時維持在 <strong>&lt; 4 GB VRAM</strong>。</dd>
+                  </div>
+                </dl>
+              </details>
             </article>
 
             <article class="about-proj">
@@ -167,16 +185,23 @@ comments: false
                 <a href="/works/#ind-track-server" class="about-proj__link">計量系統 <svg class="ab-arrow" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3.5 8h9M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
               </div>
               <p class="about-proj__intro">解決微米級伺服器連接器 Pin 腳偏移檢測痛點，從演算法到桌面應用程式獨立建置並完成驗證。</p>
-              <dl class="about-proj__rows">
-                <div class="about-proj__row">
-                  <dt class="about-proj__label">技術</dt>
-                  <dd>設計自研 OpenCV 幾何計量演算法，並獨立整合封裝為產線人員可直接操作之 Windows App 檢測系統。</dd>
-                </div>
-                <div class="about-proj__row">
-                  <dt class="about-proj__label about-proj__label--impact">影響</dt>
-                  <dd><strong>2 週內</strong>獨立完成 PoC 演算法與 Windows App 交付。在<strong>相同相機硬體下精度超越既有商業 AOI 算法</strong>，順利通過 AI 伺服器客戶驗證規格（原商業方案未達標）。</dd>
-                </div>
-              </dl>
+              <details class="about-proj__details">
+                <summary class="about-proj__summary">
+                  <svg class="about-proj__chevron" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span class="about-proj__summary-label">技術與影響</span>
+                  <span class="about-proj__summary-hint">2 週交付 · 精度超越商業 AOI</span>
+                </summary>
+                <dl class="about-proj__rows">
+                  <div class="about-proj__row">
+                    <dt class="about-proj__label">技術</dt>
+                    <dd>設計自研 OpenCV 幾何計量演算法，並獨立整合封裝為產線人員可直接操作之 Windows App 檢測系統。</dd>
+                  </div>
+                  <div class="about-proj__row">
+                    <dt class="about-proj__label about-proj__label--impact">影響</dt>
+                    <dd><strong>2 週內</strong>獨立完成 PoC 演算法與 Windows App 交付。在<strong>相同相機硬體下精度超越既有商業 AOI 算法</strong>，順利通過 AI 伺服器客戶驗證規格（原商業方案未達標）。</dd>
+                  </div>
+                </dl>
+              </details>
             </article>
 
             <article class="about-proj">
@@ -185,16 +210,23 @@ comments: false
                 <a href="/works/#agentic-platform" class="about-proj__link">互動演示 <svg class="ab-arrow" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3.5 8h9M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
               </div>
               <p class="about-proj__intro">獨立架構面向非工程師產線人員的對話式 AI Agent 檢測平台，跳脫傳統固定流程（Fixed-Flow）限制，自動化承接常規 PoC 評估。</p>
-              <dl class="about-proj__rows">
-                <div class="about-proj__row">
-                  <dt class="about-proj__label">技術</dt>
-                  <dd>基於 LangChain Deep Agents、FastAPI 與 React 打造動態工具介面。由 Agent 依任務即時撰寫並渲染專屬互動式視覺工具，例如在缺乏標註時產出標註介面，驗證階段則生成 A/B 影像對照與效能看板，有效克服純 CLI Coding Agent（如 OpenCode）難以直覺處理 CV 視覺審閱與互動的限制。</dd>
-                </div>
-                <div class="about-proj__row">
-                  <dt class="about-proj__label about-proj__label--impact">影響</dt>
-                  <dd>內部剛發布即<strong>實際協助完成 2 項檢測專案</strong>並持續累積產線使用數據，讓非工程師以自然語言加速 PoC 驗證，在不擴編團隊人力的情況下規模化檢測導入。</dd>
-                </div>
-              </dl>
+              <details class="about-proj__details">
+                <summary class="about-proj__summary">
+                  <svg class="about-proj__chevron" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span class="about-proj__summary-label">技術與影響</span>
+                  <span class="about-proj__summary-hint">已協助完成 2 項檢測專案</span>
+                </summary>
+                <dl class="about-proj__rows">
+                  <div class="about-proj__row">
+                    <dt class="about-proj__label">技術</dt>
+                    <dd>基於 LangChain Deep Agents、FastAPI 與 React 打造動態工具介面。由 Agent 依任務即時撰寫並渲染專屬互動式視覺工具，例如在缺乏標註時產出標註介面，驗證階段則生成 A/B 影像對照與效能看板，有效克服純 CLI Coding Agent（如 OpenCode）難以直覺處理 CV 視覺審閱與互動的限制。</dd>
+                  </div>
+                  <div class="about-proj__row">
+                    <dt class="about-proj__label about-proj__label--impact">影響</dt>
+                    <dd>內部剛發布即<strong>實際協助完成 2 項檢測專案</strong>並持續累積產線使用數據，讓非工程師以自然語言加速 PoC 驗證，在不擴編團隊人力的情況下規模化檢測導入。</dd>
+                  </div>
+                </dl>
+              </details>
             </article>
 
             <article class="about-proj">
@@ -203,16 +235,23 @@ comments: false
                 <a href="/works/#lssgen-section" class="about-proj__link">論文詳情 <svg class="ab-arrow" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3.5 8h9M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
               </div>
               <p class="about-proj__intro">突破高解析度生成模型推論效率瓶頸，並負責團隊工業瑕疵影像合成流程的技術指導。</p>
-              <dl class="about-proj__rows">
-                <div class="about-proj__row">
-                  <dt class="about-proj__label">技術</dt>
-                  <dd>提出 LSSGen 潛空間漸進縮放與輕量可複用 Adapter，免重訓 Backbone 即可跨 DiT 與 UNet 套用。另負責指導團隊合成訓練策略、防過擬合設計與可控瑕疵外觀融合。</dd>
-                </div>
-                <div class="about-proj__row">
-                  <dt class="about-proj__label about-proj__label--impact">影響</dt>
-                  <dd>第一作者發表於 <strong>ICCVW 2025</strong>，於 FLUX.1-dev 達成 <strong>1.5× 推論加速（54s 降至 36s）</strong>，並實際導入內部瑕疵影像合成管線。</dd>
-                </div>
-              </dl>
+              <details class="about-proj__details">
+                <summary class="about-proj__summary">
+                  <svg class="about-proj__chevron" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span class="about-proj__summary-label">技術與影響</span>
+                  <span class="about-proj__summary-hint">ICCVW ’25 · 1.5× 加速 (54s → 36s)</span>
+                </summary>
+                <dl class="about-proj__rows">
+                  <div class="about-proj__row">
+                    <dt class="about-proj__label">技術</dt>
+                    <dd>提出 LSSGen 潛空間漸進縮放與輕量可複用 Adapter，免重訓 Backbone 即可跨 DiT 與 UNet 套用。另負責指導團隊合成訓練策略、防過擬合設計與可控瑕疵外觀融合。</dd>
+                  </div>
+                  <div class="about-proj__row">
+                    <dt class="about-proj__label about-proj__label--impact">影響</dt>
+                    <dd>第一作者發表於 <strong>ICCVW 2025</strong>，於 FLUX.1-dev 達成 <strong>1.5× 推論加速（54s 降至 36s）</strong>；研究過程中所開發的相關技術亦實際導入內部瑕疵影像合成管線。</dd>
+                  </div>
+                </dl>
+              </details>
             </article>
 
             <div class="about-exp__footnote">
@@ -228,16 +267,23 @@ comments: false
                 <a href="/works/#ind-track-laptop" class="about-proj__link">Architecture <svg class="ab-arrow" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3.5 8h9M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
               </div>
               <p class="about-proj__intro">Following the team's initial collaborative Detector and AD prototype, I independently architected and productized the next-generation 4096+ training-free detection roadmap as a shared core library.</p>
-              <dl class="about-proj__rows">
-                <div class="about-proj__row">
-                  <dt class="about-proj__label">Tech</dt>
-                  <dd>Proposed DuoAD leveraging ViT <code>[CLS]</code> dual characteristics for training-free few-shot AD, abstracted into a unified Core Algorithm Library powering laptop surface inspection, server connector inspection, and the internal agentic platform.</dd>
-                </div>
-                <div class="about-proj__row">
-                  <dt class="about-proj__label about-proj__label--impact">Impact</dt>
-                  <dd>Cut new product onboarding from <strong>1+ month down to 5 minutes</strong> (memory bank optimization). Validated across multiple production lines at <strong>99.9%+ recall with single-digit FPs</strong>, and transferred cross-line to complete a server connector PoC in <strong>2 days</strong>. The core methodology is published as a first-author paper (DuoAD) with multi-region patent filings.</dd>
-                </div>
-              </dl>
+              <details class="about-proj__details">
+                <summary class="about-proj__summary">
+                  <svg class="about-proj__chevron" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span class="about-proj__summary-label">Tech &amp; Impact</span>
+                  <span class="about-proj__summary-hint">1mo+ → 5 min · 99.9%+ Recall</span>
+                </summary>
+                <dl class="about-proj__rows">
+                  <div class="about-proj__row">
+                    <dt class="about-proj__label">Tech</dt>
+                    <dd>Proposed DuoAD leveraging ViT <code>[CLS]</code> dual characteristics for training-free few-shot AD, abstracted into a unified Core Algorithm Library powering laptop surface inspection, server connector inspection, and the internal agentic platform.</dd>
+                  </div>
+                  <div class="about-proj__row">
+                    <dt class="about-proj__label about-proj__label--impact">Impact</dt>
+                    <dd>Cut new product onboarding from <strong>1+ month down to 5 minutes</strong> (memory bank optimization). Validated across multiple production lines at <strong>99.9%+ recall with single-digit FPs</strong>, and transferred cross-line to complete a server connector PoC in <strong>2 days</strong>. The core methodology is published as a first-author paper (DuoAD) with multi-region patent filings.</dd>
+                  </div>
+                </dl>
+              </details>
             </article>
 
             <article class="about-proj">
@@ -246,16 +292,23 @@ comments: false
                 <a href="/works/#ind-track-laptop" class="about-proj__link">Engine Spec <svg class="ab-arrow" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3.5 8h9M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
               </div>
               <p class="about-proj__intro">Independently engineered a custom GPU inference engine and FastAPI service to break high-resolution latency and VRAM bottlenecks on power-constrained factory edge GPUs.</p>
-              <dl class="about-proj__rows">
-                <div class="about-proj__row">
-                  <dt class="about-proj__label">Tech</dt>
-                  <dd>Moved JPEG decoding, normalization, and resizing entirely onto GPU for a fully optimized PyTorch pipeline, then authored custom <strong>OpenAI Triton</strong> kernels packaged behind a production FastAPI inference service.</dd>
-                </div>
-                <div class="about-proj__row">
-                  <dt class="about-proj__label about-proj__label--impact">Impact</dt>
-                  <dd>Reduced ~20-surface (4096+) full-laptop end-to-end latency on a single 80W edge GPU from <strong>10s (initial) to 3.9s (GPU-optimized PyTorch) and 3.0s (Triton)</strong>, achieving a <strong>3.3× overall speedup</strong>. Excluding I/O, Triton delivers a <strong>1.5× compute speedup</strong> over optimized PyTorch while keeping memory strictly <strong>&lt; 4 GB VRAM</strong>.</dd>
-                </div>
-              </dl>
+              <details class="about-proj__details">
+                <summary class="about-proj__summary">
+                  <svg class="about-proj__chevron" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span class="about-proj__summary-label">Tech &amp; Impact</span>
+                  <span class="about-proj__summary-hint">10s → 3.0s (3.3×) · &lt; 4 GB VRAM</span>
+                </summary>
+                <dl class="about-proj__rows">
+                  <div class="about-proj__row">
+                    <dt class="about-proj__label">Tech</dt>
+                    <dd>Moved JPEG decoding, normalization, and resizing entirely onto GPU for a fully optimized PyTorch pipeline, then authored custom <strong>OpenAI Triton</strong> kernels packaged behind a production FastAPI inference service.</dd>
+                  </div>
+                  <div class="about-proj__row">
+                    <dt class="about-proj__label about-proj__label--impact">Impact</dt>
+                    <dd>Reduced ~20-surface (4096+) full-laptop end-to-end latency on a single 80W edge GPU from <strong>10s (initial) to 3.9s (GPU-optimized PyTorch) and 3.0s (Triton)</strong>, achieving a <strong>3.3× overall speedup</strong>. Excluding I/O, Triton delivers a <strong>1.5× compute speedup</strong> over optimized PyTorch while keeping memory strictly <strong>&lt; 4 GB VRAM</strong>.</dd>
+                  </div>
+                </dl>
+              </details>
             </article>
 
             <article class="about-proj">
@@ -264,16 +317,23 @@ comments: false
                 <a href="/works/#ind-track-server" class="about-proj__link">System View <svg class="ab-arrow" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3.5 8h9M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
               </div>
               <p class="about-proj__intro">Independently developed an end-to-end micron-level metrology solution for server connector pin-shift inspection where existing commercial AOI algorithms failed qualification.</p>
-              <dl class="about-proj__rows">
-                <div class="about-proj__row">
-                  <dt class="about-proj__label">Tech</dt>
-                  <dd>Designed a custom OpenCV geometric metrology algorithm and packaged the full inspection workflow into a standalone factory-ready Windows App.</dd>
-                </div>
-                <div class="about-proj__row">
-                  <dt class="about-proj__label about-proj__label--impact">Impact</dt>
-                  <dd>Delivered the PoC algorithm and Windows App in <strong>2 weeks</strong>. Under identical camera hardware, it <strong>outperformed the commercial AOI algorithm</strong> and passed AI server customer qualification specs.</dd>
-                </div>
-              </dl>
+              <details class="about-proj__details">
+                <summary class="about-proj__summary">
+                  <svg class="about-proj__chevron" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span class="about-proj__summary-label">Tech &amp; Impact</span>
+                  <span class="about-proj__summary-hint">2-wk delivery · Beat commercial AOI</span>
+                </summary>
+                <dl class="about-proj__rows">
+                  <div class="about-proj__row">
+                    <dt class="about-proj__label">Tech</dt>
+                    <dd>Designed a custom OpenCV geometric metrology algorithm and packaged the full inspection workflow into a standalone factory-ready Windows App.</dd>
+                  </div>
+                  <div class="about-proj__row">
+                    <dt class="about-proj__label about-proj__label--impact">Impact</dt>
+                    <dd>Delivered the PoC algorithm and Windows App in <strong>2 weeks</strong>. Under identical camera hardware, it <strong>outperformed the commercial AOI algorithm</strong> and passed AI server customer qualification specs.</dd>
+                  </div>
+                </dl>
+              </details>
             </article>
 
             <article class="about-proj">
@@ -282,16 +342,23 @@ comments: false
                 <a href="/works/#agentic-platform" class="about-proj__link">Live Demo <svg class="ab-arrow" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3.5 8h9M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
               </div>
               <p class="about-proj__intro">Independently architected a conversational AI agent platform for non-technical factory users to move beyond rigid fixed-flow pipelines and automate routine PoC evaluation.</p>
-              <dl class="about-proj__rows">
-                <div class="about-proj__row">
-                  <dt class="about-proj__label">Tech</dt>
-                  <dd>Built a full-stack dynamic tool-UI architecture with LangChain Deep Agents, FastAPI, and React. The agent authors and renders task-specific interactive visual tools on demand, including labeling interfaces, A/B image comparisons, and metric views. This design addresses the visual-review limitations of text and CLI-only coding agents such as OpenCode.</dd>
-                </div>
-                <div class="about-proj__row">
-                  <dt class="about-proj__label about-proj__label--impact">Impact</dt>
-                  <dd>Newly launched internally and <strong>already accelerated delivery of 2 inspection projects</strong> while gathering production telemetry, laying the foundation to scale PoCs without expanding engineering headcount.</dd>
-                </div>
-              </dl>
+              <details class="about-proj__details">
+                <summary class="about-proj__summary">
+                  <svg class="about-proj__chevron" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span class="about-proj__summary-label">Tech &amp; Impact</span>
+                  <span class="about-proj__summary-hint">2 inspection projects delivered</span>
+                </summary>
+                <dl class="about-proj__rows">
+                  <div class="about-proj__row">
+                    <dt class="about-proj__label">Tech</dt>
+                    <dd>Built a full-stack dynamic tool-UI architecture with LangChain Deep Agents, FastAPI, and React. The agent authors and renders task-specific interactive visual tools on demand, including labeling interfaces, A/B image comparisons, and metric views. This design addresses the visual-review limitations of text and CLI-only coding agents such as OpenCode.</dd>
+                  </div>
+                  <div class="about-proj__row">
+                    <dt class="about-proj__label about-proj__label--impact">Impact</dt>
+                    <dd>Newly launched internally and <strong>already accelerated delivery of 2 inspection projects</strong> while gathering production telemetry, laying the foundation to scale PoCs without expanding engineering headcount.</dd>
+                  </div>
+                </dl>
+              </details>
             </article>
 
             <article class="about-proj">
@@ -300,16 +367,23 @@ comments: false
                 <a href="/works/#lssgen-section" class="about-proj__link">Paper Details <svg class="ab-arrow" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3.5 8h9M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
               </div>
               <p class="about-proj__intro">Addressed high-resolution generative inference latency while providing technical direction for the team's industrial defect synthesis pipeline.</p>
-              <dl class="about-proj__rows">
-                <div class="about-proj__row">
-                  <dt class="about-proj__label">Tech</dt>
-                  <dd>Proposed LSSGen latent-space scaling with a lightweight reusable adapter applicable across DiT and UNet backbones without backbone retraining. Also guided defect synthesis training, overfitting mitigation, and controllable compositing.</dd>
-                </div>
-                <div class="about-proj__row">
-                  <dt class="about-proj__label about-proj__label--impact">Impact</dt>
-                  <dd>First-author publication at <strong>ICCVW 2025</strong>, delivering <strong>1.5× faster inference (54s down to 36s on FLUX.1-dev)</strong> and powering internal defect synthesis workflows.</dd>
-                </div>
-              </dl>
+              <details class="about-proj__details">
+                <summary class="about-proj__summary">
+                  <svg class="about-proj__chevron" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span class="about-proj__summary-label">Tech &amp; Impact</span>
+                  <span class="about-proj__summary-hint">ICCVW ’25 · 1.5× speedup (54s → 36s)</span>
+                </summary>
+                <dl class="about-proj__rows">
+                  <div class="about-proj__row">
+                    <dt class="about-proj__label">Tech</dt>
+                    <dd>Proposed LSSGen latent-space scaling with a lightweight reusable adapter applicable across DiT and UNet backbones without backbone retraining. Also guided defect synthesis training, overfitting mitigation, and controllable compositing.</dd>
+                  </div>
+                  <div class="about-proj__row">
+                    <dt class="about-proj__label about-proj__label--impact">Impact</dt>
+                    <dd>First-author publication at <strong>ICCVW 2025</strong>, delivering <strong>1.5× faster inference (54s down to 36s on FLUX.1-dev)</strong>; techniques developed during the research were also adopted into internal defect synthesis workflows.</dd>
+                  </div>
+                </dl>
+              </details>
             </article>
 
             <div class="about-exp__footnote">
@@ -339,12 +413,24 @@ comments: false
         </header>
         <div class="about-exp__body">
           <ul class="about-exp__points" data-i18n="zh-TW">
-            <li><strong>電腦視覺演算法與 C++ 效能優化</strong>。開發瑕疵分類、智慧縮時與車牌辨識原型。為智慧縮時導入 AI 降低雜訊敏感度，最佳化 C++ 執行延遲與記憶體用量，並將 PyTorch 模型轉換部署至 ONNX 推論管線。</li>
-            <li><strong>多模態檢索與輕量 LLM 微調</strong>。以 CLIP 與 Milvus 建置跨模態語意檢索原型，並於 8 GB 顯存環境透過 QLoRA 完成 7B 領域客服模型微調驗證。</li>
+            <li>
+              <strong class="about-exp__point-title">電腦視覺演算法與 C++ 效能優化</strong>
+              <span class="about-exp__point-desc">開發瑕疵分類、智慧縮時與車牌辨識原型。為智慧縮時導入 AI 降低雜訊敏感度，最佳化 C++ 執行延遲與記憶體用量，並將 PyTorch 模型轉換部署至 ONNX 推論管線。</span>
+            </li>
+            <li>
+              <strong class="about-exp__point-title">多模態檢索與輕量 LLM 微調</strong>
+              <span class="about-exp__point-desc">以 CLIP 與 Milvus 建置跨模態語意檢索原型，並於 8 GB 顯存環境透過 QLoRA 完成 7B 領域客服模型微調驗證。</span>
+            </li>
           </ul>
           <ul class="about-exp__points" data-i18n="en">
-            <li><strong>CV Algorithms &amp; C++ Optimization</strong>. Built CV prototypes for defect classification, smart timelapse with AI denoising and C++ latency and memory optimization, and license-plate recognition. Converted PyTorch models into ONNX inference pipelines.</li>
-            <li><strong>Multimodal Retrieval &amp; Lightweight LLM</strong>. Prototyped cross-modal semantic search with CLIP and Milvus, and fine-tuned a 7B domain QA model using QLoRA within an 8 GB VRAM budget.</li>
+            <li>
+              <strong class="about-exp__point-title">CV Algorithms &amp; C++ Optimization</strong>
+              <span class="about-exp__point-desc">Built CV prototypes for defect classification, smart timelapse with AI denoising and C++ latency and memory optimization, and license-plate recognition. Converted PyTorch models into ONNX inference pipelines.</span>
+            </li>
+            <li>
+              <strong class="about-exp__point-title">Multimodal Retrieval &amp; Lightweight LLM</strong>
+              <span class="about-exp__point-desc">Prototyped cross-modal semantic search with CLIP and Milvus, and fine-tuned a 7B domain QA model using QLoRA within an 8 GB VRAM budget.</span>
+            </li>
           </ul>
         </div>
       </li>
@@ -379,12 +465,12 @@ comments: false
       <article class="about-pub about-pub--lssgen">
         <div class="about-pub__top">
           <span class="ab-pill ab-pill--cyan">ICCVW 2025 · First Author</span>
-          <span class="ab-pill ab-pill--emerald">Defect Synthesis Pipeline</span>
+          <span class="ab-pill ab-pill--emerald">Cross-Backbone Adapter</span>
         </div>
         <h3>LSSGen</h3>
         <p class="about-pub__paper">Leveraging Latent Space Scaling in Flow and Diffusion for Efficient Text-to-Image Generation</p>
-        <p data-i18n="zh-TW">將前期擴散移至低解析度潛空間執行，搭配輕量 Adapter 達成 1.5× 推論加速（54s 降至 36s），並導入內部瑕疵影像合成流程。</p>
-        <p data-i18n="en">Moves early denoising steps into a lower-resolution latent space with a lightweight reusable adapter, delivering 1.5× faster inference (54s down to 36s on FLUX.1-dev) and powering internal defect synthesis.</p>
+        <p data-i18n="zh-TW">將前期擴散移至低解析度潛空間執行，搭配輕量 Adapter 達成 1.5× 推論加速（54s 降至 36s）；研究過程中所開發的相關技術亦延伸導入內部瑕疵影像合成流程。</p>
+        <p data-i18n="en">Moves early denoising steps into a lower-resolution latent space with a lightweight reusable adapter, delivering 1.5× faster inference (54s down to 36s on FLUX.1-dev); related techniques developed during the research were also applied to internal defect synthesis.</p>
         <div class="about-pub__links">
           <a href="/%E8%AB%96%E6%96%87/LSSGen/">Project Page <svg class="ab-arrow" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M3.5 8h9M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           <a href="https://arxiv.org/abs/2507.16154">arXiv <svg class="ab-arrow" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M3.5 8h9M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
@@ -411,12 +497,14 @@ comments: false
             <span data-i18n="zh-TW">開源獨立產品</span>
             <span data-i18n="en">Open Source</span>
           </p>
-          <p class="about-pub-oss__items" data-i18n="zh-TW">
-            <a href="https://github.com/ImRTon/Hows-The-Weather">How’s the Weather</a>（台灣多圖層雷達天氣 Android App）<span class="about-exp__sep" aria-hidden="true">·</span><a href="https://github.com/ImRTon/Expense-Bucket">Expense Bucket</a>（刷卡通知擷取與電子發票記帳 App）
-          </p>
-          <p class="about-pub-oss__items" data-i18n="en">
-            <a href="https://github.com/ImRTon/Hows-The-Weather">How’s the Weather</a> (Taiwan multi-layer radar Android app)<span class="about-exp__sep" aria-hidden="true">·</span><a href="https://github.com/ImRTon/Expense-Bucket">Expense Bucket</a> (smart budget &amp; receipt QR Android app)
-          </p>
+          <ul class="about-pub-oss__list" data-i18n="zh-TW">
+            <li><a href="https://github.com/ImRTon/Hows-The-Weather">How’s the Weather</a><span class="about-pub-oss__desc">台灣多圖層雷達天氣 Android App</span></li>
+            <li><a href="https://github.com/ImRTon/Expense-Bucket">Expense Bucket</a><span class="about-pub-oss__desc">刷卡通知擷取與電子發票記帳 App</span></li>
+          </ul>
+          <ul class="about-pub-oss__list" data-i18n="en">
+            <li><a href="https://github.com/ImRTon/Hows-The-Weather">How’s the Weather</a><span class="about-pub-oss__desc">Taiwan multi-layer radar Android app</span></li>
+            <li><a href="https://github.com/ImRTon/Expense-Bucket">Expense Bucket</a><span class="about-pub-oss__desc">Smart budget &amp; receipt QR Android app</span></li>
+          </ul>
         </div>
         <div class="about-pub-coauthor__meta">
           <a href="/works/#personal-products" class="about-proj__link">
@@ -590,5 +678,62 @@ comments: false
       applyLang(btn.getAttribute('data-set-lang'), true);
     });
   });
+
+  var toggleAllBtn = document.getElementById('about-exp-toggle-all');
+  var allDetails = Array.prototype.slice.call(root.querySelectorAll('.about-proj__details'));
+
+  function getActiveDetails() {
+    var lang = root.getAttribute('data-lang') || 'zh-TW';
+    return Array.prototype.slice.call(
+      root.querySelectorAll('.about-projs[data-i18n="' + lang + '"] .about-proj__details')
+    );
+  }
+
+  function syncToggleAllButton() {
+    if (!toggleAllBtn) return;
+    var active = getActiveDetails();
+    var allOpen = active.length > 0 && active.every(function (el) { return el.open; });
+    toggleAllBtn.setAttribute('aria-expanded', allOpen ? 'true' : 'false');
+    toggleAllBtn.querySelectorAll('[data-label-expand]').forEach(function (span) {
+      span.textContent = allOpen
+        ? span.getAttribute('data-label-collapse')
+        : span.getAttribute('data-label-expand');
+    });
+  }
+
+  if (toggleAllBtn && allDetails.length) {
+    toggleAllBtn.addEventListener('click', function () {
+      var active = getActiveDetails();
+      var shouldOpen = !active.every(function (el) { return el.open; });
+      allDetails.forEach(function (el) { el.open = shouldOpen; });
+      syncToggleAllButton();
+    });
+
+    allDetails.forEach(function (el) {
+      el.addEventListener('toggle', syncToggleAllButton);
+    });
+
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', syncToggleAllButton);
+    });
+
+    var printOpened = [];
+    window.addEventListener('beforeprint', function () {
+      printOpened = [];
+      allDetails.forEach(function (el) {
+        if (!el.open) {
+          el.open = true;
+          printOpened.push(el);
+        }
+      });
+    });
+    window.addEventListener('afterprint', function () {
+      printOpened.forEach(function (el) { el.open = false; });
+      printOpened = [];
+      syncToggleAllButton();
+    });
+
+    syncToggleAllButton();
+  }
 })();
 </script>

@@ -198,11 +198,11 @@ comments: false
           <h2 id="lssgen" class="wk-flagship__name">LSSGen</h2>
           <div class="wk-flagship__status">
             <span class="wk-pill wk-pill--cyan">ICCVW 2025 · First Author</span>
-            <span class="wk-pill wk-pill--subtle-dark">Defect Synthesis Pipeline</span>
+            <span class="wk-pill wk-pill--subtle-dark">Cross-Backbone Adapter</span>
           </div>
         </div>
         <p class="wk-flagship__paper">Leveraging Latent Space Scaling in Flow and Diffusion for Efficient Text-to-Image Generation</p>
-        <p class="wk-flagship__summary">順應 Diffusion 與 Flow 由粗到細的去噪特性，將前期高冗餘步驟移至低解析度潛空間執行，搭配輕量 Latent Upsampler Adapter 跨模型複用。在維持高解析度細節下達成 1.5× 加速，並導入內部瑕疵影像合成流程。</p>
+        <p class="wk-flagship__summary">順應 Diffusion 與 Flow 由粗到細的去噪特性，將前期高冗餘步驟移至低解析度潛空間執行，搭配輕量 Latent Upsampler Adapter 跨模型複用。在維持高解析度細節下達成 1.5× 加速，研究過程中所開發的相關技術亦導入內部瑕疵影像合成流程。</p>
       </div>
 
       <div class="wk-flagship__side">
@@ -466,11 +466,227 @@ comments: false
             </div>
           </div>
 
-          <div class="wk-agent-stream" data-agent-stream>
+          <div class="wk-agent-workspace">
+            <!-- Left Slide-Out Pane: OK vs NG Inspection Report (pushes chat right) -->
+            <aside class="wk-ab-pane" data-ab-pane aria-hidden="true" aria-label="OK vs NG 筆電外殼檢測對比報告">
+              <div class="wk-ab-pane__inner">
+                <svg class="wk-ab-defs" aria-hidden="true" focusable="false">
+                  <defs>
+                    <!-- Flat, uniform AOI diffuse-dome illumination on bead-blasted anodized aluminum -->
+                    <linearGradient id="wk-alu-surface" x1="0%" y1="0%" x2="0%" y2="100%">
+                      <stop offset="0%" stop-color="#bfc6cf"/>
+                      <stop offset="50%" stop-color="#b5bdc7"/>
+                      <stop offset="100%" stop-color="#aab2bd"/>
+                    </linearGradient>
+                    <pattern id="wk-alu-grain" width="6" height="6" patternUnits="userSpaceOnUse">
+                      <rect width="6" height="6" fill="none"/>
+                      <circle cx="1.5" cy="1.5" r="0.35" fill="#ffffff" fill-opacity="0.14"/>
+                      <circle cx="4.5" cy="4.2" r="0.35" fill="#1e242e" fill-opacity="0.1"/>
+                    </pattern>
+                    <pattern id="wk-aoi-grid" width="28" height="24" patternUnits="userSpaceOnUse">
+                      <path d="M28 0H0V24" fill="none" stroke="#ffffff" stroke-opacity="0.09" stroke-width="0.5"/>
+                    </pattern>
+                    <radialGradient id="wk-dent-micro" cx="38%" cy="35%" r="58%">
+                      <stop offset="0%" stop-color="#eef2f7" stop-opacity="0.78"/>
+                      <stop offset="35%" stop-color="#9aa3b0" stop-opacity="0.28"/>
+                      <stop offset="72%" stop-color="#3c4452" stop-opacity="0.62"/>
+                      <stop offset="100%" stop-color="#9aa3b0" stop-opacity="0"/>
+                    </radialGradient>
+                    <radialGradient id="wk-stain-smudge" cx="46%" cy="48%" r="55%">
+                      <stop offset="0%" stop-color="#3b352d" stop-opacity="0.58"/>
+                      <stop offset="48%" stop-color="#585046" stop-opacity="0.38"/>
+                      <stop offset="78%" stop-color="#746c63" stop-opacity="0.16"/>
+                      <stop offset="100%" stop-color="#746c63" stop-opacity="0"/>
+                    </radialGradient>
+                    <radialGradient id="wk-heat-hot" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stop-color="#ef4444" stop-opacity="0.92"/>
+                      <stop offset="32%" stop-color="#f97316" stop-opacity="0.75"/>
+                      <stop offset="58%" stop-color="#facc15" stop-opacity="0.48"/>
+                      <stop offset="82%" stop-color="#38bdf8" stop-opacity="0.24"/>
+                      <stop offset="100%" stop-color="#1d4ed8" stop-opacity="0"/>
+                    </radialGradient>
+                    <filter id="wk-heat-blur-sm" x="-40%" y="-40%" width="180%" height="180%">
+                      <feGaussianBlur stdDeviation="1.8"/>
+                    </filter>
+                    <filter id="wk-heat-blur" x="-40%" y="-40%" width="180%" height="180%">
+                      <feGaussianBlur stdDeviation="3.2"/>
+                    </filter>
+                  </defs>
+                </svg>
+
+                <div class="wk-ab-head">
+                  <div class="wk-ab-head__title-group">
+                    <div class="wk-ab-head__row">
+                      <span class="wk-ab-title">OK vs NG 檢測報告</span>
+                      <span class="wk-ab-winner">DuoAD · thr 0.62</span>
+                    </div>
+                    <span class="wk-ab-sub">Laptop A-Cover AOI 4K+ · 12 OK / 15 NG</span>
+                  </div>
+                  <button type="button" class="wk-ab-close" data-report-close aria-label="收合 OK vs NG 檢測報告" title="收合報告">
+                    <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                  </button>
+                </div>
+
+                <div class="wk-ab-summary">
+                  <span>Recall <b>100%</b></span>
+                  <span>Prec <b>93.8%</b></span>
+                  <span>FN <b>0</b></span>
+                  <span>FP <b>1</b></span>
+                </div>
+
+                <!-- All OK vs NG defect comparisons on one page (true 1.44:1 laptop A-cover AOI captures) -->
+                <div class="wk-ab-compare">
+                  <figure class="wk-ab-card wk-ab-card--ok">
+                    <div class="wk-ab-card__top">
+                      <span class="wk-ab-card__name">A · OK 良品參考</span>
+                      <span class="wk-ab-pill wk-ab-pill--ok">OK 通過 · 0.14</span>
+                    </div>
+                    <div class="wk-ab-viewport">
+                      <svg viewBox="0 0 220 84" class="wk-ab-svg" role="img" aria-label="AOI 正射拍攝 14 吋筆電鋁合金 A 蓋 OK 良品參考影像：表面均勻無異常，分數 0.14 通過">
+                        <rect width="220" height="84" fill="#0d1015"/>
+                        <path d="M13 12V7H19M115 12V7H109M13 72V77H19M115 72V77H109" fill="none" stroke="#334155" stroke-width="1.15"/>
+                        <!-- Orthographic CNC anodized laptop A-cover (95 x 66 = 1.44:1 real laptop ratio) -->
+                        <rect x="16" y="9" width="95" height="66" rx="3.2" fill="url(#wk-alu-surface)" stroke="#dce3ec" stroke-opacity="0.65" stroke-width="0.8"/>
+                        <rect x="16" y="9" width="95" height="66" rx="3.2" fill="url(#wk-alu-grain)"/>
+                        <rect x="17.5" y="10.5" width="92" height="63" rx="2.2" fill="none" stroke="#64748b" stroke-opacity="0.28" stroke-width="0.6"/>
+                        <rect x="31" y="73.3" width="65" height="1.7" rx="0.7" fill="#525d6d" fill-opacity="0.5"/>
+                        <rect x="58" y="40" width="11" height="4" rx="0.8" fill="#7c8797" fill-opacity="0.24"/>
+                        <path d="M19.5 13h3.2M21.1 11.4v3.2M107.5 13h-3.2M105.9 11.4v3.2" stroke="#0f172a" stroke-opacity="0.22" stroke-width="0.55"/>
+                        <g transform="translate(128, 11)">
+                          <rect width="78" height="62" rx="3" fill="#131922" stroke="#1e293b" stroke-width="0.8"/>
+                          <rect x="7" y="7" width="40" height="11" rx="2" fill="#059669"/>
+                          <text x="11.5" y="15" fill="#ffffff" font-family="monospace" font-size="6.8" font-weight="700">PASS OK</text>
+                          <text x="7" y="29" fill="#94a3b8" font-family="monospace" font-size="6.2">ID: AOI-08</text>
+                          <text x="7" y="40" fill="#e2e8f0" font-family="monospace" font-size="6.4" font-weight="700">SCORE: 0.14</text>
+                          <text x="7" y="51" fill="#64748b" font-family="monospace" font-size="6">DEFECTS: 0</text>
+                        </g>
+                      </svg>
+                    </div>
+                  </figure>
+
+                  <figure class="wk-ab-card wk-ab-card--ng">
+                    <div class="wk-ab-card__top">
+                      <span class="wk-ab-card__name">B1 · NG 刮傷 (Scratch)</span>
+                      <span class="wk-ab-pill wk-ab-pill--hit">NG 檢出 · 0.94</span>
+                    </div>
+                    <div class="wk-ab-viewport">
+                      <svg viewBox="0 0 220 84" class="wk-ab-svg" role="img" aria-label="AOI 正射拍攝 14 吋筆電 A 蓋 NG 微細刮傷與右側 4 倍放大熱力圖：精準定位細微刮傷，分數 0.94">
+                        <rect width="220" height="84" fill="#0d1015"/>
+                        <path d="M13 12V7H19M115 12V7H109M13 72V77H19M115 72V77H109" fill="none" stroke="#334155" stroke-width="1.15"/>
+                        <rect x="16" y="9" width="95" height="66" rx="3.2" fill="url(#wk-alu-surface)" stroke="#dce3ec" stroke-opacity="0.65" stroke-width="0.8"/>
+                        <rect x="16" y="9" width="95" height="66" rx="3.2" fill="url(#wk-alu-grain)"/>
+                        <rect x="16" y="9" width="95" height="66" rx="3.2" fill="url(#wk-aoi-grid)"/>
+                        <rect x="17.5" y="10.5" width="92" height="63" rx="2.2" fill="none" stroke="#64748b" stroke-opacity="0.28" stroke-width="0.6"/>
+                        <rect x="31" y="73.3" width="65" height="1.7" rx="0.7" fill="#525d6d" fill-opacity="0.5"/>
+                        <rect x="58" y="40" width="11" height="4" rx="0.8" fill="#7c8797" fill-opacity="0.24"/>
+                        <!-- True-scale tiny micro-scratch (~9px on 95x66 lid) -->
+                        <path d="M77 31 L85 35.5" fill="none" stroke="#facc15" stroke-width="3.2" stroke-linecap="round" opacity="0.55" filter="url(#wk-heat-blur-sm)"/>
+                        <path d="M77.5 31.3 L84.5 35.2" fill="none" stroke="#ef4444" stroke-width="1.5" stroke-linecap="round" opacity="0.85" filter="url(#wk-heat-blur-sm)"/>
+                        <path d="M77 31 L85 35.5" fill="none" stroke="#2c333f" stroke-width="0.55" stroke-linecap="round" opacity="0.85"/>
+                        <path d="M77.3 30.7 L85.3 35.2" fill="none" stroke="#f8fafc" stroke-width="0.38" stroke-linecap="round" opacity="0.9"/>
+                        <rect x="74" y="28" width="14" height="10.5" rx="1.5" fill="none" stroke="#dc2626" stroke-width="0.9"/>
+                        <line x1="88" y1="33.2" x2="128" y2="33.2" stroke="#dc2626" stroke-width="0.75" stroke-dasharray="2 1.5" opacity="0.88"/>
+                        <g transform="translate(128, 11)">
+                          <rect width="78" height="62" rx="3" fill="url(#wk-alu-surface)" stroke="#dc2626" stroke-width="1"/>
+                          <rect width="78" height="62" rx="3" fill="url(#wk-alu-grain)"/>
+                          <path d="M14 23 Q36 31 63 42" fill="none" stroke="#38bdf8" stroke-width="10.5" stroke-linecap="round" opacity="0.34" filter="url(#wk-heat-blur)"/>
+                          <path d="M15 23.5 Q36 31 62 41.5" fill="none" stroke="#facc15" stroke-width="5.8" stroke-linecap="round" opacity="0.62" filter="url(#wk-heat-blur)"/>
+                          <path d="M17 24.5 Q37 31.5 60 40.6" fill="none" stroke="#ef4444" stroke-width="2.6" stroke-linecap="round" opacity="0.9" filter="url(#wk-heat-blur-sm)"/>
+                          <path d="M14 23 Q36 31 63 42" fill="none" stroke="#262d38" stroke-width="1.1" stroke-linecap="round" opacity="0.85"/>
+                          <path d="M14.6 22.4 Q36.6 30.4 63.6 41.4" fill="none" stroke="#ffffff" stroke-width="0.58" stroke-linecap="round" opacity="0.95"/>
+                          <rect x="0" y="0" width="30" height="10" rx="1.5" fill="#dc2626"/>
+                          <text x="3.5" y="7.4" fill="#ffffff" font-family="monospace" font-size="6" font-weight="700">4× CROP</text>
+                          <text x="5" y="57" fill="#1e293b" font-family="monospace" font-size="6" font-weight="700">NG-04 · 0.94</text>
+                        </g>
+                      </svg>
+                    </div>
+                  </figure>
+
+                  <figure class="wk-ab-card wk-ab-card--ng">
+                    <div class="wk-ab-card__top">
+                      <span class="wk-ab-card__name">B2 · NG 凹痕 (Dent)</span>
+                      <span class="wk-ab-pill wk-ab-pill--hit">NG 檢出 · 0.91</span>
+                    </div>
+                    <div class="wk-ab-viewport">
+                      <svg viewBox="0 0 220 84" class="wk-ab-svg" role="img" aria-label="AOI 正射拍攝 14 吋筆電 A 蓋 NG 微小凹痕與右側 4 倍放大熱力圖：精準鎖定微小凹痕，分數 0.91">
+                        <rect width="220" height="84" fill="#0d1015"/>
+                        <path d="M13 12V7H19M115 12V7H109M13 72V77H19M115 72V77H109" fill="none" stroke="#334155" stroke-width="1.15"/>
+                        <rect x="16" y="9" width="95" height="66" rx="3.2" fill="url(#wk-alu-surface)" stroke="#dce3ec" stroke-opacity="0.65" stroke-width="0.8"/>
+                        <rect x="16" y="9" width="95" height="66" rx="3.2" fill="url(#wk-alu-grain)"/>
+                        <rect x="16" y="9" width="95" height="66" rx="3.2" fill="url(#wk-aoi-grid)"/>
+                        <rect x="17.5" y="10.5" width="92" height="63" rx="2.2" fill="none" stroke="#64748b" stroke-opacity="0.28" stroke-width="0.6"/>
+                        <rect x="31" y="73.3" width="65" height="1.7" rx="0.7" fill="#525d6d" fill-opacity="0.5"/>
+                        <rect x="58" y="40" width="11" height="4" rx="0.8" fill="#7c8797" fill-opacity="0.24"/>
+                        <!-- True-scale tiny pinpoint micro-dent (~3px on 95x66 lid) -->
+                        <circle cx="84" cy="51" r="3.6" fill="url(#wk-heat-hot)" filter="url(#wk-heat-blur-sm)"/>
+                        <circle cx="84" cy="51" r="1.6" fill="url(#wk-dent-micro)"/>
+                        <rect x="78.5" y="45.5" width="11" height="11" rx="1.5" fill="none" stroke="#dc2626" stroke-width="0.9"/>
+                        <line x1="89.5" y1="51" x2="128" y2="44" stroke="#dc2626" stroke-width="0.75" stroke-dasharray="2 1.5" opacity="0.88"/>
+                        <g transform="translate(128, 11)">
+                          <rect width="78" height="62" rx="3" fill="url(#wk-alu-surface)" stroke="#dc2626" stroke-width="1"/>
+                          <rect width="78" height="62" rx="3" fill="url(#wk-alu-grain)"/>
+                          <ellipse cx="39" cy="32" rx="14.5" ry="11.5" fill="url(#wk-heat-hot)" filter="url(#wk-heat-blur)"/>
+                          <ellipse cx="39" cy="32" rx="7.2" ry="5.4" fill="url(#wk-dent-micro)"/>
+                          <path d="M33.4 30 A6.8 4.8 0 0 1 43.4 28.8" fill="none" stroke="#ffffff" stroke-width="0.9" stroke-opacity="0.82"/>
+                          <path d="M34.8 35.4 A6.8 4.8 0 0 0 44.6 33.8" fill="none" stroke="#2c3340" stroke-width="0.8" stroke-opacity="0.58"/>
+                          <rect x="0" y="0" width="30" height="10" rx="1.5" fill="#dc2626"/>
+                          <text x="3.5" y="7.4" fill="#ffffff" font-family="monospace" font-size="6" font-weight="700">4× CROP</text>
+                          <text x="5" y="57" fill="#1e293b" font-family="monospace" font-size="6" font-weight="700">NG-11 · 0.91</text>
+                        </g>
+                      </svg>
+                    </div>
+                  </figure>
+
+                  <figure class="wk-ab-card wk-ab-card--ng">
+                    <div class="wk-ab-card__top">
+                      <span class="wk-ab-card__name">B3 · NG 髒污 (Stain)</span>
+                      <span class="wk-ab-pill wk-ab-pill--hit">NG 檢出 · 0.89</span>
+                    </div>
+                    <div class="wk-ab-viewport">
+                      <svg viewBox="0 0 220 84" class="wk-ab-svg" role="img" aria-label="AOI 正射拍攝 14 吋筆電 A 蓋 NG 表面油漬髒污與右側 4 倍放大熱力圖：精準定位低對比殘留髒污，分數 0.89">
+                        <rect width="220" height="84" fill="#0d1015"/>
+                        <path d="M13 12V7H19M115 12V7H109M13 72V77H19M115 72V77H109" fill="none" stroke="#334155" stroke-width="1.15"/>
+                        <rect x="16" y="9" width="95" height="66" rx="3.2" fill="url(#wk-alu-surface)" stroke="#dce3ec" stroke-opacity="0.65" stroke-width="0.8"/>
+                        <rect x="16" y="9" width="95" height="66" rx="3.2" fill="url(#wk-alu-grain)"/>
+                        <rect x="16" y="9" width="95" height="66" rx="3.2" fill="url(#wk-aoi-grid)"/>
+                        <rect x="17.5" y="10.5" width="92" height="63" rx="2.2" fill="none" stroke="#64748b" stroke-opacity="0.28" stroke-width="0.6"/>
+                        <rect x="31" y="73.3" width="65" height="1.7" rx="0.7" fill="#525d6d" fill-opacity="0.5"/>
+                        <rect x="58" y="40" width="11" height="4" rx="0.8" fill="#7c8797" fill-opacity="0.24"/>
+                        <!-- True-scale subtle surface oil/residue stain (~6x4px on 95x66 lid) -->
+                        <ellipse cx="45" cy="28" rx="4.8" ry="3.4" transform="rotate(-14 45 28)" fill="url(#wk-heat-hot)" opacity="0.8" filter="url(#wk-heat-blur-sm)"/>
+                        <ellipse cx="45" cy="28" rx="3.1" ry="2.1" transform="rotate(-14 45 28)" fill="url(#wk-stain-smudge)"/>
+                        <rect x="38.5" y="22.5" width="13" height="11" rx="1.5" fill="none" stroke="#dc2626" stroke-width="0.9"/>
+                        <line x1="51.5" y1="28" x2="128" y2="33" stroke="#dc2626" stroke-width="0.75" stroke-dasharray="2 1.5" opacity="0.88"/>
+                        <g transform="translate(128, 11)">
+                          <rect width="78" height="62" rx="3" fill="url(#wk-alu-surface)" stroke="#dc2626" stroke-width="1"/>
+                          <rect width="78" height="62" rx="3" fill="url(#wk-alu-grain)"/>
+                          <!-- Organic irregular contamination blotch + MVTec heatmap -->
+                          <path d="M25 32 C26 22 39 19 48 24 C55 28 53 39 44 42 C35 45 24 40 25 32 Z" fill="url(#wk-heat-hot)" opacity="0.78" filter="url(#wk-heat-blur)"/>
+                          <path d="M28 32 C29 25 38 23 45 26 C51 29 49 37 42 39 C35 41 27 38 28 32 Z" fill="url(#wk-stain-smudge)"/>
+                          <ellipse cx="36" cy="31" rx="6" ry="3.8" transform="rotate(-18 36 31)" fill="#474038" fill-opacity="0.34" filter="url(#wk-heat-blur-sm)"/>
+                          <circle cx="51" cy="25" r="2.2" fill="url(#wk-stain-smudge)"/>
+                          <rect x="0" y="0" width="30" height="10" rx="1.5" fill="#dc2626"/>
+                          <text x="3.5" y="7.4" fill="#ffffff" font-family="monospace" font-size="6" font-weight="700">4× CROP</text>
+                          <text x="5" y="57" fill="#1e293b" font-family="monospace" font-size="6" font-weight="700">NG-14 · 0.89</text>
+                        </g>
+                      </svg>
+                    </div>
+                  </figure>
+                </div>
+
+                <div class="wk-ab-foot">
+                  <span>門檻 <code>thr = 0.62</code> · 漏檢率 0%</span>
+                </div>
+              </div>
+            </aside>
+
+            <!-- Right Pane: Chat stream + composer -->
+            <div class="wk-agent-chat">
+              <div class="wk-agent-stream" data-agent-stream>
             <!-- 1. User request -->
             <div class="wk-agent-msg wk-agent-msg--user" data-step="user">
               <div class="wk-agent-bubble">
-                <p>這批外殼有一些刮傷跟凹痕，幫我試試看能不能自動抓出來？</p>
+                <p>這批外殼有一些刮傷、凹痕跟髒污，幫我試試看能不能自動抓出來？</p>
                 <div class="wk-agent-attach">
                   <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M2 4.5A1.5 1.5 0 0 1 3.5 3h3l1.3 1.5h4.7A1.5 1.5 0 0 1 14 6v5.5a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 2 11.5z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
                   <span>housing_4k_samples/</span>
@@ -494,7 +710,7 @@ comments: false
               <li class="wk-tool-card" data-tool data-node="0">
                 <span class="wk-tool-card__state" aria-hidden="true">
                   <span class="wk-tool-card__spinner"></span>
-                  <svg class="wk-tool-card__check" viewBox="0 0 16 16" width="10" height="10"><path d="M3.5 8.5 6.5 11.5 12.5 4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <svg class="wk-tool-card__check" viewBox="0 0 16 16" width="16" height="16"><path d="M4.8 8.2 7.1 10.5 11.5 5.7" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 </span>
                 <span class="wk-tool-card__main">
                   <code class="wk-tool-card__name">inspect_dataset</code>
@@ -505,7 +721,7 @@ comments: false
               <li class="wk-tool-card" data-tool data-node="1">
                 <span class="wk-tool-card__state" aria-hidden="true">
                   <span class="wk-tool-card__spinner"></span>
-                  <svg class="wk-tool-card__check" viewBox="0 0 16 16" width="10" height="10"><path d="M3.5 8.5 6.5 11.5 12.5 4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <svg class="wk-tool-card__check" viewBox="0 0 16 16" width="16" height="16"><path d="M4.8 8.2 7.1 10.5 11.5 5.7" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 </span>
                 <span class="wk-tool-card__main">
                   <code class="wk-tool-card__name">roi_align</code>
@@ -516,7 +732,7 @@ comments: false
               <li class="wk-tool-card wk-tool-card--brand" data-tool data-node="2">
                 <span class="wk-tool-card__state" aria-hidden="true">
                   <span class="wk-tool-card__spinner"></span>
-                  <svg class="wk-tool-card__check" viewBox="0 0 16 16" width="10" height="10"><path d="M3.5 8.5 6.5 11.5 12.5 4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <svg class="wk-tool-card__check" viewBox="0 0 16 16" width="16" height="16"><path d="M4.8 8.2 7.1 10.5 11.5 5.7" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 </span>
                 <span class="wk-tool-card__main">
                   <code class="wk-tool-card__name">duoad.run_eval</code>
@@ -527,7 +743,7 @@ comments: false
               <li class="wk-tool-card" data-tool data-node="3">
                 <span class="wk-tool-card__state" aria-hidden="true">
                   <span class="wk-tool-card__spinner"></span>
-                  <svg class="wk-tool-card__check" viewBox="0 0 16 16" width="10" height="10"><path d="M3.5 8.5 6.5 11.5 12.5 4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <svg class="wk-tool-card__check" viewBox="0 0 16 16" width="16" height="16"><path d="M4.8 8.2 7.1 10.5 11.5 5.7" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 </span>
                 <span class="wk-tool-card__main">
                   <code class="wk-tool-card__name">export_poc_pipeline</code>
@@ -544,7 +760,13 @@ comments: false
                   <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
                   <span data-pipe-badge-text>PoC Pipeline Ready</span>
                 </span>
-                <span class="wk-agent-pipe__meta">Val: 27 imgs (12 OK / 15 NG)</span>
+                <div class="wk-agent-pipe__actions">
+                  <span class="wk-agent-pipe__meta">Val: 27 imgs (12 OK / 15 NG)</span>
+                  <button type="button" class="wk-agent-report-btn" data-report-open aria-label="檢視 A/B 測試驗證報告">
+                    <span>A/B 報告</span>
+                    <svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </button>
+                </div>
               </div>
 
               <div class="wk-pipe-flow" role="list" aria-label="自動組裝完成之視覺檢測管線">
@@ -592,7 +814,11 @@ comments: false
 
           <!-- Composer -->
           <div class="wk-agent-composer" aria-hidden="true">
-            <span class="wk-agent-composer__bloom" aria-hidden="true"></span>
+            <span class="wk-agent-composer__bloom" aria-hidden="true">
+              <span class="wk-siri-orb wk-siri-orb--1"></span>
+              <span class="wk-siri-orb wk-siri-orb--2"></span>
+              <span class="wk-siri-orb wk-siri-orb--3"></span>
+            </span>
             <div class="wk-agent-composer__input">
               <span class="wk-agent-composer__text" data-composer-text>描述想檢測的瑕疵，並附帶 OK / NG 樣本...</span>
               <span class="wk-agent-composer__caret" data-composer-caret></span>
@@ -600,6 +826,8 @@ comments: false
             <span class="wk-agent-composer__send" data-composer-send>
               <svg viewBox="0 0 16 16" width="13" height="13"><path d="M8 12.5V3.5M4.2 7.2 8 3.4l3.8 3.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </span>
+          </div>
+            </div>
           </div>
         </div>
       </article>

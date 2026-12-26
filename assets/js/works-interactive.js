@@ -664,8 +664,11 @@
     var nodes = qa('[data-pipe-node]');
     var links = qa('[data-pipe-link]');
     var counters = qa('[data-count]');
+    var reportPane = q('[data-ab-pane]');
+    var reportOpenBtn = q('[data-report-open]');
+    var reportCloseBtns = qa('[data-report-close]');
 
-    var promptStr = '這批外殼有一些刮傷跟凹痕，幫我試試看能不能自動抓出來？';
+    var promptStr = '這批外殼有一些刮傷、凹痕跟髒污，幫我試試看能不能自動抓出來？';
     var placeholderStr = '描述想檢測的瑕疵，並附帶 OK / NG 樣本...';
     var thoughtStr = thinkShown ? thinkShown.textContent : '';
 
@@ -739,12 +742,30 @@
       }
     }
 
+    function openReport(manual) {
+      if (!reportPane) return;
+      stage.classList.add('has-report');
+      reportPane.setAttribute('aria-hidden', 'false');
+      if (manual) {
+        userPaused = true;
+        syncToggle();
+        clearTimers();
+      }
+    }
+
+    function closeReport() {
+      if (!reportPane) return;
+      stage.classList.remove('has-report');
+      reportPane.setAttribute('aria-hidden', 'true');
+    }
+
     function showCompleteState() {
       clearTimers();
+      closeReport();
       stage.classList.remove('is-exiting');
       stage.setAttribute('data-state', 'complete');
       setStatus('ready', 'Pipeline ready');
-      if (composer) composer.classList.remove('is-typing');
+      if (composer) composer.classList.remove('is-beam-active', 'is-typing');
       if (composerText) composerText.textContent = placeholderStr;
       if (composerSend) composerSend.classList.remove('is-ready', 'is-sent');
       if (thinkEl) thinkEl.classList.remove('is-thinking');
@@ -761,6 +782,7 @@
 
     function resetForRun() {
       clearTimers();
+      closeReport();
       stage.classList.remove('is-exiting');
       stage.setAttribute('data-state', 'playing');
       qa('[data-step]').forEach(function (s) { s.classList.remove('is-visible'); });
@@ -775,7 +797,7 @@
       if (badgeText) badgeText.textContent = 'Assembling pipeline…';
       if (metricsEl) metricsEl.classList.remove('is-visible');
       for (var i = 0; i < counters.length; i++) counters[i].textContent = formatCount(counters[i], 0);
-      if (composer) composer.classList.add('is-typing');
+      if (composer) composer.classList.add('is-beam-active', 'is-typing');
       if (composerText) composerText.textContent = '';
       if (composerSend) composerSend.classList.remove('is-ready', 'is-sent');
     }
@@ -856,20 +878,26 @@
         }, 820);
       }
 
-      // Phase 5 — pipeline ready, validation numbers count in, hold, loop
+      // Phase 5 — pipeline ready, stop composer glow, pop out A/B test report, hold, loop
       function finish() {
         if (badge) badge.removeAttribute('data-pipe-state');
         if (badgeText) badgeText.textContent = 'PoC Pipeline Ready';
         if (metricsEl) metricsEl.classList.add('is-visible');
+        if (composer) composer.classList.remove('is-beam-active', 'is-typing');
         setStatus('ready', 'Pipeline ready');
         countUp(900);
 
         schedule(function () {
+          openReport(false);
+        }, 1050);
+
+        schedule(function () {
+          closeReport();
           stage.classList.add('is-exiting');
           schedule(function () {
             if (inView && !userPaused && !prefersReduced) runCycle();
           }, 360);
-        }, 5600);
+        }, 7200);
       }
 
       schedule(typeNext, 380);
@@ -903,6 +931,18 @@
         else runCycle();
       });
     }
+
+    if (reportOpenBtn) {
+      reportOpenBtn.addEventListener('click', function () {
+        openReport(true);
+      });
+    }
+
+    reportCloseBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        closeReport();
+      });
+    });
 
     if (prefersReduced) {
       showCompleteState();
