@@ -3,6 +3,12 @@ title: "作品集"
 layout: single
 classes: works-page
 excerpt: "AI Research Engineer @ Inventec AI Center 作品集：從自主定義問題、DuoAD / LSSGen 論文研究與跨國專利，到 4096+ 解析度免訓練瑕疵檢測、OpenAI Triton 推論引擎與產線落地。"
+header:
+  og_image: /assets/imgs/works/og-cover.jpg
+og_image_alt: "ImRTon 作品集 — AI Research Engineer：從自主定義問題，到學術 SOTA 與產線實際落地"
+og_image_width: 1200
+og_image_height: 630
+og_image_type: "image/jpeg"
 sitemap: true
 permalink: /works/
 breadcrumbs: false
