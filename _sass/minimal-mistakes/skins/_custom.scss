@@ -315,6 +315,17 @@ body {
 @import "minimal-mistakes/skins/works";
 
 
+@keyframes about-proj-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(-3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 /* ==========================================================================
    About Page — Crisp Neutral Editorial Resume System (Aligned with /works/)
    ========================================================================== */
@@ -433,6 +444,7 @@ body {
   }
 
   .ab-lang-switch {
+    position: relative;
     display: inline-flex;
     align-items: center;
     flex-shrink: 0;
@@ -443,7 +455,33 @@ body {
     gap: 2px;
   }
 
+  .ab-lang-thumb {
+    position: absolute;
+    top: 3px;
+    bottom: 3px;
+    left: 0;
+    border-radius: 999px;
+    background: var(--ab-ink);
+    transform: translate3d(var(--thumb-x, 3px), 0, 0);
+    width: var(--thumb-w, 0px);
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0;
+  }
+
+  .ab-lang-switch.is-ready .ab-lang-thumb {
+    opacity: 1;
+  }
+
+  .ab-lang-switch.is-animated .ab-lang-thumb {
+    transition:
+      transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+      width 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
   .ab-lang-btn {
+    position: relative;
+    z-index: 1;
     appearance: none;
     border: 0;
     background: transparent;
@@ -456,9 +494,7 @@ body {
     padding: 0.44rem 0.85rem;
     border-radius: 999px;
     cursor: pointer;
-    transition:
-      background-color 0.15s var(--ab-ease),
-      color 0.15s var(--ab-ease);
+    transition: color 0.24s cubic-bezier(0.22, 1, 0.36, 1);
 
     &:hover {
       color: var(--ab-ink);
@@ -473,6 +509,10 @@ body {
       outline: 2px solid var(--ab-ink);
       outline-offset: 2px;
     }
+  }
+
+  .ab-lang-switch.is-ready .ab-lang-btn[aria-pressed="true"] {
+    background: transparent;
   }
 
   /* Buttons */
@@ -833,8 +873,25 @@ body {
 
   .about-proj__details {
     margin-top: 0.55rem;
+    width: fit-content;
+    max-width: 100%;
+    border: 1px solid var(--ab-hairline);
+    border-radius: 8px;
+    background: #f6f8fa;
+    transition:
+      background-color 0.15s var(--ab-ease),
+      border-color 0.15s var(--ab-ease);
+
+    &:not([open]):hover {
+      background: var(--ab-surface);
+      border-color: var(--ab-hairline-strong);
+    }
 
     &[open] {
+      width: 100%;
+      background: #f8f9fb;
+      border-color: var(--ab-hairline-strong);
+
       .about-proj__chevron {
         transform: rotate(90deg);
         color: var(--ab-ink);
@@ -842,23 +899,31 @@ body {
 
       .about-proj__summary {
         color: var(--ab-ink);
+        border-radius: 7px 7px 0 0;
+
+        &:hover {
+          background: #f0f2f5;
+        }
       }
 
       .about-proj__summary-hint {
         opacity: 0.65;
       }
+
+      .about-proj__rows {
+        animation: about-proj-reveal 0.18s var(--ab-ease) both;
+      }
     }
   }
 
   .about-proj__summary {
-    display: inline-flex;
+    display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 0.35rem 0.5rem;
-    padding: 0.22rem 0.6rem 0.22rem 0.45rem;
-    border-radius: 6px;
-    background: #f6f8fa;
-    border: 1px solid var(--ab-hairline);
+    padding: 0.34rem 0.8rem 0.34rem 0.65rem;
+    border-radius: 7px;
+    background: transparent;
     color: var(--ab-muted);
     font-size: 0.78rem;
     line-height: 1.4;
@@ -867,7 +932,6 @@ body {
     user-select: none;
     transition:
       background-color 0.15s var(--ab-ease),
-      border-color 0.15s var(--ab-ease),
       color 0.15s var(--ab-ease);
 
     &::-webkit-details-marker {
@@ -875,8 +939,6 @@ body {
     }
 
     &:hover {
-      background: var(--ab-surface);
-      border-color: var(--ab-hairline-strong);
       color: var(--ab-ink);
     }
 
@@ -910,12 +972,11 @@ body {
 
   .about-proj__rows {
     display: grid;
-    gap: 0.45rem;
-    margin: 0.6rem 0 0 !important;
-    padding: 0.7rem 0.95rem !important;
-    border: 1px solid var(--ab-hairline);
-    border-radius: 8px;
-    background: #f8f9fb;
+    gap: 0.48rem;
+    margin: 0 !important;
+    padding: 0.7rem 0.95rem 0.78rem 0.85rem !important;
+    border-top: 1px solid var(--ab-hairline);
+    background: transparent;
   }
 
   .about-proj__row {
@@ -1504,13 +1565,17 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .about-page {
     .about-hero,
-    .about-stats {
+    .about-stats,
+    .about-proj__details[open] .about-proj__rows {
       animation: none !important;
     }
 
     .ab-btn,
     .ab-arrow,
-    .about-pub {
+    .about-pub,
+    .about-proj__details,
+    .about-proj__summary,
+    .about-proj__chevron {
       transition: none !important;
     }
   }

@@ -9,6 +9,11 @@
     });
   }
 
+  function isEnglish() {
+    var root = document.getElementById('works-lang-root');
+    return !!(root && root.getAttribute('data-lang') === 'en');
+  }
+
   /* ========================================================================
      1. HOW'S THE WEATHER — Cartographic Precipitation Radar Animation
      ======================================================================== */
@@ -219,7 +224,12 @@
       toggleBtn.addEventListener('click', function () {
         userPaused = !userPaused;
         toggleBtn.setAttribute('aria-pressed', userPaused ? 'true' : 'false');
-        toggleBtn.setAttribute('aria-label', userPaused ? '播放雷達掃描動畫' : '暫停雷達掃描動畫');
+        toggleBtn.setAttribute(
+          'aria-label',
+          isEnglish()
+            ? (userPaused ? 'Play radar animation' : 'Pause radar animation')
+            : (userPaused ? '播放雷達掃描動畫' : '暫停雷達掃描動畫')
+        );
         if (userPaused) stop();
         else start();
       });
@@ -348,11 +358,11 @@
                 if (state === 'granted') {
                   window.addEventListener('deviceorientation', handleOrientation, { passive: true });
                   gyroBtn.classList.add('is-active');
-                  if (gyroLabel) gyroLabel.textContent = '體感水位已開啟';
+                  if (gyroLabel) gyroLabel.textContent = isEnglish() ? 'Tilt Active' : '體感水位已開啟';
                 }
               })
               .catch(function () {
-                if (gyroLabel) gyroLabel.textContent = '無法啟用體感';
+                if (gyroLabel) gyroLabel.textContent = isEnglish() ? 'Tilt Unavailable' : '無法啟用體感';
               });
           });
         }
@@ -598,7 +608,12 @@
       toggleBtn.addEventListener('click', function () {
         userPaused = !userPaused;
         toggleBtn.setAttribute('aria-pressed', userPaused ? 'true' : 'false');
-        toggleBtn.setAttribute('aria-label', userPaused ? '播放水位動畫' : '暫停水位動畫');
+        toggleBtn.setAttribute(
+          'aria-label',
+          isEnglish()
+            ? (userPaused ? 'Play liquid animation' : 'Pause liquid animation')
+            : (userPaused ? '播放水位動畫' : '暫停水位動畫')
+        );
         if (userPaused) stop();
         else start();
       });
@@ -668,9 +683,32 @@
     var reportOpenBtn = q('[data-report-open]');
     var reportCloseBtns = qa('[data-report-close]');
 
-    var promptStr = '這批外殼有一些刮傷、凹痕跟髒污，幫我試試看能不能自動抓出來？';
-    var placeholderStr = '描述想檢測的瑕疵，並附帶 OK / NG 樣本...';
-    var thoughtStr = thinkShown ? thinkShown.textContent : '';
+    var AGENT_COPY = {
+      'zh-TW': {
+        prompt: '這批外殼有一些刮傷、凹痕跟髒污，幫我試試看能不能自動抓出來？',
+        placeholder: (composerText && composerText.getAttribute('data-zh')) || '描述想檢測的瑕疵，並附帶 OK / NG 樣本...',
+        thought: (thinkShown && thinkShown.getAttribute('data-zh')) || '樣本數偏少（20 OK / 15 NG）且為 4K+ 高解析影像，不適合直接訓練偵測模型。先以 ROI Align 對齊目標區域，再以 DuoAD 搭配 High-Resolution Optimization 進行免訓練檢測，於剩餘 27 張驗證 Recall 與誤漏報。'
+      },
+      en: {
+        prompt: 'This housing batch has scratches, dents, and stains. Can you check if we can detect them automatically?',
+        placeholder: (composerText && composerText.getAttribute('data-en')) || 'Describe target defects and attach OK / NG samples...',
+        thought: (thinkShown && thinkShown.getAttribute('data-en')) || 'Small sample set (20 OK, 15 NG) at 4K+ resolution is too scarce for training a detector. Run ROI Align first, then evaluate training-free DuoAD with High-Resolution Optimization on the remaining 27 images to measure recall and false positives.'
+      }
+    };
+
+    var promptStr = '';
+    var placeholderStr = '';
+    var thoughtStr = '';
+
+    function syncCopy() {
+      var copy = isEnglish() ? AGENT_COPY.en : AGENT_COPY['zh-TW'];
+      promptStr = copy.prompt;
+      placeholderStr = copy.placeholder;
+      thoughtStr = copy.thought;
+    }
+    syncCopy();
+    if (thinkShown) thinkShown.textContent = thoughtStr;
+    if (composerText) composerText.textContent = placeholderStr;
 
     var timers = [];
     var rafId = 0;
@@ -907,8 +945,23 @@
       stage.setAttribute('data-paused', userPaused ? 'true' : 'false');
       if (!toggleBtn) return;
       toggleBtn.setAttribute('aria-pressed', userPaused ? 'true' : 'false');
-      toggleBtn.setAttribute('aria-label', userPaused ? '播放 Agent 編排演示' : '暫停 Agent 編排演示');
+      toggleBtn.setAttribute(
+        'aria-label',
+        isEnglish()
+          ? (userPaused ? 'Play agent demo' : 'Pause agent demo')
+          : (userPaused ? '播放 Agent 編排演示' : '暫停 Agent 編排演示')
+      );
     }
+
+    window.addEventListener('works:langchange', function () {
+      syncCopy();
+      syncToggle();
+      if (prefersReduced || userPaused || !inView) {
+        showCompleteState();
+      } else {
+        runCycle();
+      }
+    });
 
     if (toggleBtn) {
       toggleBtn.addEventListener('click', function () {
@@ -1068,7 +1121,12 @@
       stage.setAttribute('data-paused', userPaused ? 'true' : 'false');
       if (!toggleBtn) return;
       toggleBtn.setAttribute('aria-pressed', userPaused ? 'true' : 'false');
-      toggleBtn.setAttribute('aria-label', userPaused ? '播放演示' : '暫停演示');
+      toggleBtn.setAttribute(
+        'aria-label',
+        isEnglish()
+          ? (userPaused ? 'Play demo' : 'Pause demo')
+          : (userPaused ? '播放演示' : '暫停演示')
+      );
     }
 
     function renderFrame(idx) {

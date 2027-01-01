@@ -17,19 +17,32 @@ toc: false
 comments: false
 ---
 
+<div class="wk-lang-root" id="works-lang-root" data-lang="zh-TW">
 <header class="wk-hero" data-enter>
   <div class="wk-hero__wall" aria-hidden="true">
     <canvas class="wk-hero__canvas" aria-hidden="true"></canvas>
   </div>
   <div class="wk-container wk-hero__inner">
-    <div class="wk-hero__intro">
-      <h1 class="wk-hero__title">從自主定義問題，<br>到學術 SOTA 與產線實際落地。</h1>
-      <p class="wk-hero__role">AI Research Engineer · Inventec AI Center (2024 – Present)</p>
-      <p class="wk-hero__lead">專注電腦視覺、異常檢測、生成式模型與 Agentic AI，完整貫穿自主研究、跨國專利佈局到工廠系統落地交付。</p>
-      <div class="wk-hero__actions">
-        <a href="#ai-research" class="wk-btn wk-btn--ink">探索旗艦研究 <svg class="wk-arrow" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M3.5 8h9M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        <a href="#production-systems" class="wk-btn wk-btn--ghost">產線系統與架構</a>
-        <a href="/about/" class="wk-link-inline wk-hero__about">關於我 / Resume <svg class="wk-arrow" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M3.5 8h9M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <div class="wk-hero__head">
+      <div class="wk-hero__intro">
+        <h1 class="wk-hero__title">
+          <span data-i18n="zh-TW">從自主定義問題，<br>到學術 SOTA 與產線實際落地。</span>
+          <span data-i18n="en">From problem definition<br>to SOTA research and factory delivery.</span>
+        </h1>
+        <p class="wk-hero__role">AI Research Engineer · Inventec AI Center (2024 – Present)</p>
+        <p class="wk-hero__lead" data-i18n="zh-TW">專注電腦視覺、異常檢測、生成式模型與 Agentic AI，完整貫穿自主研究、跨國專利佈局到工廠系統落地交付。</p>
+        <p class="wk-hero__lead" data-i18n="en">Computer vision, anomaly detection, generative models, and agentic AI across research, global patents, and production systems.</p>
+        <div class="wk-hero__actions">
+          <a href="#ai-research" class="wk-btn wk-btn--ink"><span data-i18n="zh-TW">探索旗艦研究</span><span data-i18n="en">Flagship Research</span> <svg class="wk-arrow" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M3.5 8h9M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a href="#production-systems" class="wk-btn wk-btn--ghost"><span data-i18n="zh-TW">產線系統與架構</span><span data-i18n="en">Production Systems</span></a>
+          <a href="/about/" class="wk-link-inline wk-hero__about"><span data-i18n="zh-TW">關於我 / Resume</span><span data-i18n="en">About / Resume</span> <svg class="wk-arrow" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M3.5 8h9M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+
+      <div class="wk-lang-switch" role="group" aria-label="Language switcher">
+        <span class="wk-lang-thumb" aria-hidden="true"></span>
+        <button type="button" class="wk-lang-btn" data-set-lang="zh-TW" aria-pressed="true">繁體中文</button>
+        <button type="button" class="wk-lang-btn" data-set-lang="en" aria-pressed="false">EN</button>
       </div>
     </div>
 
@@ -37,19 +50,21 @@ comments: false
       <li class="wk-e2e-step">
         <div class="wk-e2e-step__head">
           <span class="wk-e2e-step__num">01</span>
-          <strong class="wk-e2e-step__title">自主定義路線</strong>
+          <strong class="wk-e2e-step__title"><span data-i18n="zh-TW">自主定義路線</span><span data-i18n="en">Define the Roadmap</span></strong>
         </div>
-        <p class="wk-e2e-step__desc">從產線痛點出發，獨立規劃免訓練檢測與 Agentic 流程。</p>
+        <p class="wk-e2e-step__desc" data-i18n="zh-TW">從產線痛點出發，獨立規劃免訓練檢測與 Agentic 流程。</p>
+        <p class="wk-e2e-step__desc" data-i18n="en">Turn factory constraints into training-free inspection and agentic workflows.</p>
         <div class="wk-e2e-step__links">
-          <a href="#agentic-platform" class="wk-e2e-link">Agentic 平台 <svg class="wk-arrow" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3.5 8h9M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a href="#agentic-platform" class="wk-e2e-link"><span data-i18n="zh-TW">Agentic 平台</span><span data-i18n="en">Agentic Platform</span> <svg class="wk-arrow" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3.5 8h9M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
       </li>
       <li class="wk-e2e-step">
         <div class="wk-e2e-step__head">
           <span class="wk-e2e-step__num">02</span>
-          <strong class="wk-e2e-step__title">學術突破與專利</strong>
+          <strong class="wk-e2e-step__title"><span data-i18n="zh-TW">學術突破與專利</span><span data-i18n="en">Research &amp; Patents</span></strong>
         </div>
-        <p class="wk-e2e-step__desc">2 篇第一作者論文與 7 項台 / 中 / 美專利家族。</p>
+        <p class="wk-e2e-step__desc" data-i18n="zh-TW">2 篇第一作者論文與 7 項台 / 中 / 美專利家族。</p>
+        <p class="wk-e2e-step__desc" data-i18n="en">Two first-author papers and seven TW / CN / US patent families.</p>
         <div class="wk-e2e-step__links">
           <a href="#ai-research" class="wk-e2e-link">DuoAD <svg class="wk-arrow" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3.5 8h9M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           <a href="#lssgen-section" class="wk-e2e-link">LSSGen <svg class="wk-arrow" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3.5 8h9M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
@@ -58,21 +73,23 @@ comments: false
       <li class="wk-e2e-step">
         <div class="wk-e2e-step__head">
           <span class="wk-e2e-step__num">03</span>
-          <strong class="wk-e2e-step__title">克服部署瓶頸</strong>
+          <strong class="wk-e2e-step__title"><span data-i18n="zh-TW">克服部署瓶頸</span><span data-i18n="en">Break Edge Bottlenecks</span></strong>
         </div>
-        <p class="wk-e2e-step__desc">OpenAI Triton 引擎，80W 邊緣 GPU 3 秒完成近 20 面 4K+ 推論。</p>
+        <p class="wk-e2e-step__desc" data-i18n="zh-TW">OpenAI Triton 引擎，80W 邊緣 GPU 3 秒完成近 20 面 4K+ 推論。</p>
+        <p class="wk-e2e-step__desc" data-i18n="en">Custom OpenAI Triton engine runs ~20 4K+ views in 3s on an 80W GPU.</p>
         <div class="wk-e2e-step__links">
-          <a href="#ind-track-laptop" class="wk-e2e-link">筆電產線引擎 <svg class="wk-arrow" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3.5 8h9M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a href="#ind-track-laptop" class="wk-e2e-link"><span data-i18n="zh-TW">筆電產線引擎</span><span data-i18n="en">Laptop Line Engine</span> <svg class="wk-arrow" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3.5 8h9M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
       </li>
       <li class="wk-e2e-step">
         <div class="wk-e2e-step__head">
           <span class="wk-e2e-step__num">04</span>
-          <strong class="wk-e2e-step__title">進廠交付與超越商用</strong>
+          <strong class="wk-e2e-step__title"><span data-i18n="zh-TW">進廠交付與超越商用</span><span data-i18n="en">Ship &amp; Outperform</span></strong>
         </div>
-        <p class="wk-e2e-step__desc">2 週獨立交付、99.9%+ Recall，計量超越商業 AOI。</p>
+        <p class="wk-e2e-step__desc" data-i18n="zh-TW">2 週獨立交付、99.9%+ Recall，計量超越商業 AOI。</p>
+        <p class="wk-e2e-step__desc" data-i18n="en">Delivered in 2 weeks at 99.9%+ recall, beating commercial AOI metrology.</p>
         <div class="wk-e2e-step__links">
-          <a href="#ind-track-server" class="wk-e2e-link">伺服器計量系統 <svg class="wk-arrow" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3.5 8h9M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a href="#ind-track-server" class="wk-e2e-link"><span data-i18n="zh-TW">伺服器計量系統</span><span data-i18n="en">Server Metrology</span> <svg class="wk-arrow" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3.5 8h9M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
       </li>
     </ol>
@@ -115,7 +132,8 @@ comments: false
           </div>
         </div>
         <p class="wk-flagship__paper">Leveraging ViT <code>[CLS]</code> Dual Characteristics for Training-Free Few-Shot Anomaly Detection</p>
-        <p class="wk-flagship__summary">善用 ViT <code>[CLS]</code> token 的雙重特性，以穩定全域語意自動校準資料增強，再以局部敏感的 attention logits 強化瑕疵定位。免訓練、免逐類調參即達 Few-Shot AD SOTA，並作為產線高解析度檢測核心演算法之一投入部署。</p>
+        <p class="wk-flagship__summary" data-i18n="zh-TW">善用 ViT <code>[CLS]</code> token 的雙重特性，以穩定全域語意自動校準資料增強，再以局部敏感的 attention logits 強化瑕疵定位。免訓練、免逐類調參即達 Few-Shot AD SOTA，並作為產線高解析度檢測核心演算法之一投入部署。</p>
+        <p class="wk-flagship__summary" data-i18n="en">Uses the dual nature of ViT <code>[CLS]</code> tokens to self-calibrate augmentation via global semantics and sharpen defect localization via local attention logits. Reaches few-shot AD SOTA with zero training or per-class tuning, and runs in production for high-resolution inspection.</p>
       </div>
 
       <div class="wk-flagship__side">
@@ -147,11 +165,13 @@ comments: false
           </div>
           <div class="wk-metric">
             <strong class="wk-metric__val wk-metric__val--amber">1 / 4<span>-shot</span></strong>
-            <span class="wk-metric__label">極少正常樣本啟動檢測</span>
+            <span class="wk-metric__label" data-i18n="zh-TW">極少正常樣本啟動檢測</span>
+            <span class="wk-metric__label" data-i18n="en">Starts from minimal normal samples</span>
           </div>
           <div class="wk-metric">
             <strong class="wk-metric__val wk-metric__val--amber">0<span> training</span></strong>
-            <span class="wk-metric__label">免訓練、免逐類手動調參</span>
+            <span class="wk-metric__label" data-i18n="zh-TW">免訓練、免逐類手動調參</span>
+            <span class="wk-metric__label" data-i18n="en">No training or per-class tuning</span>
           </div>
         </div>
       </div>
@@ -159,20 +179,23 @@ comments: false
       <div class="wk-metric-group">
         <div class="wk-metric-group__head">
           <span class="wk-dot wk-dot--emerald" aria-hidden="true"></span>
-          <h3>Deployment Capabilities · 4096+ 解析度免訓練產線落地</h3>
+          <h3><span data-i18n="zh-TW">Deployment Capabilities · 4096+ 解析度免訓練產線落地</span><span data-i18n="en">Deployment Capabilities · 4096+ Training-Free Production</span></h3>
         </div>
         <div class="wk-metric-row">
           <div class="wk-metric">
             <strong class="wk-metric__val wk-metric__val--emerald">3<span>s</span></strong>
-            <span class="wk-metric__label">整機近 20 面 4096+ 端到端推論</span>
+            <span class="wk-metric__label" data-i18n="zh-TW">整機近 20 面 4096+ 端到端推論</span>
+            <span class="wk-metric__label" data-i18n="en">~20 views (4096+) full-unit inference</span>
           </div>
           <div class="wk-metric">
             <strong class="wk-metric__val wk-metric__val--emerald">80W</strong>
-            <span class="wk-metric__label">單卡低功耗邊緣 GPU 執行</span>
+            <span class="wk-metric__label" data-i18n="zh-TW">單卡低功耗邊緣 GPU 執行</span>
+            <span class="wk-metric__label" data-i18n="en">Single low-power edge GPU</span>
           </div>
           <div class="wk-metric">
             <strong class="wk-metric__val wk-metric__val--emerald">Triton</strong>
-            <span class="wk-metric__label">OpenAI Triton 自研推論引擎</span>
+            <span class="wk-metric__label" data-i18n="zh-TW">OpenAI Triton 自研推論引擎</span>
+            <span class="wk-metric__label" data-i18n="en">Custom OpenAI Triton engine</span>
           </div>
         </div>
       </div>
@@ -208,7 +231,8 @@ comments: false
           </div>
         </div>
         <p class="wk-flagship__paper">Leveraging Latent Space Scaling in Flow and Diffusion for Efficient Text-to-Image Generation</p>
-        <p class="wk-flagship__summary">順應 Diffusion 與 Flow 由粗到細的去噪特性，將前期高冗餘步驟移至低解析度潛空間執行，搭配輕量 Latent Upsampler Adapter 跨模型複用。在維持高解析度細節下達成 1.5× 加速，研究過程中所開發的相關技術亦導入內部瑕疵影像合成流程。</p>
+        <p class="wk-flagship__summary" data-i18n="zh-TW">順應 Diffusion 與 Flow 由粗到細的去噪特性，將前期高冗餘步驟移至低解析度潛空間執行，搭配輕量 Latent Upsampler Adapter 跨模型複用。在維持高解析度細節下達成 1.5× 加速，研究過程中所開發的相關技術亦導入內部瑕疵影像合成流程。</p>
+        <p class="wk-flagship__summary" data-i18n="en">Follows coarse-to-fine denoising in Diffusion and Flow models by running early steps in low-resolution latent space with a reusable Latent Upsampler Adapter. Delivers a 1.5× speedup at full detail, with techniques adopted in internal defect synthesis.</p>
       </div>
 
       <div class="wk-flagship__side">
@@ -236,15 +260,18 @@ comments: false
         <div class="wk-metric-row">
           <div class="wk-metric">
             <strong class="wk-metric__val wk-metric__val--cyan">1.5<span>×</span></strong>
-            <span class="wk-metric__label">端到端生成速度提升</span>
+            <span class="wk-metric__label" data-i18n="zh-TW">端到端生成速度提升</span>
+            <span class="wk-metric__label" data-i18n="en">End-to-end generation speedup</span>
           </div>
           <div class="wk-metric">
             <strong class="wk-metric__val wk-metric__val--cyan">54s → 36s</strong>
-            <span class="wk-metric__label">較 FLUX.1-dev 縮短耗時</span>
+            <span class="wk-metric__label" data-i18n="zh-TW">較 FLUX.1-dev 縮短耗時</span>
+            <span class="wk-metric__label" data-i18n="en">Faster than FLUX.1-dev baseline</span>
           </div>
           <div class="wk-metric">
             <strong class="wk-metric__val wk-metric__val--cyan">1/16<span>×</span></strong>
-            <span class="wk-metric__label">½ 解析度單步注意力運算</span>
+            <span class="wk-metric__label" data-i18n="zh-TW">½ 解析度單步注意力運算</span>
+            <span class="wk-metric__label" data-i18n="en">Attention cost at half resolution</span>
           </div>
         </div>
       </div>
@@ -252,20 +279,23 @@ comments: false
       <div class="wk-metric-group">
         <div class="wk-metric-group__head">
           <span class="wk-dot wk-dot--cyan-soft" aria-hidden="true"></span>
-          <h3>Adapter Compatibility · 跨架構通用複用</h3>
+          <h3><span data-i18n="zh-TW">Adapter Compatibility · 跨架構通用複用</span><span data-i18n="en">Adapter Compatibility · Cross-Backbone Reuse</span></h3>
         </div>
         <div class="wk-metric-row">
           <div class="wk-metric">
             <strong class="wk-metric__val wk-metric__val--cyan">~500K</strong>
-            <span class="wk-metric__label">單一 VAE 輕量 Adapter</span>
+            <span class="wk-metric__label" data-i18n="zh-TW">單一 VAE 輕量 Adapter</span>
+            <span class="wk-metric__label" data-i18n="en">Lightweight single-VAE adapter</span>
           </div>
           <div class="wk-metric">
             <strong class="wk-metric__val wk-metric__val--cyan">DiT &amp; UNet</strong>
-            <span class="wk-metric__label">免重訓 Backbone 直接套用</span>
+            <span class="wk-metric__label" data-i18n="zh-TW">免重訓 Backbone 直接套用</span>
+            <span class="wk-metric__label" data-i18n="en">Drops in without backbone retraining</span>
           </div>
           <div class="wk-metric">
             <strong class="wk-metric__val wk-metric__val--cyan">Full Fidelity</strong>
-            <span class="wk-metric__label">維持高解析度結構與細節</span>
+            <span class="wk-metric__label" data-i18n="zh-TW">維持高解析度結構與細節</span>
+            <span class="wk-metric__label" data-i18n="en">Preserves high-res structure and detail</span>
           </div>
         </div>
       </div>
@@ -293,7 +323,8 @@ comments: false
   <div class="wk-container">
     <div class="wk-section-head">
       <h2 id="heading-production-systems">Production Systems &amp; Architecture</h2>
-      <p>結合深度學習、經典視覺計量與 Agent 流程，獨立完成演算法核心、後端服務與前端介面的整合與交付。</p>
+      <p data-i18n="zh-TW">結合深度學習、經典視覺計量與 Agent 流程，獨立完成演算法核心、後端服務與前端介面的整合與交付。</p>
+      <p data-i18n="en">Combines deep learning, classical metrology, and agent workflows across core algorithms, backend services, and UI delivery.</p>
     </div>
 
     <div class="wk-system-list">
@@ -301,11 +332,13 @@ comments: false
         <div class="wk-ind-header">
           <div class="wk-system-row__head">
             <h3>Industrial Inspection Systems</h3>
-            <span class="wk-card__year">2025 – 2026</span>
+            <span class="wk-card__year">2026 – Present</span>
           </div>
-          <p class="wk-card__highlight">512–4096+ Resolution · Training-Free · 新機種導入 1+ 月 → 5 分鐘 · OpenAI Triton 推論 10s → 3s · 99.9%+ Recall</p>
+          <p class="wk-card__highlight" data-i18n="zh-TW">512–4096+ Resolution · Training-Free · 新機種導入 1+ 月 → 32s · OpenAI Triton 推論 10s → 3s · 99.9%+ Recall</p>
+          <p class="wk-card__highlight" data-i18n="en">512–4096+ Resolution · Training-Free · Onboarding 1mo+ → 32s · Triton Inference 10s → 3s · 99.9%+ Recall</p>
           <div class="wk-ind-header__meta">
-            <p class="wk-card__desc">繼團隊初版 detector training based 系統後，我將免訓練即時 ViT based 異常檢測（DuoAD）抽象為共用核心演算法函式庫（Core Algorithm Library），實際支撐筆電外觀產線、伺服器連接器檢測與 Agentic 平台等多項服務。另將前處理全數移至 GPU，並以 OpenAI Triton 打造客製化推論引擎，於單張 80W 邊緣 GPU 將整機近 20 面（4096+）端到端推論從 10 秒壓至 3 秒，同時整合 FastAPI 與 Windows App 完成系統交付。</p>
+            <p class="wk-card__desc" data-i18n="zh-TW">繼團隊初版 detector training based 系統後，我將免訓練即時 ViT based 異常檢測（DuoAD）抽象為共用核心演算法函式庫（Core Algorithm Library），實際支撐筆電外觀產線、伺服器連接器檢測與 Agentic 平台等多項服務。另將前處理全數移至 GPU，並以 OpenAI Triton 打造客製化推論引擎，於單張 80W 邊緣 GPU 將整機近 20 面（4096+）端到端推論從 10 秒壓至 3 秒，同時整合 FastAPI 與 Windows App 完成系統交付。</p>
+            <p class="wk-card__desc" data-i18n="en">Following the team's first detector-based system, I turned training-free ViT anomaly detection (DuoAD) into a shared Core Algorithm Library powering laptop inspection, server connector inspection, and our agentic platform. I moved preprocessing to GPU and built a custom OpenAI Triton engine, cutting ~20-view (4096+) inference on an 80W edge GPU from 10s to 3s, delivered with FastAPI and a Windows App.</p>
             <ul class="wk-skill-row">
               <li>DuoAD</li>
               <li>OpenAI Triton</li>
@@ -326,9 +359,10 @@ comments: false
             </div>
             <div class="wk-ind-core__specs">
               <span>Training-Free</span>
-              <span>導入 1+ 月 → 5 分鐘</span>
+              <span><span data-i18n="zh-TW">導入 1+ 月 → 32s</span><span data-i18n="en">Onboarding 1mo+ → 32s</span></span>
+              <span>Exact Coreset 20m → 32s</span>
               <span>Triton 1.5× vs GPU PyTorch</span>
-              <span>&lt; 4 GB VRAM</span>
+              <span>≤ 3 GB VRAM</span>
             </div>
           </div>
 
@@ -342,7 +376,7 @@ comments: false
           <div class="wk-ind-tracks">
             <section class="wk-ind-track" aria-labelledby="ind-track-laptop">
               <div class="wk-ind-track__head">
-                <h4 id="ind-track-laptop">筆電外觀瑕疵檢測</h4>
+                <h4 id="ind-track-laptop"><span data-i18n="zh-TW">筆電外觀瑕疵檢測</span><span data-i18n="en">Laptop Surface Defect Inspection</span></h4>
                 <span class="wk-ind-track__badge">Laptop Line</span>
               </div>
 
@@ -363,19 +397,20 @@ comments: false
                 </div>
               </div>
 
-              <p class="wk-ind-track__desc">以免訓練即時 ViT based 異常檢測將新機種導入時間由 1 個月以上縮短至 5 分鐘（Memory Bank 最佳化）。推論端先將 JPEG 解碼、Normalization 與 Resize 全數遷移至 GPU（10s 降至 3.9s），再以 OpenAI Triton 算子壓至 3.0s，排除 I/O 後純運算較優化版 PyTorch 再快 1.5×，於單張 80W GPU 維持 &lt; 4 GB 顯存、99.9%+ Recall 與個位數誤報。</p>
+              <p class="wk-ind-track__desc" data-i18n="zh-TW">以免訓練即時 ViT based 異常檢測將新機種導入時間由 1 個月以上縮短至 32s（精確非近似 Coreset Memory Bank 初始化，由初版 20 分鐘壓至 32s）。推論端先將 JPEG 解碼、Normalization 與 Resize 全數遷移至 GPU（10s 降至 3.9s），再以 OpenAI Triton 算子壓至 3.0s，排除 I/O 後純運算較優化版 PyTorch 再快 1.5×，於單張 80W GPU 維持 ≤ 3 GB 顯存、99.9%+ Recall 與個位數誤報。</p>
+              <p class="wk-ind-track__desc" data-i18n="en">Training-free ViT anomaly detection cut new-model onboarding from over a month to 32s via exact Coreset initialization (down from 20 min). Moving JPEG decode, normalization, and resize to GPU dropped latency from 10s to 3.9s, and custom Triton kernels reached 3.0s (1.5× faster pure compute than optimized PyTorch) within 3 GB VRAM at 99.9%+ recall and single-digit false positives.</p>
 
               <dl class="wk-ind-kpis" aria-label="筆電外觀瑕疵檢測關鍵指標">
                 <div class="wk-ind-kpi">
-                  <dt>近 20 面 (4096+) 推論</dt>
+                  <dt><span data-i18n="zh-TW">近 20 面 (4096+) 推論</span><span data-i18n="en">~20 Views (4096+)</span></dt>
                   <dd class="is-brand">10s → 3.0s</dd>
                 </div>
                 <div class="wk-ind-kpi">
-                  <dt>新機種導入</dt>
-                  <dd>1+ 月 → 5 分鐘</dd>
+                  <dt><span data-i18n="zh-TW">新機種導入 (Coreset)</span><span data-i18n="en">Onboarding (Coreset)</span></dt>
+                  <dd><span data-i18n="zh-TW">1+ 月 → 32s</span><span data-i18n="en">1mo+ → 32s</span></dd>
                 </div>
                 <div class="wk-ind-kpi">
-                  <dt>實拍驗證 · 個位數 FP</dt>
+                  <dt><span data-i18n="zh-TW">實拍驗證 · 個位數 FP</span><span data-i18n="en">Field Eval · Single-Digit FP</span></dt>
                   <dd>99.9%+ Recall</dd>
                 </div>
               </dl>
@@ -383,7 +418,7 @@ comments: false
 
             <section class="wk-ind-track wk-ind-track--server" aria-labelledby="ind-track-server">
               <div class="wk-ind-track__head">
-                <h4 id="ind-track-server">伺服器連接器 Pin 異常與偏移檢測</h4>
+                <h4 id="ind-track-server"><span data-i18n="zh-TW">伺服器連接器 Pin 異常與偏移檢測</span><span data-i18n="en">Server Connector Pin Inspection &amp; Metrology</span></h4>
                 <span class="wk-ind-track__badge wk-ind-track__badge--brand">Server Line</span>
               </div>
 
@@ -396,11 +431,11 @@ comments: false
                 <div class="wk-ind-node-stack" role="listitem">
                   <div class="wk-ind-node wk-ind-node--core wk-ind-node--compact">
                     <strong>DuoAD</strong>
-                    <span>Pin 異常</span>
+                    <span><span data-i18n="zh-TW">Pin 異常</span><span data-i18n="en">Pin Anomalies</span></span>
                   </div>
                   <div class="wk-ind-node wk-ind-node--brand wk-ind-node--compact">
                     <strong>OpenCV Metrology</strong>
-                    <span>微米偏移計量</span>
+                    <span><span data-i18n="zh-TW">微米偏移計量</span><span data-i18n="en">Micron Metrology</span></span>
                   </div>
                 </div>
                 <svg class="wk-ind-flow__arrow wk-ind-flow__arrow--brand" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2.5 8h10M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -410,20 +445,21 @@ comments: false
                 </div>
               </div>
 
-              <p class="wk-ind-track__desc">共用 DuoAD 於 2 天完成 Pin 異常 PoC，並於 2 週完成演算法與 Windows App 交付。另於相同相機硬體下，1 週內以獨立自研 OpenCV 微米級幾何計量超越既有商業 AOI 算法，順利通過 AI 伺服器客戶精度驗證。</p>
+              <p class="wk-ind-track__desc" data-i18n="zh-TW">共用 DuoAD 於 2 天完成 Pin 異常 PoC，並於 2 週完成演算法與 Windows App 交付。另於相同相機硬體下，1 週內以獨立自研 OpenCV 微米級幾何計量超越既有商業 AOI 算法，順利通過 AI 伺服器客戶精度驗證。</p>
+              <p class="wk-ind-track__desc" data-i18n="en">Reused DuoAD for a 2-day pin anomaly PoC and delivered the algorithm and Windows App in 2 weeks. On the same camera hardware, a custom OpenCV geometric metrology algorithm built in 1 week outperformed the commercial AOI solution and passed AI server customer qualification.</p>
 
               <dl class="wk-ind-kpis" aria-label="伺服器連接器檢測關鍵指標">
                 <div class="wk-ind-kpi">
-                  <dt>PoC → App 交付</dt>
-                  <dd>2 天 / 2 週</dd>
+                  <dt><span data-i18n="zh-TW">PoC → App 交付</span><span data-i18n="en">PoC / App Delivery</span></dt>
+                  <dd><span data-i18n="zh-TW">2 天 / 2 週</span><span data-i18n="en">2d / 2w</span></dd>
                 </div>
                 <div class="wk-ind-kpi">
-                  <dt>OpenCV 計量</dt>
-                  <dd>1 週自研</dd>
+                  <dt><span data-i18n="zh-TW">OpenCV 計量</span><span data-i18n="en">OpenCV Metrology</span></dt>
+                  <dd><span data-i18n="zh-TW">1 週自研</span><span data-i18n="en">1-Week Build</span></dd>
                 </div>
                 <div class="wk-ind-kpi">
-                  <dt>客戶驗證</dt>
-                  <dd class="is-brand">精度優於商業 AOI</dd>
+                  <dt><span data-i18n="zh-TW">客戶驗證</span><span data-i18n="en">Customer Qual.</span></dt>
+                  <dd class="is-brand"><span data-i18n="zh-TW">精度優於商業 AOI</span><span data-i18n="en">Beat Commercial AOI</span></dd>
                 </div>
               </dl>
             </section>
@@ -435,13 +471,19 @@ comments: false
         <div class="wk-system-row__copy">
           <div class="wk-system-row__head">
             <h3>Agentic Inspection Automation Platform</h3>
-            <span class="wk-card__year">2025 – 2026</span>
+            <span class="wk-card__year">Mid 2026 – Present</span>
           </div>
-          <p class="wk-card__highlight">獨立架構與開發 · Agent 即時動態生成視覺工具介面 · 剛發布即協助完成 2 項檢測專案</p>
-          <p class="wk-card__desc">跳脫傳統固定流程（Fixed-Flow）框架，保留簡潔的對話互動體驗，同時由 Agent 依視覺任務即時撰寫並渲染專屬工業工具 UI。例如在缺乏標註時產出標註工具，驗證階段則生成 A/B 視覺對照與效能看板，比純 CLI Coding Agent（如 OpenCode）更契合 CV 任務的視覺互動需求。</p>
-          <ul class="wk-system-points">
+          <p class="wk-card__highlight" data-i18n="zh-TW">獨立架構與開發 · Agent 即時動態生成視覺工具介面 · 剛發布即協助完成 2 項檢測專案</p>
+          <p class="wk-card__highlight" data-i18n="en">Solo Architecture &amp; Build · On-Demand Visual Tool UI · Delivered 2 Inspection Projects at Launch</p>
+          <p class="wk-card__desc" data-i18n="zh-TW">跳脫傳統固定流程（Fixed-Flow）框架，保留簡潔的對話互動體驗，同時由 Agent 依視覺任務即時撰寫並渲染專屬工業工具 UI。例如在缺乏標註時產出標註工具，驗證階段則生成 A/B 視覺對照與效能看板，比純 CLI Coding Agent（如 OpenCode）更契合 CV 任務的視覺互動需求。</p>
+          <p class="wk-card__desc" data-i18n="en">Moves beyond fixed-flow pipelines by pairing a clean chat interface with task-specific visual tools generated on demand. The agent builds labeling tools when labels are missing and A/B comparison dashboards during validation, fitting CV review workflows better than CLI-only coding agents like OpenCode.</p>
+          <ul class="wk-system-points" data-i18n="zh-TW">
             <li><strong>動態視覺工具介面與全端架構</strong>，獨立負責系統架構、LangChain Deep Agents 編排、FastAPI 後端與 React 動態介面，結合簡潔對話體驗與由 Agent 按需產出的工業視覺工具（標註工具與 A/B 影像對照等）。</li>
             <li><strong>自動化常規 PoC 評估</strong>，內部剛發布即協助推進 2 項檢測專案並持續累積數據，讓非工程師以自然語言加速驗證，在不擴編團隊人力的情況下規模化 PoC 交付。</li>
+          </ul>
+          <ul class="wk-system-points" data-i18n="en">
+            <li><strong>Dynamic visual tool UI &amp; full-stack build</strong> spanning system architecture, LangChain Deep Agents orchestration, FastAPI backend, and React UI with on-demand labeling and A/B review tools.</li>
+            <li><strong>Automated routine PoC evaluation</strong> already shipped 2 internal inspection projects after launch, letting non-engineers validate in natural language and scaling PoC throughput without adding headcount.</li>
           </ul>
           <ul class="wk-skill-row">
             <li>LangChain Deep Agents</li>
@@ -463,7 +505,8 @@ comments: false
             <div class="wk-agent-bar__controls">
               <button type="button" class="wk-agent-ctrl" data-agent-replay aria-label="重播 Agent 編排演示" title="重播演示">
                 <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M2.5 8a5.5 5.5 0 1 1 1.4 3.65M2.5 12V8.5H6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                <span>重播</span>
+                <span data-i18n="zh-TW">重播</span>
+                <span data-i18n="en">Replay</span>
               </button>
               <button type="button" class="wk-agent-ctrl" data-agent-toggle aria-pressed="false" aria-label="暫停 Agent 編排演示" title="暫停 / 播放">
                 <svg class="wk-agent-icon--pause" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M5.5 3.5v9M10.5 3.5v9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
@@ -523,7 +566,7 @@ comments: false
                 <div class="wk-ab-head">
                   <div class="wk-ab-head__title-group">
                     <div class="wk-ab-head__row">
-                      <span class="wk-ab-title">OK vs NG 檢測報告</span>
+                      <span class="wk-ab-title"><span data-i18n="zh-TW">OK vs NG 檢測報告</span><span data-i18n="en">OK vs NG Report</span></span>
                       <span class="wk-ab-winner">DuoAD · thr 0.62</span>
                     </div>
                     <span class="wk-ab-sub">Laptop A-Cover AOI 4K+ · 12 OK / 15 NG</span>
@@ -544,8 +587,8 @@ comments: false
                 <div class="wk-ab-compare">
                   <figure class="wk-ab-card wk-ab-card--ok">
                     <div class="wk-ab-card__top">
-                      <span class="wk-ab-card__name">A · OK 良品參考</span>
-                      <span class="wk-ab-pill wk-ab-pill--ok">OK 通過 · 0.14</span>
+                      <span class="wk-ab-card__name"><span data-i18n="zh-TW">A · OK 良品參考</span><span data-i18n="en">A · OK Reference</span></span>
+                      <span class="wk-ab-pill wk-ab-pill--ok"><span data-i18n="zh-TW">OK 通過 · 0.14</span><span data-i18n="en">PASS · 0.14</span></span>
                     </div>
                     <div class="wk-ab-viewport">
                       <svg viewBox="0 0 220 84" class="wk-ab-svg" role="img" aria-label="AOI 正射拍攝 14 吋筆電鋁合金 A 蓋 OK 良品參考影像：表面均勻無異常，分數 0.14 通過">
@@ -572,8 +615,8 @@ comments: false
 
                   <figure class="wk-ab-card wk-ab-card--ng">
                     <div class="wk-ab-card__top">
-                      <span class="wk-ab-card__name">B1 · NG 刮傷 (Scratch)</span>
-                      <span class="wk-ab-pill wk-ab-pill--hit">NG 檢出 · 0.94</span>
+                      <span class="wk-ab-card__name"><span data-i18n="zh-TW">B1 · NG 刮傷 (Scratch)</span><span data-i18n="en">B1 · NG Scratch</span></span>
+                      <span class="wk-ab-pill wk-ab-pill--hit"><span data-i18n="zh-TW">NG 檢出 · 0.94</span><span data-i18n="en">HIT · 0.94</span></span>
                     </div>
                     <div class="wk-ab-viewport">
                       <svg viewBox="0 0 220 84" class="wk-ab-svg" role="img" aria-label="AOI 正射拍攝 14 吋筆電 A 蓋 NG 微細刮傷與右側 4 倍放大熱力圖：精準定位細微刮傷，分數 0.94">
@@ -610,8 +653,8 @@ comments: false
 
                   <figure class="wk-ab-card wk-ab-card--ng">
                     <div class="wk-ab-card__top">
-                      <span class="wk-ab-card__name">B2 · NG 凹痕 (Dent)</span>
-                      <span class="wk-ab-pill wk-ab-pill--hit">NG 檢出 · 0.91</span>
+                      <span class="wk-ab-card__name"><span data-i18n="zh-TW">B2 · NG 凹痕 (Dent)</span><span data-i18n="en">B2 · NG Dent</span></span>
+                      <span class="wk-ab-pill wk-ab-pill--hit"><span data-i18n="zh-TW">NG 檢出 · 0.91</span><span data-i18n="en">HIT · 0.91</span></span>
                     </div>
                     <div class="wk-ab-viewport">
                       <svg viewBox="0 0 220 84" class="wk-ab-svg" role="img" aria-label="AOI 正射拍攝 14 吋筆電 A 蓋 NG 微小凹痕與右側 4 倍放大熱力圖：精準鎖定微小凹痕，分數 0.91">
@@ -645,8 +688,8 @@ comments: false
 
                   <figure class="wk-ab-card wk-ab-card--ng">
                     <div class="wk-ab-card__top">
-                      <span class="wk-ab-card__name">B3 · NG 髒污 (Stain)</span>
-                      <span class="wk-ab-pill wk-ab-pill--hit">NG 檢出 · 0.89</span>
+                      <span class="wk-ab-card__name"><span data-i18n="zh-TW">B3 · NG 髒污 (Stain)</span><span data-i18n="en">B3 · NG Stain</span></span>
+                      <span class="wk-ab-pill wk-ab-pill--hit"><span data-i18n="zh-TW">NG 檢出 · 0.89</span><span data-i18n="en">HIT · 0.89</span></span>
                     </div>
                     <div class="wk-ab-viewport">
                       <svg viewBox="0 0 220 84" class="wk-ab-svg" role="img" aria-label="AOI 正射拍攝 14 吋筆電 A 蓋 NG 表面油漬髒污與右側 4 倍放大熱力圖：精準定位低對比殘留髒污，分數 0.89">
@@ -681,7 +724,8 @@ comments: false
                 </div>
 
                 <div class="wk-ab-foot">
-                  <span>門檻 <code>thr = 0.62</code> · 漏檢率 0%</span>
+                  <span data-i18n="zh-TW">門檻 <code>thr = 0.62</code> · 漏檢率 0%</span>
+                  <span data-i18n="en">Threshold <code>thr = 0.62</code> · 0% Miss Rate</span>
                 </div>
               </div>
             </aside>
@@ -692,7 +736,8 @@ comments: false
             <!-- 1. User request -->
             <div class="wk-agent-msg wk-agent-msg--user" data-step="user">
               <div class="wk-agent-bubble">
-                <p>這批外殼有一些刮傷、凹痕跟髒污，幫我試試看能不能自動抓出來？</p>
+                <p data-i18n="zh-TW">這批外殼有一些刮傷、凹痕跟髒污，幫我試試看能不能自動抓出來？</p>
+                <p data-i18n="en">This housing batch has scratches, dents, and stains. Can you check if we can detect them automatically?</p>
                 <div class="wk-agent-attach">
                   <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M2 4.5A1.5 1.5 0 0 1 3.5 3h3l1.3 1.5h4.7A1.5 1.5 0 0 1 14 6v5.5a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 2 11.5z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
                   <span>housing_4k_samples/</span>
@@ -708,7 +753,7 @@ comments: false
                 <svg class="wk-agent-think__check" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 <span class="wk-agent-think__label" data-think-label>Thought · 1.6s</span>
               </div>
-              <p class="wk-agent-think__body" data-think-body><span data-think-shown>樣本數偏少（20 OK / 15 NG）且為 4K+ 高解析影像，不適合直接訓練偵測模型。先以 ROI Align 對齊目標區域，再以 DuoAD 搭配 High-Resolution Optimization 進行免訓練檢測，於剩餘 27 張驗證 Recall 與誤漏報。</span><span class="wk-agent-think__rest" data-think-rest aria-hidden="true"></span></p>
+              <p class="wk-agent-think__body" data-think-body><span data-think-shown data-zh="樣本數偏少（20 OK / 15 NG）且為 4K+ 高解析影像，不適合直接訓練偵測模型。先以 ROI Align 對齊目標區域，再以 DuoAD 搭配 High-Resolution Optimization 進行免訓練檢測，於剩餘 27 張驗證 Recall 與誤漏報。" data-en="Small sample set (20 OK, 15 NG) at 4K+ resolution is too scarce for training a detector. Run ROI Align first, then evaluate training-free DuoAD with High-Resolution Optimization on the remaining 27 images to measure recall and false positives.">樣本數偏少（20 OK / 15 NG）且為 4K+ 高解析影像，不適合直接訓練偵測模型。先以 ROI Align 對齊目標區域，再以 DuoAD 搭配 High-Resolution Optimization 進行免訓練檢測，於剩餘 27 張驗證 Recall 與誤漏報。</span><span class="wk-agent-think__rest" data-think-rest aria-hidden="true"></span></p>
             </div>
 
             <!-- 3. Planned tool calls: pending -> running -> done -->
@@ -769,7 +814,8 @@ comments: false
                 <div class="wk-agent-pipe__actions">
                   <span class="wk-agent-pipe__meta">Val: 27 imgs (12 OK / 15 NG)</span>
                   <button type="button" class="wk-agent-report-btn" data-report-open aria-label="檢視 A/B 測試驗證報告">
-                    <span>A/B 報告</span>
+                    <span data-i18n="zh-TW">A/B 報告</span>
+                    <span data-i18n="en">A/B Report</span>
                     <svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
                   </button>
                 </div>
@@ -826,7 +872,7 @@ comments: false
               <span class="wk-siri-orb wk-siri-orb--3"></span>
             </span>
             <div class="wk-agent-composer__input">
-              <span class="wk-agent-composer__text" data-composer-text>描述想檢測的瑕疵，並附帶 OK / NG 樣本...</span>
+              <span class="wk-agent-composer__text" data-composer-text data-zh="描述想檢測的瑕疵，並附帶 OK / NG 樣本..." data-en="Describe target defects and attach OK / NG samples...">描述想檢測的瑕疵，並附帶 OK / NG 樣本...</span>
               <span class="wk-agent-composer__caret" data-composer-caret></span>
             </div>
             <span class="wk-agent-composer__send" data-composer-send>
@@ -848,17 +894,19 @@ comments: false
   <div class="wk-container">
     <div class="wk-section-head">
       <h2 id="heading-applied-ai">Applied AI &amp; Research</h2>
-      <p>從碩士論文、Skywatch 實習演算法開發，到語意檢索與輕量 LLM 微調部署，精選三項代表作並收錄完整研究索引。</p>
+      <p data-i18n="zh-TW">從碩士論文、Skywatch 實習演算法開發，到語意檢索與輕量 LLM 微調部署，精選三項代表作並收錄完整研究索引。</p>
+      <p data-i18n="en">Selected work from my master's thesis, Skywatch internship, semantic search, and lightweight LLM fine-tuning, plus a full archive.</p>
     </div>
 
     <div class="wk-grid">
       <article class="wk-card wk-card--wide wk-card--mdim">
         <div class="wk-card__header">
           <div>
-            <h3>漫畫修補與復原 · Manga Inpainting &amp; Restoration</h3>
-            <p class="wk-card__highlight">兩階段 Cascade 解決高解析度失真，端到端完成對話框修補、畫格延展與去泛黃</p>
+            <h3><span data-i18n="zh-TW">漫畫修補與復原 · Manga Inpainting &amp; Restoration</span><span data-i18n="en">Manga Inpainting &amp; Restoration</span></h3>
+            <p class="wk-card__highlight" data-i18n="zh-TW">兩階段 Cascade 解決高解析度失真，端到端完成對話框修補、畫格延展與去泛黃</p>
+            <p class="wk-card__highlight" data-i18n="en">Two-stage cascade prevents high-res distortion, handling bubble removal, panel extension, and de-yellowing</p>
           </div>
-          <span class="wk-card__year">NTUST 碩士論文 · 2024</span>
+          <span class="wk-card__year"><span data-i18n="zh-TW">NTUST 碩士論文 · 2024</span><span data-i18n="en">NTUST M.S. Thesis · 2024</span></span>
         </div>
 
         <div class="wk-mdim" data-mdim-demo data-mode="pipeline" data-state="playing" aria-label="MDIM 端到端漫畫修補與復原演示">
@@ -868,8 +916,8 @@ comments: false
               <div class="wk-mdim__figure">
                 <div class="wk-mdim__head">
                   <div class="wk-mdim__tabs" role="tablist" aria-label="檢視模式">
-                    <button type="button" class="wk-mdim__tab is-active" role="tab" aria-selected="true" data-mdim-mode="pipeline">去噪流程</button>
-                    <button type="button" class="wk-mdim__tab" role="tab" aria-selected="false" data-mdim-mode="sgim">Cascade 對比</button>
+                    <button type="button" class="wk-mdim__tab is-active" role="tab" aria-selected="true" data-mdim-mode="pipeline"><span data-i18n="zh-TW">去噪流程</span><span data-i18n="en">Denoising</span></button>
+                    <button type="button" class="wk-mdim__tab" role="tab" aria-selected="false" data-mdim-mode="sgim"><span data-i18n="zh-TW">Cascade 對比</span><span data-i18n="en">Cascade Diff</span></button>
                   </div>
                   <div class="wk-mdim__controls">
                     <button type="button" class="wk-mdim__icon-btn" data-mdim-replay aria-label="重播演示" title="重播">
@@ -925,9 +973,9 @@ comments: false
                     <span class="wk-mdim__progress" data-mdim-progress></span>
                   </div>
                   <div class="wk-mdim__steps">
-                    <button type="button" class="wk-mdim__step is-active" aria-pressed="true" data-mdim-jump="0">01 原圖</button>
-                    <button type="button" class="wk-mdim__step" aria-pressed="false" data-mdim-jump="1">02 SGI 結構</button>
-                    <button type="button" class="wk-mdim__step" aria-pressed="false" data-mdim-jump="2">03 FRI 精修</button>
+                    <button type="button" class="wk-mdim__step is-active" aria-pressed="true" data-mdim-jump="0"><span data-i18n="zh-TW">01 原圖</span><span data-i18n="en">01 Input</span></button>
+                    <button type="button" class="wk-mdim__step" aria-pressed="false" data-mdim-jump="1"><span data-i18n="zh-TW">02 SGI 結構</span><span data-i18n="en">02 SGI Structure</span></button>
+                    <button type="button" class="wk-mdim__step" aria-pressed="false" data-mdim-jump="2"><span data-i18n="zh-TW">03 FRI 精修</span><span data-i18n="en">03 FRI Refine</span></button>
                   </div>
                 </div>
               </div>
@@ -937,13 +985,13 @@ comments: false
             <div class="wk-mdim__col wk-mdim__col--whole">
               <div class="wk-mdim__figure wk-mdim__figure--whole">
                 <div class="wk-mdim__head">
-                  <span class="wk-mdim__label">整頁修補對比</span>
+                  <span class="wk-mdim__label"><span data-i18n="zh-TW">整頁修補對比</span><span data-i18n="en">Whole-Page Compare</span></span>
                 </div>
 
                 <div class="wk-mdim__whole-frame" data-mdim-whole-compare style="--wipe: 50%;">
                   <img loading="lazy" decoding="async" class="wk-mdim__compare-after" src="/assets/imgs/works/mdim/whole-after.webp" alt="整頁漫畫經 MDIM 端到端修補完工結果：所有對話框移除並完整補齊背景、髮絲與速度線">
                   <img loading="lazy" decoding="async" class="wk-mdim__compare-before" src="/assets/imgs/works/mdim/whole-before.webp" alt="整頁漫畫原圖：包含多個對話框遮擋人物與背景">
-                  <span class="wk-mdim__tag wk-mdim__tag--left">原圖</span>
+                  <span class="wk-mdim__tag wk-mdim__tag--left"><span data-i18n="zh-TW">原圖</span><span data-i18n="en">Input</span></span>
                   <span class="wk-mdim__tag wk-mdim__tag--right">MDIM</span>
                   <div class="wk-mdim__divider" aria-hidden="true">
                     <span class="wk-mdim__knob">
@@ -993,11 +1041,13 @@ comments: false
         <div class="wk-card__header">
           <div>
             <h3>Ti-MAE &amp; Transformer</h3>
-            <p class="wk-card__highlight">從零手刻時間序列自監督學習架構與隨機遮罩訓練流程</p>
+            <p class="wk-card__highlight" data-i18n="zh-TW">從零手刻時間序列自監督學習架構與隨機遮罩訓練流程</p>
+            <p class="wk-card__highlight" data-i18n="en">From-scratch self-supervised time-series Transformer and random-masking pipeline</p>
           </div>
           <span class="wk-card__year">Paper Reimpl.</span>
         </div>
-        <p class="wk-card__desc">參考 Ti-MAE 論文，使用 PyTorch Lightning 從頭實作 Transformer 與 Masked Autoencoder，進行時間序列特徵表徵學習與分類。</p>
+        <p class="wk-card__desc" data-i18n="zh-TW">參考 Ti-MAE 論文，使用 PyTorch Lightning 從頭實作 Transformer 與 Masked Autoencoder，進行時間序列特徵表徵學習與分類。</p>
+        <p class="wk-card__desc" data-i18n="en">Reimplemented the Ti-MAE Transformer and Masked Autoencoder from scratch in PyTorch Lightning for time-series representation learning and classification.</p>
         <div class="wk-media">
           <a href="/assets/imgs/Projects/Software/AI/TiMAE/TiMAE_Architecture.png"><img loading="lazy" src="/assets/imgs/Projects/Software/AI/TiMAE/TiMAE_Architecture.png" alt="Ti-MAE 模型架構圖"></a>
         </div>
@@ -1017,11 +1067,13 @@ comments: false
         <div class="wk-card__header">
           <div>
             <h3>AI Smart Fast Forward</h3>
-            <p class="wk-card__highlight">24 小時監控影像濃縮至 10 分鐘 · 降噪與 C++ 效能最佳化</p>
+            <p class="wk-card__highlight" data-i18n="zh-TW">24 小時監控影像濃縮至 10 分鐘 · 降噪與 C++ 效能最佳化</p>
+            <p class="wk-card__highlight" data-i18n="en">Compresses 24h surveillance footage to 10 min with AI denoising and C++ optimization</p>
           </div>
           <span class="wk-card__year">Skywatch · 2023</span>
         </div>
-        <p class="wk-card__desc">為智慧縮時演算法導入 AI 降低環境雜訊敏感度，同步重構 C++ 運算管線以改善耗時與記憶體用量。</p>
+        <p class="wk-card__desc" data-i18n="zh-TW">為智慧縮時演算法導入 AI 降低環境雜訊敏感度，同步重構 C++ 運算管線以改善耗時與記憶體用量。</p>
+        <p class="wk-card__desc" data-i18n="en">Integrated AI denoising into the smart timelapse algorithm to cut environmental noise sensitivity, and refactored the C++ pipeline for lower latency and memory use.</p>
         <div class="wk-media">
           <a href="/assets/imgs/Projects/Software/SmartFF/SmartFF.jpg"><img loading="lazy" src="/assets/imgs/Projects/Software/SmartFF/SmartFF.jpg" alt="AI Smart Fast Forward 監控影像濃縮系統"></a>
         </div>
@@ -1039,18 +1091,19 @@ comments: false
     <div class="wk-index" aria-label="更多 Applied AI 研究與專案索引">
       <div class="wk-index__head">
         <span>More Applied AI &amp; Experiments</span>
-        <span>點擊展開檢視成果</span>
+        <span><span data-i18n="zh-TW">點擊展開檢視成果</span><span data-i18n="en">Click to expand</span></span>
       </div>
 
       <details class="wk-index-row">
         <summary>
           <span class="wk-index-row__title">Image Similarity &amp; Semantic Search</span>
-          <span class="wk-index-row__summary">支援以文搜圖與以圖搜圖的跨模態向量檢索原型</span>
+          <span class="wk-index-row__summary"><span data-i18n="zh-TW">支援以文搜圖與以圖搜圖的跨模態向量檢索原型</span><span data-i18n="en">Cross-modal text-to-image and image-to-image vector search prototype</span></span>
           <span class="wk-index-row__year">2024</span>
           <span class="wk-index-row__chev" aria-hidden="true"></span>
         </summary>
         <div class="wk-index-row__body">
-          <p>結合 CLIP 多模態特徵編碼與 Milvus Vector Database，實現即時自然語言與視覺相似影像搜尋。</p>
+          <p data-i18n="zh-TW">結合 CLIP 多模態特徵編碼與 Milvus Vector Database，實現即時自然語言與視覺相似影像搜尋。</p>
+          <p data-i18n="en">Paired CLIP embeddings with Milvus Vector Database for real-time text and visual similarity search.</p>
           <div class="wk-media wk-media--compact-single">
             <a href="/assets/imgs/Projects/Software/AI/ImageSimilaritySearch/Cover.png"><img loading="lazy" src="/assets/imgs/Projects/Software/AI/ImageSimilaritySearch/Cover.png" alt="以圖片和文字進行相似影像搜尋的系統介面"></a>
           </div>
@@ -1063,13 +1116,14 @@ comments: false
 
       <details class="wk-index-row">
         <summary>
-          <span class="wk-index-row__title">Skywatch 產品 QA 機器人</span>
-          <span class="wk-index-row__summary">RTX 2070 8GB 部署 7B LLM · QLoRA 領域微調</span>
+          <span class="wk-index-row__title"><span data-i18n="zh-TW">Skywatch 產品 QA 機器人</span><span data-i18n="en">Skywatch Product QA Bot</span></span>
+          <span class="wk-index-row__summary"><span data-i18n="zh-TW">RTX 2070 8GB 部署 7B LLM · QLoRA 領域微調</span><span data-i18n="en">7B LLM deployed on an 8GB RTX 2070 via QLoRA domain fine-tuning</span></span>
           <span class="wk-index-row__year">Skywatch · 2023</span>
           <span class="wk-index-row__chev" aria-hidden="true"></span>
         </summary>
         <div class="wk-index-row__body">
-          <p>以 GPT-4 合成產品問答資料集，透過 SFT 與 QLoRA 微調 Taiwan-LLM-7B（Llama 2），在 8GB 顯存環境完成專屬客服部署。</p>
+          <p data-i18n="zh-TW">以 GPT-4 合成產品問答資料集，透過 SFT 與 QLoRA 微調 Taiwan-LLM-7B（Llama 2），在 8GB 顯存環境完成專屬客服部署。</p>
+          <p data-i18n="en">Synthesized product QA pairs with GPT-4 and fine-tuned Taiwan-LLM-7B (Llama 2) using SFT and QLoRA to run inside an 8GB VRAM budget.</p>
           <div class="wk-media wk-media--dark wk-media--qa wk-media--contain-box">
             <a href="/assets/imgs/Projects/Software/AI/LLM/Skywatch-LLM/QA1.png"><img loading="lazy" src="/assets/imgs/Projects/Software/AI/LLM/Skywatch-LLM/QA1.png" alt="Skywatch QA 機器人回答一般問題的對話畫面"></a>
             <a href="/assets/imgs/Projects/Software/AI/LLM/Skywatch-LLM/QA2.png"><img loading="lazy" src="/assets/imgs/Projects/Software/AI/LLM/Skywatch-LLM/QA2.png" alt="Skywatch QA 機器人回答產品問題的對話畫面"></a>
@@ -1082,13 +1136,14 @@ comments: false
 
       <details class="wk-index-row">
         <summary>
-          <span class="wk-index-row__title">漫畫畫格與對話框實例切割</span>
-          <span class="wk-index-row__summary">自動分離複雜漫畫版面中的 Panel 與 Speech Bubble</span>
+          <span class="wk-index-row__title"><span data-i18n="zh-TW">漫畫畫格與對話框實例切割</span><span data-i18n="en">Manga Panel &amp; Speech Bubble Segmentation</span></span>
+          <span class="wk-index-row__summary"><span data-i18n="zh-TW">自動分離複雜漫畫版面中的 Panel 與 Speech Bubble</span><span data-i18n="en">Separates panels and speech bubbles across complex manga layouts</span></span>
           <span class="wk-index-row__year">Research</span>
           <span class="wk-index-row__chev" aria-hidden="true"></span>
         </summary>
         <div class="wk-index-row__body">
-          <p>以 Detectron2 訓練 MViT 骨幹之 Instance Segmentation 模型，作為自動化漫畫理解與修補管線的前處理基礎。</p>
+          <p data-i18n="zh-TW">以 Detectron2 訓練 MViT 骨幹之 Instance Segmentation 模型，作為自動化漫畫理解與修補管線的前處理基礎。</p>
+          <p data-i18n="en">Trained an MViT-backbone instance segmentation model in Detectron2 as the preprocessing stage for automated manga restoration.</p>
           <div class="wk-media wk-media--two wk-media--portrait wk-media--contain-box">
             <a href="/assets/imgs/Projects/Software/AI/MangaSegmentation/MViT1.webp"><img loading="lazy" src="/assets/imgs/Projects/Software/AI/MangaSegmentation/MViT1.webp" alt="漫畫頁面的畫格與對話框實例切割結果"></a>
             <a href="/assets/imgs/Projects/Software/AI/MangaSegmentation/MViT2.webp"><img loading="lazy" src="/assets/imgs/Projects/Software/AI/MangaSegmentation/MViT2.webp" alt="另一頁漫畫的畫格與對話框實例切割結果"></a>
@@ -1102,18 +1157,19 @@ comments: false
       <details class="wk-index-row">
         <summary>
           <span class="wk-index-row__title">Car Detection &amp; Removal of Landscape Scene</span>
-          <span class="wk-index-row__summary">車輛辨識率近 99% · 2D Mask 投影至 3D 重建去除動態雜物</span>
-          <span class="wk-index-row__year">大學專題</span>
+          <span class="wk-index-row__summary"><span data-i18n="zh-TW">車輛辨識率近 99% · 2D Mask 投影至 3D 重建去除動態雜物</span><span data-i18n="en">~99% vehicle detection rate with 2D-to-3D mask projection for clean street reconstruction</span></span>
+          <span class="wk-index-row__year"><span data-i18n="zh-TW">大學專題</span><span data-i18n="en">Undergrad Thesis</span></span>
           <span class="wk-index-row__chev" aria-hidden="true"></span>
         </summary>
         <div class="wk-index-row__body">
-          <p>以 Mask R-CNN 偵測空拍影像中的車輛與雜物，結合相機外參將 2D 遮罩投影回 3D 場景重建流程，產出無鬼影街道模型。</p>
+          <p data-i18n="zh-TW">以 Mask R-CNN 偵測空拍影像中的車輛與雜物，結合相機外參將 2D 遮罩投影回 3D 場景重建流程，產出無鬼影街道模型。</p>
+          <p data-i18n="en">Detected vehicles in aerial imagery with Mask R-CNN and projected 2D masks into 3D reconstruction via camera extrinsics to remove ghosting.</p>
           <div class="wk-media wk-media--poster wk-media--contain-box wk-media--compact-single">
             <a href="/assets/imgs/Projects/Software/AI/110_%E5%9C%B0%E6%99%AF%E8%BB%8A%E8%BC%9B%E5%B0%88%E9%A1%8C%E6%B5%B7%E5%A0%B1.jpg"><img loading="lazy" src="/assets/imgs/Projects/Software/AI/110_%E5%9C%B0%E6%99%AF%E8%BB%8A%E8%BC%9B%E5%B0%88%E9%A1%8C%E6%B5%B7%E5%A0%B1.jpg" alt="地景重建車輛辨識與移除專題海報"></a>
           </div>
           <div class="wk-index-row__foot">
             <ul class="wk-skill-row"><li>Mask R-CNN</li><li>Blender</li><li>2D-to-3D Projection</li></ul>
-            <a href="/assets/imgs/Projects/Software/AI/110_%E5%9C%B0%E6%99%AF%E8%BB%8A%E8%BC%9B%E5%B0%88%E9%A1%8C%E6%B5%B7%E5%A0%B1.jpg" class="wk-link-inline">查看完整海報 <svg class="wk-arrow" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M3.5 8h9M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            <a href="/assets/imgs/Projects/Software/AI/110_%E5%9C%B0%E6%99%AF%E8%BB%8A%E8%BC%9B%E5%B0%88%E9%A1%8C%E6%B5%B7%E5%A0%B1.jpg" class="wk-link-inline"><span data-i18n="zh-TW">查看完整海報</span><span data-i18n="en">View Full Poster</span> <svg class="wk-arrow" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M3.5 8h9M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           </div>
         </div>
       </details>
@@ -1121,7 +1177,7 @@ comments: false
       <details class="wk-index-row">
         <summary>
           <span class="wk-index-row__title">DLCV Coursework Archive</span>
-          <span class="wk-index-row__summary">CNN、GAN、Diffusion、CLIP (0.8990)、NeRF DVGO 與 3D 語意分割</span>
+          <span class="wk-index-row__summary"><span data-i18n="zh-TW">CNN、GAN、Diffusion、CLIP (0.8990)、NeRF DVGO 與 3D 語意分割</span><span data-i18n="en">CNN, GAN, Diffusion, CLIP (0.8990), NeRF DVGO, and 3D semantic segmentation</span></span>
           <span class="wk-index-row__year">NTU · 2022</span>
           <span class="wk-index-row__chev" aria-hidden="true"></span>
         </summary>
@@ -1132,7 +1188,8 @@ comments: false
                 <h3>CNN &amp; Semantic Segmentation</h3>
                 <span class="wk-card__year">2022</span>
               </div>
-              <p class="wk-card__desc">CNN 特徵空間 t-SNE 視覺化分析與衛星影像語意分割實作。</p>
+              <p class="wk-card__desc" data-i18n="zh-TW">CNN 特徵空間 t-SNE 視覺化分析與衛星影像語意分割實作。</p>
+              <p class="wk-card__desc" data-i18n="en">t-SNE feature visualization and satellite image semantic segmentation.</p>
               <div class="wk-media wk-media--two">
                 <a href="/assets/imgs/Projects/Software/DLCV/tSNE.png"><img loading="lazy" src="/assets/imgs/Projects/Software/DLCV/tSNE.png" alt="CNN 特徵的 t-SNE 視覺化"></a>
                 <a href="/assets/imgs/Projects/Software/DLCV/Semantic%20segmentation.jpg"><img loading="lazy" src="/assets/imgs/Projects/Software/DLCV/Semantic%20segmentation.jpg" alt="衛星影像語意分割結果"></a>
@@ -1148,7 +1205,8 @@ comments: false
                 <h3>CLIP &amp; Image Captioning</h3>
                 <span class="wk-card__year">CLIPScore 0.8990</span>
               </div>
-              <p class="wk-card__desc">Predicted: “a person standing on a beach with colorful kite .” / GT: “a man is walking towards his kite on the ground.”</p>
+              <p class="wk-card__desc" data-i18n="zh-TW">Predicted: “a person standing on a beach with colorful kite .” / GT: “a man is walking towards his kite on the ground.”</p>
+              <p class="wk-card__desc" data-i18n="en">Predicted “a person standing on a beach with colorful kite .” vs GT “a man is walking towards his kite on the ground.”</p>
               <div class="wk-media">
                 <a href="/assets/imgs/Projects/Software/DLCV/Caption_top_sourceImg.jpg"><img loading="lazy" src="/assets/imgs/Projects/Software/DLCV/Caption_top_sourceImg.jpg" alt="海灘上的人與風箏"></a>
               </div>
@@ -1163,7 +1221,8 @@ comments: false
                 <h3>NeRF &amp; Self-Supervised Learning</h3>
                 <span class="wk-card__year">2022</span>
               </div>
-              <p class="wk-card__desc">DVGO（Direct Voxel Grid Optimization）新視角合成實作與渲染結果。</p>
+              <p class="wk-card__desc" data-i18n="zh-TW">DVGO（Direct Voxel Grid Optimization）新視角合成實作與渲染結果。</p>
+              <p class="wk-card__desc" data-i18n="en">Novel-view synthesis implemented with Direct Voxel Grid Optimization (DVGO).</p>
               <div class="wk-media">
                 <a href="/assets/imgs/Projects/Software/DLCV/DVGO.gif"><img loading="lazy" src="/assets/imgs/Projects/Software/DLCV/DVGO.gif" alt="DVGO 新視角合成結果動畫"></a>
               </div>
@@ -1178,7 +1237,8 @@ comments: false
                 <h3>3D Semantic Segmentation</h3>
                 <span class="wk-card__year">DLCV Final</span>
               </div>
-              <p class="wk-card__desc">3D 點雲與場景語意分割期末專題海報。</p>
+              <p class="wk-card__desc" data-i18n="zh-TW">3D 點雲與場景語意分割期末專題海報。</p>
+              <p class="wk-card__desc" data-i18n="en">Final project poster on 3D point cloud and scene semantic segmentation.</p>
               <div class="wk-media wk-media--poster">
                 <a href="/assets/imgs/Projects/Software/DLCV/DLCV_ntucool_final_RGB.jpg"><img loading="lazy" src="/assets/imgs/Projects/Software/DLCV/DLCV_ntucool_final_RGB.jpg" alt="3D 語意分割期末專題海報"></a>
               </div>
@@ -1189,10 +1249,11 @@ comments: false
 
             <article class="wk-card wk-card--wide wk-card--contain">
               <div class="wk-card__header">
-                <h3>DCGAN、WGAN、Diffusion Model &amp; DANN</h3>
+                <h3><span data-i18n="zh-TW">DCGAN、WGAN、Diffusion Model &amp; DANN</span><span data-i18n="en">DCGAN, WGAN, Diffusion Model &amp; DANN</span></h3>
                 <span class="wk-card__year">2022</span>
               </div>
-              <p class="wk-card__desc">人臉生成（DCGAN / WGAN）、MNIST Diffusion 生成，以及 MNIST-M → SVHN / USPS 領域適應（DANN）。</p>
+              <p class="wk-card__desc" data-i18n="zh-TW">人臉生成（DCGAN / WGAN）、MNIST Diffusion 生成，以及 MNIST-M → SVHN / USPS 領域適應（DANN）。</p>
+              <p class="wk-card__desc" data-i18n="en">Face generation (DCGAN / WGAN), MNIST diffusion, and MNIST-M to SVHN / USPS domain adaptation (DANN).</p>
               <div class="wk-media wk-media--three">
                 <a href="/assets/imgs/Projects/Software/DLCV/DCGAN.png"><img loading="lazy" src="/assets/imgs/Projects/Software/DLCV/DCGAN.png" alt="DCGAN 生成的人臉影像"></a>
                 <a href="/assets/imgs/Projects/Software/DLCV/WGAN.png"><img loading="lazy" src="/assets/imgs/Projects/Software/DLCV/WGAN.png" alt="WGAN 生成的人臉影像"></a>
@@ -1218,7 +1279,8 @@ comments: false
     <div class="wk-container">
       <div class="wk-section-head">
         <h2 id="heading-products">Independent Products</h2>
-        <p>運用 AI 輔助開發流程，從問題定義、介面設計到原生 Android 實作，獨立完成並開源的個人應用。</p>
+        <p data-i18n="zh-TW">運用 AI 輔助開發流程，從問題定義、介面設計到原生 Android 實作，獨立完成並開源的個人應用。</p>
+        <p data-i18n="en">Open-source native Android apps built solo with AI-assisted workflows from product design to shipping.</p>
       </div>
     </div>
   </div>
@@ -1313,12 +1375,19 @@ comments: false
             <h3>How’s the Weather</h3>
             <span class="wk-pill wk-pill--weather">Android App · 0→1</span>
           </div>
-          <p class="wk-product-split__lead">為台灣日常移動打造的視覺化天氣判讀 App。</p>
-          <p class="wk-product-split__desc">先以決策摘要卡抓住出門重點，再把雷達迴波、累積雨量、雲層與風場疊合在互動地圖上，直接串接中央氣象署 CWA 開放資料。</p>
-          <ul class="wk-feature-list">
+          <p class="wk-product-split__lead" data-i18n="zh-TW">為台灣日常移動打造的視覺化天氣判讀 App。</p>
+          <p class="wk-product-split__lead" data-i18n="en">Visual weather app built for daily travel in Taiwan.</p>
+          <p class="wk-product-split__desc" data-i18n="zh-TW">先以決策摘要卡抓住出門重點，再把雷達迴波、累積雨量、雲層與風場疊合在互動地圖上，直接串接中央氣象署 CWA 開放資料。</p>
+          <p class="wk-product-split__desc" data-i18n="en">Leads with an at-a-glance decision card, then layers radar echoes, accumulated rain, clouds, and wind on an interactive map powered by CWA open data.</p>
+          <ul class="wk-feature-list" data-i18n="zh-TW">
             <li><strong>出門決策摘要卡</strong>：掌握即時降雨趨勢與溫濕體感</li>
             <li><strong>多圖層互動雷達</strong>：疊加迴波、未來雨量、雲層與風場</li>
             <li><strong>在地微氣候串接</strong>：直接整合中央氣象署 CWA 開放資料</li>
+          </ul>
+          <ul class="wk-feature-list" data-i18n="en">
+            <li><strong>Decision summary card</strong> highlights live rain trends and feels-like comfort</li>
+            <li><strong>Multi-layer radar map</strong> overlays echoes, forecast rain, clouds, and wind</li>
+            <li><strong>Local weather data</strong> connects directly to Taiwan CWA open feeds</li>
           </ul>
           <ul class="wk-skill-row" aria-label="How's the Weather 技術棧">
             <li>Kotlin</li>
@@ -1376,7 +1445,7 @@ comments: false
                 <ellipse cx="10" cy="10" rx="7.5" ry="3"/>
                 <circle cx="10" cy="10" r="1.5" fill="currentColor" stroke="none"/>
               </svg>
-              <span data-bucket-gyro-label>啟用體感水位</span>
+              <span data-bucket-gyro-label><span data-i18n="zh-TW">啟用體感水位</span><span data-i18n="en">Enable Tilt</span></span>
             </button>
             <button type="button" class="wk-pause-btn wk-pause-btn--light" data-bucket-toggle aria-pressed="false" aria-label="暫停水位動畫">
               <svg class="wk-pause-btn__pause" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><rect x="3.5" y="3" width="3" height="10" rx="0.8" fill="currentColor"/><rect x="9.5" y="3" width="3" height="10" rx="0.8" fill="currentColor"/></svg>
@@ -1391,7 +1460,8 @@ comments: false
               <h3>Expense Bucket</h3>
               <span class="wk-pill wk-pill--bucket">Android App · 0→1</span>
             </div>
-            <p class="wk-product-split__lead">結合通知辨識與發票掃描的智慧預算記帳 App。</p>
+            <p class="wk-product-split__lead" data-i18n="zh-TW">結合通知辨識與發票掃描的智慧預算記帳 App。</p>
+            <p class="wk-product-split__lead" data-i18n="en">Smart budgeting app combining bank notification parsing and receipt scanning.</p>
           </div>
 
           <div class="wk-device-stage wk-bucket-showcase__screens" role="group" aria-label="Expense Bucket 應用程式畫面">
@@ -1408,11 +1478,17 @@ comments: false
           </div>
 
           <div class="wk-bucket-showcase__details">
-            <p class="wk-product-split__desc">自動從刷卡消費通知與電子發票 QR Code 建立可編輯草稿，減少手動輸入負擔，同時保留每筆交易與預算分配的最終控制權。</p>
-            <ul class="wk-feature-list">
+            <p class="wk-product-split__desc" data-i18n="zh-TW">自動從刷卡消費通知與電子發票 QR Code 建立可編輯草稿，減少手動輸入負擔，同時保留每筆交易與預算分配的最終控制權。</p>
+            <p class="wk-product-split__desc" data-i18n="en">Turns card notifications and Taiwan e-invoice QR codes into editable drafts, cutting manual entry while keeping full control over budgets and transactions.</p>
+            <ul class="wk-feature-list" data-i18n="zh-TW">
               <li><strong>自動消費擷取</strong>：偵測 Android 通知與發票 QR Code 建立草稿</li>
               <li><strong>信用卡回饋追蹤</strong>：即時計算各卡回饋規則與每月上限</li>
               <li><strong>多幣別旅遊帳本</strong>：獨立專案預算管理與即時匯率換算</li>
+            </ul>
+            <ul class="wk-feature-list" data-i18n="en">
+              <li><strong>Auto expense capture</strong> builds drafts from Android notifications and receipt QR codes</li>
+              <li><strong>Credit card cashback</strong> tracks reward rules and monthly caps per card</li>
+              <li><strong>Multi-currency travel ledgers</strong> manage trip budgets with live FX conversion</li>
             </ul>
             <ul class="wk-skill-row" aria-label="Expense Bucket 技術棧">
               <li>Kotlin</li>
@@ -1439,7 +1515,8 @@ comments: false
   <div class="wk-container">
     <div class="wk-section-head">
       <h2 id="heading-visual">Visual &amp; Interactive</h2>
-      <p>從計算攝影、光線追蹤與 OpenGL 底層渲染管線，到即時 3D 互動與遊戲引擎實作。</p>
+      <p data-i18n="zh-TW">從計算攝影、光線追蹤與 OpenGL 底層渲染管線，到即時 3D 互動與遊戲引擎實作。</p>
+      <p data-i18n="en">Computational photography, ray tracing, low-level OpenGL pipelines, and real-time 3D graphics.</p>
     </div>
 
     <div class="wk-grid">
@@ -1447,11 +1524,13 @@ comments: false
         <div class="wk-card__header">
           <div>
             <h3>Image Stitching Panorama</h3>
-            <p class="wk-card__highlight">SIFT 特徵配對 × Multi-Band Blending 拼接高解析度台北 101 夜景全景</p>
+            <p class="wk-card__highlight" data-i18n="zh-TW">SIFT 特徵配對 × Multi-Band Blending 拼接高解析度台北 101 夜景全景</p>
+            <p class="wk-card__highlight" data-i18n="en">High-res Taipei 101 night panorama built with SIFT matching and multi-band blending</p>
           </div>
           <span class="wk-card__year">VFX · 2022</span>
         </div>
-        <p class="wk-card__desc">從零實作全景拼接管線：SIFT 特徵偵測與配對、RANSAC 對齊、影像 warping、resampling 與多頻帶無縫融合。</p>
+        <p class="wk-card__desc" data-i18n="zh-TW">從零實作全景拼接管線：SIFT 特徵偵測與配對、RANSAC 對齊、影像 warping、resampling 與多頻帶無縫融合。</p>
+        <p class="wk-card__desc" data-i18n="en">From-scratch panorama pipeline covering SIFT feature matching, RANSAC alignment, warping, resampling, and seamless multi-band blending.</p>
         <div class="wk-media wk-media--panorama-cover">
           <a href="/assets/imgs/Projects/Software/VFX/PR2_ImageStitching/Results/101.jpg"><img loading="lazy" src="/assets/imgs/Projects/Software/VFX/PR2_ImageStitching/Results/101.jpg" alt="由多張照片拼接而成的台北夜景全景圖"></a>
         </div>
@@ -1473,7 +1552,8 @@ comments: false
         <div class="wk-card__header">
           <div>
             <h3>High Dynamic Range Imaging</h3>
-            <p class="wk-card__highlight">MTB 曝光對齊、反應曲線求解與 Tone Mapping 重建象山夜景</p>
+            <p class="wk-card__highlight" data-i18n="zh-TW">MTB 曝光對齊、反應曲線求解與 Tone Mapping 重建象山夜景</p>
+            <p class="wk-card__highlight" data-i18n="en">MTB exposure alignment, response curve recovery, and tone mapping for Taipei night scenes</p>
           </div>
           <span class="wk-card__year">VFX · 2022</span>
         </div>
@@ -1497,7 +1577,8 @@ comments: false
         <div class="wk-card__header">
           <div>
             <h3>Incremental Instant Radiosity</h3>
-            <p class="wk-card__highlight">Unity 即時全域間接光照渲染實作</p>
+            <p class="wk-card__highlight" data-i18n="zh-TW">Unity 即時全域間接光照渲染實作</p>
+            <p class="wk-card__highlight" data-i18n="en">Real-time global illumination implemented in Unity</p>
           </div>
           <span class="wk-card__year">Graphics</span>
         </div>
@@ -1520,13 +1601,13 @@ comments: false
     <div class="wk-index" aria-label="更多圖學與遊戲專案索引">
       <div class="wk-index__head">
         <span>More Graphics &amp; Game Projects</span>
-        <span>點擊展開檢視成果</span>
+        <span><span data-i18n="zh-TW">點擊展開檢視成果</span><span data-i18n="en">Click to expand</span></span>
       </div>
 
       <details class="wk-index-row">
         <summary>
           <span class="wk-index-row__title">Interactive Pailou Modeling</span>
-          <span class="wk-index-row__summary">參數化即時生成傳統中式牌樓 3D 幾何結構</span>
+          <span class="wk-index-row__summary"><span data-i18n="zh-TW">參數化即時生成傳統中式牌樓 3D 幾何結構</span><span data-i18n="en">Parametric real-time 3D generator for traditional Chinese pailou arches</span></span>
           <span class="wk-index-row__year">Graphics</span>
           <span class="wk-index-row__chev" aria-hidden="true"></span>
         </summary>
@@ -1544,7 +1625,7 @@ comments: false
       <details class="wk-index-row">
         <summary>
           <span class="wk-index-row__title">2D to 3D Maze</span>
-          <span class="wk-index-row__summary">禁用 OpenGL Z-Buffer 手刻可見面判定與 3D 投影繪製</span>
+          <span class="wk-index-row__summary"><span data-i18n="zh-TW">禁用 OpenGL Z-Buffer 手刻可見面判定與 3D 投影繪製</span><span data-i18n="en">Custom visible-surface determination and 3D projection in OpenGL without Z-Buffer</span></span>
           <span class="wk-index-row__year">Graphics</span>
           <span class="wk-index-row__chev" aria-hidden="true"></span>
         </summary>
@@ -1561,7 +1642,7 @@ comments: false
       <details class="wk-index-row">
         <summary>
           <span class="wk-index-row__title">Tank Battle</span>
-          <span class="wk-index-row__summary">Unity 第三人稱 3D 坦克對戰動作遊戲</span>
+          <span class="wk-index-row__summary"><span data-i18n="zh-TW">Unity 第三人稱 3D 坦克對戰動作遊戲</span><span data-i18n="en">Third-person 3D tank action game built in Unity</span></span>
           <span class="wk-index-row__year">Game</span>
           <span class="wk-index-row__chev" aria-hidden="true"></span>
         </summary>
@@ -1578,7 +1659,7 @@ comments: false
       <details class="wk-index-row">
         <summary>
           <span class="wk-index-row__title">Zombie Field 2022</span>
-          <span class="wk-index-row__summary">Unreal Engine 4 第一人稱 3D 生存射擊遊戲</span>
+          <span class="wk-index-row__summary"><span data-i18n="zh-TW">Unreal Engine 4 第一人稱 3D 生存射擊遊戲</span><span data-i18n="en">First-person 3D survival shooter built in Unreal Engine 4</span></span>
           <span class="wk-index-row__year">Game</span>
           <span class="wk-index-row__chev" aria-hidden="true"></span>
         </summary>
@@ -1603,7 +1684,8 @@ comments: false
   <div class="wk-container">
     <div class="wk-section-head">
       <h2 id="heading-hardware">Hardware &amp; Prototyping</h2>
-      <p>結合機電整合、參數化 3D 列印與嵌入式電路設計，把日常觀察做成可騎乘、操作與迭代的實體原型。</p>
+      <p data-i18n="zh-TW">結合機電整合、參數化 3D 列印與嵌入式電路設計，把日常觀察做成可騎乘、操作與迭代的實體原型。</p>
+      <p data-i18n="en">Mechatronics, parametric 3D printing, and embedded circuits turned into working physical prototypes.</p>
     </div>
 
     <div class="wk-grid">
@@ -1611,11 +1693,13 @@ comments: false
         <div class="wk-card__header">
           <div>
             <h3>DIY Electric Scooter v4</h3>
-            <p class="wk-card__highlight">全車重 &lt; 8 kg 可折疊輕量化電輔滑板車 · 模組化可抽換電池設計</p>
+            <p class="wk-card__highlight" data-i18n="zh-TW">全車重 &lt; 8 kg 可折疊輕量化電輔滑板車 · 模組化可抽換電池設計</p>
+            <p class="wk-card__highlight" data-i18n="en">Sub-8 kg foldable electric scooter with a swappable modular battery</p>
           </div>
           <span class="wk-card__year">2021</span>
         </div>
-        <p class="wk-card__desc">以迪卡農 Town 7 XL 改造，自行設計馬達驅動結構與 3D 列印固定件，兼顧攜帶重量與快速換電補能。</p>
+        <p class="wk-card__desc" data-i18n="zh-TW">以迪卡農 Town 7 XL 改造，自行設計馬達驅動結構與 3D 列印固定件，兼顧攜帶重量與快速換電補能。</p>
+        <p class="wk-card__desc" data-i18n="en">Converted from a Decathlon Town 7 XL with custom motor drive mechanics and 3D-printed mounts for portability and quick battery swaps.</p>
         <div class="wk-media wk-media--two wk-media--4-3">
           <a href="/assets/imgs/Projects/Hardware/ElectricScooterV4/P_20210821_160935.jpg"><img loading="lazy" src="/assets/imgs/Projects/Hardware/ElectricScooterV4/P_20210821_160935.jpg" alt="DIY 輕量化電動滑板車側面"></a>
           <a href="/assets/imgs/Projects/Hardware/ElectricScooterV4/P_20210821_160948.jpg"><img loading="lazy" src="/assets/imgs/Projects/Hardware/ElectricScooterV4/P_20210821_160948.jpg" alt="DIY 電動滑板車的電池與驅動細節"></a>
@@ -1634,11 +1718,13 @@ comments: false
         <div class="wk-card__header">
           <div>
             <h3>Battery Pack of Electric Scooter</h3>
-            <p class="wk-card__highlight">12V 6×20700B 鋰電系統 · 支援 60W PD 與 20W 快充輸出</p>
+            <p class="wk-card__highlight" data-i18n="zh-TW">12V 6×20700B 鋰電系統 · 支援 60W PD 與 20W 快充輸出</p>
+            <p class="wk-card__highlight" data-i18n="en">12V 6×20700B lithium pack supporting 60W PD and 20W fast charging</p>
           </div>
           <span class="wk-card__year">2021</span>
         </div>
-        <p class="wk-card__desc">模組化可抽換電池組，整合 DC-DC 轉換電路，拆下即可作為大功率行動電源使用。</p>
+        <p class="wk-card__desc" data-i18n="zh-TW">模組化可抽換電池組，整合 DC-DC 轉換電路，拆下即可作為大功率行動電源使用。</p>
+        <p class="wk-card__desc" data-i18n="en">Swappable modular battery pack with integrated DC-DC circuitry that doubles as a high-output power bank.</p>
         <div class="wk-media wk-media--4-3">
           <a href="/assets/imgs/Projects/Hardware/BatteryPackV1/P_20210821_161144.jpg"><img loading="lazy" src="/assets/imgs/Projects/Hardware/BatteryPackV1/P_20210821_161144.jpg" alt="電動滑板車的可抽換式鋰電池組"></a>
         </div>
@@ -1654,12 +1740,14 @@ comments: false
       <article class="wk-card wk-card--linked">
         <div class="wk-card__header">
           <div>
-            <h3>智慧約束帶 (創創 AIoT 2022)</h3>
-            <p class="wk-card__highlight">創創 AIoT 2022 佳作 · 跨校醫護與機電合作降低壓瘡風險</p>
+            <h3><span data-i18n="zh-TW">智慧約束帶 (創創 AIoT 2022)</span><span data-i18n="en">Smart Restraint Strap (AIoT 2022)</span></h3>
+            <p class="wk-card__highlight" data-i18n="zh-TW">創創 AIoT 2022 佳作 · 跨校醫護與機電合作降低壓瘡風險</p>
+            <p class="wk-card__highlight" data-i18n="en">AIoT 2022 Merit Award · Cross-campus healthcare prototype reducing pressure ulcer risk</p>
           </div>
           <span class="wk-card__year">Award · 2022</span>
         </div>
-        <p class="wk-card__desc">與台科大醫工系及長庚科大護理系合作，透過氣囊、電動馬達與 App 智慧調節約束受力分布。</p>
+        <p class="wk-card__desc" data-i18n="zh-TW">與台科大醫工系及長庚科大護理系合作，透過氣囊、電動馬達與 App 智慧調節約束受力分布。</p>
+        <p class="wk-card__desc" data-i18n="en">Built with NTUST Biomedical Engineering and CGUST Nursing to adjust restraint pressure via air bladders, motors, and an app.</p>
         <div class="wk-media wk-media--4-3">
           <a href="/assets/imgs/Projects/Hardware/AIoT_SmartHealth/IMG20220714162119.jpg"><img loading="lazy" src="/assets/imgs/Projects/Hardware/AIoT_SmartHealth/IMG20220714162119.jpg" alt="智慧約束帶競賽展示與實體原型"></a>
         </div>
@@ -1676,13 +1764,13 @@ comments: false
     <div class="wk-index" aria-label="更多硬體與黑客松原型索引">
       <div class="wk-index__head">
         <span>More Hardware &amp; Maker Prototypes</span>
-        <span>點擊展開檢視照片</span>
+        <span><span data-i18n="zh-TW">點擊展開檢視照片</span><span data-i18n="en">Click to expand</span></span>
       </div>
 
       <details class="wk-index-row">
         <summary>
           <span class="wk-index-row__title">3D Printed KartRider Race Car</span>
-          <span class="wk-index-row__summary">Autodesk Inventor 全零件參數化建模與 3D 列印組裝</span>
+          <span class="wk-index-row__summary"><span data-i18n="zh-TW">Autodesk Inventor 全零件參數化建模與 3D 列印組裝</span><span data-i18n="en">Full parametric CAD modeling in Autodesk Inventor and 3D-printed assembly</span></span>
           <span class="wk-index-row__year">CAD · 3D Print</span>
           <span class="wk-index-row__chev" aria-hidden="true"></span>
         </summary>
@@ -1700,13 +1788,14 @@ comments: false
 
       <details class="wk-index-row">
         <summary>
-          <span class="wk-index-row__title">準時睡鬧鐘 (MakeNTU 2020)</span>
-          <span class="wk-index-row__summary">24 小時黑客松 · 充電鎖定與反向觸控筆引導準時入睡</span>
+          <span class="wk-index-row__title"><span data-i18n="zh-TW">準時睡鬧鐘 (MakeNTU 2020)</span><span data-i18n="en">Sleep-On-Time Alarm Clock (MakeNTU 2020)</span></span>
+          <span class="wk-index-row__summary"><span data-i18n="zh-TW">24 小時黑客松 · 充電鎖定與反向觸控筆引導準時入睡</span><span data-i18n="en">24h hackathon · Charging lock and high-friction reverse stylus to encourage sleep</span></span>
           <span class="wk-index-row__year">Hackathon · 2020</span>
           <span class="wk-index-row__chev" aria-hidden="true"></span>
         </summary>
         <div class="wk-index-row__body">
-          <p>睡覺時間持續響鈴直到手機放入充電並鎖定至隔日鬧鐘，緊急情況可透過刻意提高門檻的反向觸控筆操作手機。</p>
+          <p data-i18n="zh-TW">睡覺時間持續響鈴直到手機放入充電並鎖定至隔日鬧鐘，緊急情況可透過刻意提高門檻的反向觸控筆操作手機。</p>
+          <p data-i18n="en">Keeps ringing at bedtime until the phone docks and locks until morning, with an awkward reverse stylus reserved for emergencies.</p>
           <div class="wk-media wk-media--three wk-media--4-3">
             <a href="/assets/imgs/Projects/Hardware/SleepNowAlarmClock/Clock_intro.jpg"><img loading="lazy" src="/assets/imgs/Projects/Hardware/SleepNowAlarmClock/Clock_intro.jpg" alt="準時睡鬧鐘的概念說明"></a>
             <a href="/assets/imgs/Projects/Hardware/SleepNowAlarmClock/IMG_20201011_144303.jpg"><img loading="lazy" src="/assets/imgs/Projects/Hardware/SleepNowAlarmClock/IMG_20201011_144303.jpg" alt="準時睡鬧鐘實體原型"></a>
@@ -1720,13 +1809,14 @@ comments: false
 
       <details class="wk-index-row">
         <summary>
-          <span class="wk-index-row__title">被窩空調 (綠色生活創意設計大賽)</span>
-          <span class="wk-index-row__summary">2019 佳作 · 水冷床墊局部溫控節能方案</span>
+          <span class="wk-index-row__title"><span data-i18n="zh-TW">被窩空調 (綠色生活創意設計大賽)</span><span data-i18n="en">Under-Blanket AC Mattress (Green Living 2019)</span></span>
+          <span class="wk-index-row__summary"><span data-i18n="zh-TW">2019 佳作 · 水冷床墊局部溫控節能方案</span><span data-i18n="en">2019 Merit Award · Water-cooled mattress for energy-saving localized sleep cooling</span></span>
           <span class="wk-index-row__year">Award · 2019</span>
           <span class="wk-index-row__chev" aria-hidden="true"></span>
         </summary>
         <div class="wk-index-row__body">
-          <p>與台科大電機及設計系合作，透過水冷管路床墊精準調節被窩微環境溫度，降低整室空調耗能。</p>
+          <p data-i18n="zh-TW">與台科大電機及設計系合作，透過水冷管路床墊精準調節被窩微環境溫度，降低整室空調耗能。</p>
+          <p data-i18n="en">Built with NTUST Electrical Engineering and Design to regulate under-blanket temperature via water cooling and cut room AC use.</p>
           <div class="wk-media wk-media--three wk-media--4-3">
             <a href="/assets/imgs/Projects/Hardware/EMattress/IMG20191213092136.jpg"><img loading="lazy" src="/assets/imgs/Projects/Hardware/EMattress/IMG20191213092136.jpg" alt="被窩空調水冷床墊系統展示"></a>
             <a href="/assets/imgs/Projects/Hardware/EMattress/IMG20191208000646.jpg"><img loading="lazy" src="/assets/imgs/Projects/Hardware/EMattress/IMG20191208000646.jpg" alt="被窩空調控制電路與水冷管路"></a>
@@ -1740,13 +1830,14 @@ comments: false
 
       <details class="wk-index-row">
         <summary>
-          <span class="wk-index-row__title">動物森林 (互動桌遊)</span>
-          <span class="wk-index-row__summary">工業設計 × 電機工程跨系合作 · RFID 實體卡牌音效主機</span>
+          <span class="wk-index-row__title"><span data-i18n="zh-TW">動物森林 (互動桌遊)</span><span data-i18n="en">Animal Forest (Interactive Board Game)</span></span>
+          <span class="wk-index-row__summary"><span data-i18n="zh-TW">工業設計 × 電機工程跨系合作 · RFID 實體卡牌音效主機</span><span data-i18n="en">Industrial Design × EE collaboration · RFID card-triggered sound console</span></span>
           <span class="wk-index-row__year">Collaboration</span>
           <span class="wk-index-row__chev" aria-hidden="true"></span>
         </summary>
         <div class="wk-index-row__body">
-          <p>負責機電系統實作與結構優化：主機透過 RFID 感應動物卡片，按下按鍵即觸發對應音效回饋。</p>
+          <p data-i18n="zh-TW">負責機電系統實作與結構優化：主機透過 RFID 感應動物卡片，按下按鍵即觸發對應音效回饋。</p>
+          <p data-i18n="en">Handled mechatronics and structural refinement for an RFID console that plays animal sounds when cards are tapped.</p>
           <div class="wk-media wk-media--featured">
             <a class="wk-media__primary" href="/assets/imgs/Projects/Hardware/ForestBoardGame/AnimalForest_3.jpg"><img loading="lazy" src="/assets/imgs/Projects/Hardware/ForestBoardGame/AnimalForest_3.jpg" alt="動物森林桌遊與 RFID 互動主機完整展示"></a>
             <a href="/assets/imgs/Projects/Hardware/ForestBoardGame/AnimalForest_1.jpg"><img loading="lazy" src="/assets/imgs/Projects/Hardware/ForestBoardGame/AnimalForest_1.jpg" alt="動物森林桌遊互動情境"></a>
@@ -1768,22 +1859,95 @@ comments: false
   <div class="wk-container">
     <div class="wk-close__inner">
       <div class="wk-close__copy">
-        <h2>想進一步了解完整經歷、專利與交付實績？</h2>
-        <p>完整收錄中／英文版個人簡介（繁體中文 · English）、7 項專利家族、產線系統交付紀錄與技術棧。</p>
+        <h2><span data-i18n="zh-TW">想進一步了解完整經歷、專利與交付實績？</span><span data-i18n="en">Want the full background, patents, and delivery record?</span></h2>
+        <p data-i18n="zh-TW">完整收錄中／英文版個人簡介（繁體中文 · English）、7 項專利家族、產線系統交付紀錄與技術棧。</p>
+        <p data-i18n="en">Includes bilingual bio, seven patent families, production delivery history, and full tech stack.</p>
       </div>
       <div class="wk-close__actions">
-        <a href="/about/" class="wk-btn wk-btn--white">前往關於我 (繁中 / EN) <svg class="wk-arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3.5 8h9M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a href="/about/" class="wk-btn wk-btn--white"><span data-i18n="zh-TW">前往關於我 (繁中 / EN)</span><span data-i18n="en">About &amp; Resume</span> <svg class="wk-arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3.5 8h9M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         <a href="https://github.com/ImRTon" class="wk-btn wk-btn--dark-outline">GitHub</a>
         <a href="https://www.linkedin.com/in/tang-nick" class="wk-btn wk-btn--dark-outline">LinkedIn</a>
         <a href="mailto:col360785@gmail.com" class="wk-btn wk-btn--dark-outline">Email</a>
       </div>
     </div>
-    <p class="wk-credits">部分漫畫修補與實例切割實驗影像取材自《烏龍派出所》©，僅供學術研究展示。</p>
+    <p class="wk-credits" data-i18n="zh-TW">部分漫畫修補與實例切割實驗影像取材自《烏龍派出所》©，僅供學術研究展示。</p>
+    <p class="wk-credits" data-i18n="en">Selected manga restoration and segmentation samples are adapted from Kochikame © for academic demonstration only.</p>
   </div>
 </section>
+</div>
 
 <script>
 (function () {
+  var root = document.getElementById('works-lang-root');
+  if (root) {
+    var langSwitch = root.querySelector('.wk-lang-switch');
+    var langButtons = root.querySelectorAll('[data-set-lang]');
+    var storageKey = 'imrton-about-lang';
+
+    function syncThumb() {
+      if (!langSwitch) return;
+      var activeBtn = langSwitch.querySelector('[aria-pressed="true"]');
+      if (!activeBtn) return;
+      langSwitch.style.setProperty('--thumb-x', activeBtn.offsetLeft + 'px');
+      langSwitch.style.setProperty('--thumb-w', activeBtn.offsetWidth + 'px');
+      langSwitch.classList.add('is-ready');
+    }
+
+    function applyLang(lang, persist) {
+      var normalized = lang === 'en' ? 'en' : 'zh-TW';
+      root.setAttribute('data-lang', normalized);
+      document.documentElement.setAttribute('lang', normalized);
+      document.title = normalized === 'en'
+        ? "Works - ImRTon's coding space"
+        : "作品集 - ImRTon's coding space";
+      langButtons.forEach(function (btn) {
+        btn.setAttribute('aria-pressed', btn.getAttribute('data-set-lang') === normalized ? 'true' : 'false');
+      });
+      syncThumb();
+      var attr = normalized === 'en' ? 'data-en' : 'data-zh';
+      root.querySelectorAll('[data-zh][data-en]').forEach(function (el) {
+        el.textContent = el.getAttribute(attr);
+      });
+      if (persist) {
+        try { localStorage.setItem(storageKey, normalized); } catch (e) {}
+      }
+      try {
+        window.dispatchEvent(new CustomEvent('works:langchange', { detail: { lang: normalized } }));
+      } catch (e) {}
+    }
+
+    var params = new URLSearchParams(window.location.search);
+    var queryLang = params.get('lang');
+    var savedLang = null;
+    try { savedLang = localStorage.getItem(storageKey); } catch (e) {}
+
+    if (queryLang === 'en' || queryLang === 'zh' || queryLang === 'zh-TW') {
+      applyLang(queryLang === 'en' ? 'en' : 'zh-TW', true);
+    } else if (savedLang === 'en' || savedLang === 'zh-TW') {
+      applyLang(savedLang, false);
+    } else {
+      applyLang('zh-TW', false);
+    }
+
+    window.requestAnimationFrame(function () {
+      syncThumb();
+      window.requestAnimationFrame(function () {
+        if (langSwitch) langSwitch.classList.add('is-animated');
+      });
+    });
+
+    window.addEventListener('resize', syncThumb, { passive: true });
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(syncThumb);
+    }
+
+    langButtons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        applyLang(btn.getAttribute('data-set-lang'), true);
+      });
+    });
+  }
+
   var links = document.querySelectorAll('.wk-subnav__links a');
   var sections = Array.prototype.map.call(links, function (link) {
     return document.querySelector(link.getAttribute('href'));
@@ -1806,4 +1970,4 @@ comments: false
   update();
 })();
 </script>
-<script src="/assets/js/works-interactive.js" defer></script>
+<script src="/assets/js/works-interactive.js?v={{ site.time | date: '%s' }}" defer></script>

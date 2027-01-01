@@ -1,0 +1,16 @@
+<!-- start custom footer snippets -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var el = document.querySelector(".page__footer-copyright");
+  if (!el) return;
+  var year = String(new Date().getFullYear());
+  for (var i = 0; i < el.childNodes.length; i++) {
+    var node = el.childNodes[i];
+    if (node.nodeType === 3 && /\b\d{4}\b/.test(node.nodeValue)) {
+      node.nodeValue = node.nodeValue.replace(/\b\d{4}\b/, year);
+      break;
+    }
+  }
+});
+</script>
+<!-- end custom footer snippets -->

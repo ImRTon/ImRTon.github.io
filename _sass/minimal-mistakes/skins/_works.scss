@@ -319,8 +319,105 @@
   position: relative;
 }
 
+.wk-lang-root {
+  &[data-lang="zh-TW"] [data-i18n="en"],
+  &[data-lang="en"] [data-i18n="zh-TW"] {
+    display: none !important;
+  }
+}
+
+.wk-hero__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+}
+
 .wk-hero__intro {
+  min-width: 0;
+  flex: 1 1 auto;
   max-width: 780px;
+}
+
+.wk-lang-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  padding: 3px;
+  border: 1px solid var(--wk-hairline-strong);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  gap: 2px;
+}
+
+.wk-lang-thumb {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 0;
+  border-radius: 999px;
+  background: var(--wk-ink);
+  transform: translate3d(var(--thumb-x, 3px), 0, 0);
+  width: var(--thumb-w, 0px);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+}
+
+.wk-lang-switch.is-ready .wk-lang-thumb {
+  opacity: 1;
+}
+
+.wk-lang-switch.is-animated .wk-lang-thumb {
+  transition:
+    transform 0.32s var(--wk-ease-enter),
+    width 0.32s var(--wk-ease-enter);
+}
+
+.wk-lang-btn {
+  position: relative;
+  z-index: 1;
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--wk-ink-muted);
+  font-family: "Manrope", "Noto Sans TC", sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1;
+  min-height: 32px;
+  padding: 0.44rem 0.85rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: color 0.24s var(--wk-ease-enter);
+
+  &:hover {
+    color: var(--wk-ink);
+  }
+
+  &[aria-pressed="true"] {
+    background: var(--wk-ink);
+    color: #ffffff;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--wk-ink);
+    outline-offset: 2px;
+  }
+}
+
+.wk-lang-switch.is-ready .wk-lang-btn[aria-pressed="true"] {
+  background: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wk-lang-switch.is-animated .wk-lang-thumb,
+  .wk-lang-btn {
+    transition: none;
+  }
 }
 
 .works-page .page__content .wk-hero__title {
@@ -2109,6 +2206,11 @@
 }
 
 @media (max-width: 640px) {
+  .wk-hero__head {
+    flex-direction: column-reverse;
+    align-items: flex-start;
+  }
+
   .wk-e2e-track {
     grid-template-columns: minmax(0, 1fr);
   }

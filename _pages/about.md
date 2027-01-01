@@ -26,6 +26,7 @@ comments: false
           <p class="about-hero__role">AI Research Engineer @ Inventec AI Center</p>
         </div>
         <div class="ab-lang-switch" role="group" aria-label="Language switcher">
+          <span class="ab-lang-thumb" aria-hidden="true"></span>
           <button type="button" class="ab-lang-btn" data-set-lang="zh-TW" aria-pressed="true">繁體中文</button>
           <button type="button" class="ab-lang-btn" data-set-lang="en" aria-pressed="false">EN</button>
         </div>
@@ -82,8 +83,8 @@ comments: false
       </dt>
       <dd>
         <strong>99.9%+</strong>
-        <span data-i18n="zh-TW">Recall（個位數誤報）· 換線 1+ 月 → 5 分鐘</span>
-        <span data-i18n="en">Recall (Single-Digit FP) · Onboarding 1mo+ → 5 min</span>
+        <span data-i18n="zh-TW">Recall（個位數誤報）· 換線 1+ 月 → 32s</span>
+        <span data-i18n="en">Recall (Single-Digit FP) · Onboarding 1mo+ → 32s</span>
       </dd>
     </div>
     <div class="about-stat">
@@ -139,7 +140,7 @@ comments: false
                 <summary class="about-proj__summary">
                   <svg class="about-proj__chevron" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
                   <span class="about-proj__summary-label">技術與影響</span>
-                  <span class="about-proj__summary-hint">換線 1+ 月 → 5 分鐘 · 99.9%+ Recall</span>
+                  <span class="about-proj__summary-hint">換線 1+ 月 → 32s (Coreset) · 99.9%+ Recall</span>
                 </summary>
                 <dl class="about-proj__rows">
                   <div class="about-proj__row">
@@ -148,7 +149,7 @@ comments: false
                   </div>
                   <div class="about-proj__row">
                     <dt class="about-proj__label about-proj__label--impact">影響</dt>
-                    <dd>新機種導入時間由 <strong>1 個月以上縮短至 5 分鐘</strong>（Memory Bank 最佳化時間）。多條產線實拍驗證達 <strong>99.9%+ Recall 與個位數誤報</strong>，並於 <strong>2 天</strong>內跨線完成伺服器連接器異常檢測 PoC。核心方法亦整理發表為第一作者論文（DuoAD）並佈局跨國專利。</dd>
+                    <dd>新機種導入時間由 <strong>1 個月以上縮短至 32s</strong>（精確非近似 Coreset Memory Bank 初始化）。多條產線實拍驗證達 <strong>99.9%+ Recall 與個位數誤報</strong>，並於 <strong>2 天</strong>內跨線完成伺服器連接器異常檢測 PoC。核心方法亦整理發表為第一作者論文（DuoAD）並佈局跨國專利。</dd>
                   </div>
                 </dl>
               </details>
@@ -164,16 +165,16 @@ comments: false
                 <summary class="about-proj__summary">
                   <svg class="about-proj__chevron" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
                   <span class="about-proj__summary-label">技術與影響</span>
-                  <span class="about-proj__summary-hint">10s → 3.0s (3.3×) · &lt; 4 GB VRAM</span>
+                  <span class="about-proj__summary-hint">10s → 3.0s (3.3×) · ≤ 3 GB VRAM · 精確 Coreset 20m → 32s</span>
                 </summary>
                 <dl class="about-proj__rows">
                   <div class="about-proj__row">
                     <dt class="about-proj__label">技術</dt>
-                    <dd>將 JPEG 解碼、Normalization 與 Resize 全數遷移至 GPU 打造極致優化 PyTorch 管線，再以 <strong>OpenAI Triton</strong> 撰寫客製化算子加速推論核心，並封裝為 FastAPI 服務。</dd>
+                    <dd>將 JPEG 解碼、Normalization 與 Resize 全數遷移至 GPU 打造極致優化 PyTorch 管線，再以 <strong>OpenAI Triton</strong> 撰寫客製化算子加速推論核心與<strong>精確（非近似）Coreset</strong> Memory Bank 初始化，並封裝為 FastAPI 服務。</dd>
                   </div>
                   <div class="about-proj__row">
                     <dt class="about-proj__label about-proj__label--impact">影響</dt>
-                    <dd>單張 80W 邊緣 GPU 完成整機近 20 面（4096+）端到端推論，耗時由<strong>初版 10s 降至 GPU PyTorch 3.9s，再透過 Triton 壓至 3.0s</strong>，整體達成 <strong>3.3× 加速</strong>。排除 I/O 後，純運算較優化版 PyTorch 再快 <strong>1.5×</strong>，顯存同時維持在 <strong>&lt; 4 GB VRAM</strong>。</dd>
+                    <dd>單張 80W 邊緣 GPU 完成整機近 20 面（4096+）端到端推論，耗時由<strong>初版 10s 降至 GPU PyTorch 3.9s，再透過 Triton 壓至 3.0s</strong>，整體達成 <strong>3.3× 加速</strong>；排除 I/O 後，純運算較優化版 PyTorch 再快 <strong>1.5×</strong>。顯存進一步壓低至 <strong>≤ 3 GB VRAM</strong>，且 Memory Bank Initialization 在<strong>維持精確解（非近似）</strong>前提下，將 Coreset 耗時由 <strong>20 分鐘壓至 32s</strong>。</dd>
                   </div>
                 </dl>
               </details>
@@ -271,7 +272,7 @@ comments: false
                 <summary class="about-proj__summary">
                   <svg class="about-proj__chevron" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
                   <span class="about-proj__summary-label">Tech &amp; Impact</span>
-                  <span class="about-proj__summary-hint">1mo+ → 5 min · 99.9%+ Recall</span>
+                  <span class="about-proj__summary-hint">1mo+ → 32s (Coreset) · 99.9%+ Recall</span>
                 </summary>
                 <dl class="about-proj__rows">
                   <div class="about-proj__row">
@@ -280,7 +281,7 @@ comments: false
                   </div>
                   <div class="about-proj__row">
                     <dt class="about-proj__label about-proj__label--impact">Impact</dt>
-                    <dd>Cut new product onboarding from <strong>1+ month down to 5 minutes</strong> (memory bank optimization). Validated across multiple production lines at <strong>99.9%+ recall with single-digit FPs</strong>, and transferred cross-line to complete a server connector PoC in <strong>2 days</strong>. The core methodology is published as a first-author paper (DuoAD) with multi-region patent filings.</dd>
+                    <dd>Cut new product onboarding from <strong>1+ month down to 32s</strong> (exact, non-approximate Coreset memory bank initialization). Validated across multiple production lines at <strong>99.9%+ recall with single-digit FPs</strong>, and transferred cross-line to complete a server connector PoC in <strong>2 days</strong>. The core methodology is published as a first-author paper (DuoAD) with multi-region patent filings.</dd>
                   </div>
                 </dl>
               </details>
@@ -296,16 +297,16 @@ comments: false
                 <summary class="about-proj__summary">
                   <svg class="about-proj__chevron" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
                   <span class="about-proj__summary-label">Tech &amp; Impact</span>
-                  <span class="about-proj__summary-hint">10s → 3.0s (3.3×) · &lt; 4 GB VRAM</span>
+                  <span class="about-proj__summary-hint">10s → 3.0s (3.3×) · ≤ 3 GB VRAM · Exact Coreset 20m → 32s</span>
                 </summary>
                 <dl class="about-proj__rows">
                   <div class="about-proj__row">
                     <dt class="about-proj__label">Tech</dt>
-                    <dd>Moved JPEG decoding, normalization, and resizing entirely onto GPU for a fully optimized PyTorch pipeline, then authored custom <strong>OpenAI Triton</strong> kernels packaged behind a production FastAPI inference service.</dd>
+                    <dd>Moved JPEG decoding, normalization, and resizing entirely onto GPU for a fully optimized PyTorch pipeline, then authored custom <strong>OpenAI Triton</strong> kernels to accelerate both the inference core and <strong>exact (non-approximate) Coreset</strong> memory bank initialization, packaged behind a production FastAPI service.</dd>
                   </div>
                   <div class="about-proj__row">
                     <dt class="about-proj__label about-proj__label--impact">Impact</dt>
-                    <dd>Reduced ~20-surface (4096+) full-laptop end-to-end latency on a single 80W edge GPU from <strong>10s (initial) to 3.9s (GPU-optimized PyTorch) and 3.0s (Triton)</strong>, achieving a <strong>3.3× overall speedup</strong>. Excluding I/O, Triton delivers a <strong>1.5× compute speedup</strong> over optimized PyTorch while keeping memory strictly <strong>&lt; 4 GB VRAM</strong>.</dd>
+                    <dd>Reduced ~20-surface (4096+) full-laptop end-to-end latency on a single 80W edge GPU from <strong>10s (initial) to 3.9s (GPU-optimized PyTorch) and 3.0s (Triton)</strong>, achieving a <strong>3.3× overall speedup</strong>; excluding I/O, Triton delivers a <strong>1.5× compute speedup</strong> over optimized PyTorch. Memory footprint is kept within <strong>≤ 3 GB VRAM</strong>, and memory bank initialization compresses <strong>exact (non-approximate) Coreset</strong> construction from <strong>20 minutes down to 32s</strong>.</dd>
                   </div>
                 </dl>
               </details>
@@ -642,8 +643,18 @@ comments: false
 (function () {
   var root = document.getElementById('about-lang-root');
   if (!root) return;
+  var langSwitch = root.querySelector('.ab-lang-switch');
   var buttons = root.querySelectorAll('[data-set-lang]');
   var storageKey = 'imrton-about-lang';
+
+  function syncThumb() {
+    if (!langSwitch) return;
+    var activeBtn = langSwitch.querySelector('[aria-pressed="true"]');
+    if (!activeBtn) return;
+    langSwitch.style.setProperty('--thumb-x', activeBtn.offsetLeft + 'px');
+    langSwitch.style.setProperty('--thumb-w', activeBtn.offsetWidth + 'px');
+    langSwitch.classList.add('is-ready');
+  }
 
   function applyLang(lang, persist) {
     var normalized = lang === 'en' ? 'en' : 'zh-TW';
@@ -655,6 +666,7 @@ comments: false
     buttons.forEach(function (btn) {
       btn.setAttribute('aria-pressed', btn.getAttribute('data-set-lang') === normalized ? 'true' : 'false');
     });
+    syncThumb();
     if (persist) {
       try { localStorage.setItem(storageKey, normalized); } catch (e) {}
     }
@@ -671,6 +683,18 @@ comments: false
     applyLang(savedLang, false);
   } else {
     applyLang('zh-TW', false);
+  }
+
+  window.requestAnimationFrame(function () {
+    syncThumb();
+    window.requestAnimationFrame(function () {
+      if (langSwitch) langSwitch.classList.add('is-animated');
+    });
+  });
+
+  window.addEventListener('resize', syncThumb, { passive: true });
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(syncThumb);
   }
 
   buttons.forEach(function (btn) {
